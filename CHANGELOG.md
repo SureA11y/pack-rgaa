@@ -4,6 +4,14 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-07
+
+Needs `@surea11y/core` 1.18 or a later 1.x (`^1.18.0`), as before; tested with 1.19.1.
+
+### Added
+
+- **Steps for core 1.19.1's `TEXT_LIMIT_REACHED`.** When `text-spacing-content-loss` leaves text unmeasured on a very large page and asks about it, the question comes with its steps in English and French, under test 10.12.1, as the rule's other questions do.
+
 ## [1.3.0] - 2026-11-22
 
 Needs `@surea11y/core` 1.18 or a later 1.x (`^1.18.0`). For core 1.17, use 1.2.

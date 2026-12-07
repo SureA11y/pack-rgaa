@@ -2021,6 +2021,19 @@ const REVIEW = {
           'The text stays cut off with the spacing applied, even after the page has had time to react, which fails RGAA test 10.12.1.',
         facet: 'test-10-12-1'
       },
+      TEXT_LIMIT_REACHED: {
+        steps: [
+          "In the developer tools' Styles pane, add a new style rule for * setting line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important, and a rule for p setting margin-bottom: 2em !important.",
+          'Scroll through the whole page, to its end, and look for text that is cut off, overlaps other text or disappears.',
+          'Where text is cut off, check whether the page offers a way to show all of it, such as a "Read more" link or a button that expands the box. It only counts if you can use it with the keyboard and, with the spacing still applied, it shows the whole text.',
+          'Check that controls and menus still work and show all their text.'
+        ],
+        passWhen:
+          'All text stays visible and readable, or any text that is cut off can be shown in full with the keyboard, and nothing stops working with the spacing applied.',
+        failWhen:
+          'Some text is cut off, overlaps or is lost with the spacing applied and cannot be shown in full another way, which fails RGAA test 10.12.1.',
+        facet: 'test-10-12-1'
+      },
       TEXT_OVERLAPS: {
         steps: [
           "In the developer tools' Styles pane, add a new style rule for * setting line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important, and a rule for p setting margin-bottom: 2em !important.",
