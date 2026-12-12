@@ -67,7 +67,7 @@ const meta = {
   coverage: {},
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
-  reasonCodes: ['noAdjacentTranscript', 'describedTranscriptNotAdjacent'],
+  reasonCodes: ['noAdjacentTranscript', 'transcriptMentionOnly', 'describedTranscriptNotAdjacent'],
   severities: [
     {
       severity: 'serious',
