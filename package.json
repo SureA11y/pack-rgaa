@@ -1,6 +1,6 @@
 {
   "name": "@surea11y/pack-rgaa",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "RGAA 4.1.2, the French accessibility standard, as a pack for @surea11y/core: its criteria, tests, methodology and glossary, one result per criterion, the rgaa-4.1.2 profile and rules for what RGAA requires beyond WCAG.",
   "keywords": [
     "accessibility",
@@ -73,13 +73,13 @@
     "test": "npm run format:check && npm run lint && npm run map:check && npm run mapping-doc:check && npm run review:check && npm run docs:check && node scripts/run-tests.js"
   },
   "peerDependencies": {
-    "@surea11y/core": "^1.18.0"
+    "@surea11y/core": "^1.20.0"
   },
   "devDependencies": {
-    "@surea11y/core": "^1.19.1",
-    "eslint": "^10.12.0",
+    "@surea11y/core": "^1.20.0",
+    "eslint": "^10.17.0",
     "jsdom": "^29.1.1",
-    "playwright": "^1.62.1",
-    "prettier": "^3.9.6"
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2"
   }
 }
