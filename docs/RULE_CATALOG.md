@@ -364,6 +364,7 @@ An &lt;img&gt; with role="presentation" or role="none" and alt="" passes, though
 | minor | `fallbackRole` | An unknown or abstract token sits beside a role the validator accepts, which the element takes. | The element is exposed with the accepted role, so a screen reader user still hears a valid role; only the extra token is invalid. |
 | moderate | `roleNotAllowed` | A role that ARIA in HTML does not allow on the element. | Assistive technology announces the role given, which can conflict with how the element behaves, so a screen reader user may expect it to act otherwise; its content stays reachable. |
 | serious | `noTextAlternative` | An &lt;img&gt; with a role other than presentation or none has an empty alt, or no alt, aria-label or aria-labelledby. | A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same. |
+| critical | `controlUnnamed` | An &lt;img&gt; given the role link or button has no accessible name: an empty alt or none, and no aria-label or aria-labelledby. | The control has no name, so a screen reader user can't tell what it does or where it leads, and speech input users can't call it by name. |
 
 ### `rgaa-autocomplete-user-field`
 
@@ -1095,8 +1096,8 @@ Checks that every &lt;iframe&gt; and &lt;frame&gt; has a title attribute that is
 
 | Severity | Key | When | Why |
 |---|---|---|---|
-| moderate | `nameMissing` | The frame has no title, or an empty one, and no aria-label; with no title at all, no aria-labelledby either. | Screen reader users reach the frame without knowing what it holds, and must enter it and read its content to find out. |
-| minor | `titleMissing` | The frame has no title, or an empty one, but an aria-label names it, or, with no title at all, an aria-labelledby. | Screen readers announce the frame by that name, so little is lost; only the title attribute RGAA asks for is missing. |
+| moderate | `nameMissing` | The frame has no title, or an empty one, and neither aria-label nor aria-labelledby gives it a name. | Screen reader users reach the frame without knowing what it holds, and must enter it and read its content to find out. |
+| minor | `titleMissing` | The frame has no title, or an empty one, but aria-label or aria-labelledby gives it a name. | Screen readers announce the frame by that name, so little is lost; only the title attribute RGAA asks for is missing. |
 
 ### `rgaa-frame-title-relevant`
 
@@ -1231,6 +1232,7 @@ Checks that the language code of lang and xml:lang on &lt;html&gt; is a valid IS
 | Severity | Key | When | Why |
 |---|---|---|---|
 | serious | `noLanguage` | The page's lang or xml:lang starts with a code that is not an ISO 639 language code. | Screen readers read the page in the user's default language, which mispronounces a page in any other, so a listener must switch the language by hand to follow it. |
+| moderate | `xmlLangOnly` | The page's xml:lang starts with a code that is not an ISO 639 language code, while its lang is valid. | A page served as XML takes its language from xml:lang, so a screen reader may read it with the wrong pronunciation; served as HTML, browsers use the valid lang. |
 
 ### `rgaa-html-nesting-valid`
 

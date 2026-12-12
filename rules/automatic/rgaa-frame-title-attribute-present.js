@@ -60,7 +60,7 @@ const meta = {
     {
       severity: 'moderate',
       key: 'nameMissing',
-      when: 'The frame has no title, or an empty one, and no aria-label; with no title at all, no aria-labelledby either.',
+      when: 'The frame has no title, or an empty one, and neither aria-label nor aria-labelledby gives it a name.',
       why: 'Screen reader users reach the frame without knowing what it holds, and must enter it and read its content to find out.',
       i18n: {
         whenKey: 'frameTitleAttributePresent_severity_nameMissing_when',
@@ -70,7 +70,7 @@ const meta = {
     {
       severity: 'minor',
       key: 'titleMissing',
-      when: 'The frame has no title, or an empty one, but an aria-label names it, or, with no title at all, an aria-labelledby.',
+      when: 'The frame has no title, or an empty one, but aria-label or aria-labelledby gives it a name.',
       why: 'Screen readers announce the frame by that name, so little is lost; only the title attribute RGAA asks for is missing.',
       i18n: {
         whenKey: 'frameTitleAttributePresent_severity_titleMissing_when',
@@ -179,7 +179,10 @@ function runInPage(ctx) {
       hint = `It has ${standIn.attribute}="${standIn.value}", but RGAA 2.1.1 asks for the title attribute, which ${standIn.attribute} does not replace. Add a title that says what the frame contains.`;
     }
     // A frame an aria-label or aria-labelledby names loses only the title RGAA asks for.
-    const named = ariaLabel || (standIn && standIn.kind === 'ariaName');
+    const info = helpers.getAccessibleNameInfo ? helpers.getAccessibleNameInfo(el, ctx) : null;
+    const named = info
+      ? !!(info.present && String(info.value || '').trim())
+      : ariaLabel || (standIn && standIn.kind === 'ariaName');
     occurrences.push(
       helpers.reportOccurrence(el, {
         severityBasis: { key: named ? 'titleMissing' : 'nameMissing' },

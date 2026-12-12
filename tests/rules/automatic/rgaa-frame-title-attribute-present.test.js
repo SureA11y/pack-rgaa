@@ -247,3 +247,20 @@ test(`${RULE_ID}: a frame no attribute names is moderate, one an aria-label name
   ]);
   assert.equal(rule.severity, 'moderate');
 });
+
+test(`${RULE_ID}: an empty title beside an aria-labelledby that names the frame is minor`, () => {
+  const rule = assertRule(
+    runa11yCoreOnHtml(
+      page(
+        '<h2 id="h">Carte des agences</h2><iframe src="a.html" title="" aria-labelledby="h"></iframe><iframe src="b.html" title="" aria-labelledby="nowhere"></iframe>'
+      ),
+      RUN
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['emptyTitle', 'minor', 'titleMissing'],
+    ['emptyTitle', 'moderate', 'nameMissing']
+  ]);
+});
