@@ -65,26 +65,26 @@ See [`OUTPUT_SCHEMA.md`](https://github.com/SureA11y/core/blob/main/docs/OUTPUT_
 | [`rgaa-object-image-role-img`](#rgaa-object-image-role-img) | Image objects have role="img" and a text alternative | — | — | medium | serious |
 | [`rgaa-optgroup-label-not-empty`](#rgaa-optgroup-label-not-empty) | Option group labels are not empty | — | — | high | moderate |
 | [`rgaa-optgroup-label-present`](#rgaa-optgroup-label-present) | Option groups have a label | — | — | high | moderate |
-| [`rgaa-orientation-content-parity`](#rgaa-orientation-content-parity) | Content stays the same in portrait and landscape | — | — | medium | moderate |
+| [`rgaa-orientation-content-parity`](#rgaa-orientation-content-parity) | Content stays the same in portrait and landscape | — | — | medium | critical |
 | [`rgaa-page-language-present`](#rgaa-page-language-present) | Page gives a default language | — | — | high | serious |
 | [`rgaa-page-title-unique`](#rgaa-page-title-unique) | Page titles are unique across the site | — | — | high | moderate |
 | [`rgaa-page-zones-reachable`](#rgaa-page-zones-reachable) | Each area of the page can be reached or skipped | — | — | medium | moderate |
 | [`rgaa-presentational-attributes-absent`](#rgaa-presentational-attributes-absent) | Page uses no presentational attributes | — | — | high | minor |
 | [`rgaa-presentational-elements-absent`](#rgaa-presentational-elements-absent) | Page uses no presentational elements | — | — | high | minor |
-| [`rgaa-required-field-indication`](#rgaa-required-field-indication) | Required fields show a required indication in their label | — | — | high | serious |
+| [`rgaa-required-field-indication`](#rgaa-required-field-indication) | Required fields show a required indication in their label | — | — | high | moderate |
 | [`rgaa-role-img-aria-name`](#rgaa-role-img-aria-name) | Elements with role="img" are named with aria-labelledby or aria-label | — | — | high | serious |
-| [`rgaa-script-button-name-present`](#rgaa-script-button-name-present) | Buttons outside a form have a name | — | — | high | serious |
+| [`rgaa-script-button-name-present`](#rgaa-script-button-name-present) | Buttons outside a form have a name | — | — | high | critical |
 | [`rgaa-skip-link-placement`](#rgaa-skip-link-placement) | Skip links are visible and at the same place on every page | — | — | medium | moderate |
 | [`rgaa-skip-link-present`](#rgaa-skip-link-present) | Pages have a skip link to the main content | — | — | high | moderate |
 | [`rgaa-svg-decorative-aria-hidden`](#rgaa-svg-decorative-aria-hidden) | Decorative SVGs are hidden with aria-hidden="true" | — | — | high | minor |
 | [`rgaa-svg-hidden-no-alternative`](#rgaa-svg-hidden-no-alternative) | Hidden decorative SVGs carry no text alternative | — | — | high | minor |
 | [`rgaa-svg-role-img`](#rgaa-svg-role-img) | SVGs with a text alternative have role="img" | — | — | high | serious |
 | [`rgaa-text-direction-marked`](#rgaa-text-direction-marked) | Text in the other reading direction is marked with dir | — | — | high | moderate |
-| [`rgaa-th-association-present`](#rgaa-th-association-present) | Table headers have an id, a scope or a header role | — | — | high | serious |
-| [`rgaa-th-scope-row-col`](#rgaa-th-scope-row-col) | Table headers use scope="row" or scope="col", the right one | — | — | high | moderate |
+| [`rgaa-th-association-present`](#rgaa-th-association-present) | Table headers have an id, a scope or a header role | — | — | high | moderate |
+| [`rgaa-th-scope-row-col`](#rgaa-th-scope-row-col) | Table headers use scope="row" or scope="col", the right one | — | — | high | serious |
 | [`rgaa-title-placeholder-identical`](#rgaa-title-placeholder-identical) | A form field's title and placeholder are identical | — | — | medium | moderate |
 | [`rgaa-valid-lang`](#rgaa-valid-lang) | Language code of a change of language is valid | — | — | high | moderate |
-| [`rgaa-video-captions-track-kind`](#rgaa-video-captions-track-kind) | Video caption tracks use kind="captions" | — | — | high | moderate |
+| [`rgaa-video-captions-track-kind`](#rgaa-video-captions-track-kind) | Video caption tracks use kind="captions" | — | — | high | serious |
 | [`rgaa-widget-label-in-name`](#rgaa-widget-label-in-name) | The accessible name of a scripted component contains its visible label | — | — | high | serious |
 
 ## Manual rules (43), never `fail`
@@ -125,14 +125,14 @@ See [`OUTPUT_SCHEMA.md`](https://github.com/SureA11y/core/blob/main/docs/OUTPUT_
 | [`rgaa-office-document-link`](#rgaa-office-document-link) | Downloadable office documents are accessible or have an accessible version | — | — | high | serious |
 | [`rgaa-quotation-review`](#rgaa-quotation-review) | Quotations use &lt;q&gt; or &lt;blockquote&gt; | — | — | high | minor |
 | [`rgaa-radio-group-present`](#rgaa-radio-group-present) | Radio buttons sharing a name are grouped | — | — | medium | serious |
-| [`rgaa-same-name-checkboxes-review`](#rgaa-same-name-checkboxes-review) | Sets of checkboxes and custom radio buttons are grouped if needed | — | — | medium | moderate |
-| [`rgaa-script-redirect-review`](#rgaa-script-redirect-review) | A timed redirection done by a script can be controlled | — | — | high | moderate |
-| [`rgaa-scripted-components-review`](#rgaa-scripted-components-review) | Scripted components are compatible with assistive technologies | — | — | medium | moderate |
+| [`rgaa-same-name-checkboxes-review`](#rgaa-same-name-checkboxes-review) | Sets of checkboxes and custom radio buttons are grouped if needed | — | — | medium | serious |
+| [`rgaa-script-redirect-review`](#rgaa-script-redirect-review) | A timed redirection done by a script can be controlled | — | — | high | serious |
+| [`rgaa-scripted-components-review`](#rgaa-scripted-components-review) | Scripted components are compatible with assistive technologies | — | — | medium | critical |
 | [`rgaa-select-fake-groups-review`](#rgaa-select-fake-groups-review) | Options are grouped with &lt;optgroup&gt;, not with fake heading options | — | — | high | moderate |
 | [`rgaa-status-message-review`](#rgaa-status-message-review) | Status messages use role="status", "alert", "log" or "progressbar" | — | — | high | moderate |
-| [`rgaa-table-title-adjacent`](#rgaa-table-title-adjacent) | A heading just before a data table is tied to it if it is its title | — | — | high | moderate |
-| [`rgaa-text-image-review`](#rgaa-text-image-review) | Images of text that carry information are replaced by styled text where possible | — | — | high | minor |
-| [`rgaa-tooltip-review`](#rgaa-tooltip-review) | Content shown on hover or focus can be dismissed, hovered and stays visible | — | — | high | minor |
+| [`rgaa-table-title-adjacent`](#rgaa-table-title-adjacent) | A heading just before a data table is tied to it if it is its title | — | — | high | minor |
+| [`rgaa-text-image-review`](#rgaa-text-image-review) | Images of text that carry information are replaced by styled text where possible | — | — | high | moderate |
+| [`rgaa-tooltip-review`](#rgaa-tooltip-review) | Content shown on hover or focus can be dismissed, hovered and stays visible | — | — | high | moderate |
 | [`rgaa-viewport-zoom-review`](#rgaa-viewport-zoom-review) | Text can reach 200% zoom despite a viewport meta tag that limits zoom | — | — | medium | serious |
 
 ## Profiles (1)
@@ -604,8 +604,8 @@ Checks that visible text has a contrast ratio of at least 4.5:1, or 3:1 for text
 
 | Severity | Key | When | Why |
 |---|---|---|---|
-| moderate | `reachesThreeToOne` | The text is below the ratio its size needs, but reaches 3:1. | It can still be read, but with effort for people with low vision: it meets 3:1, the contrast WCAG asks of large text and of graphics. |
-| serious | `belowThreeToOne` | The text is below 3:1. | Many people with low vision can't read it without zooming in or changing its colors: it is below 3:1, the lowest contrast WCAG asks of any text. |
+| moderate | `reachesThreeToOne` | The text is below the ratio its size needs, but reaches 3:1. | It can still be read, but with effort for people with low vision: it reaches 3:1, the contrast required of large text and of graphics. |
+| serious | `belowThreeToOne` | The text is below 3:1. | Many people with low vision can't read it without zooming in or changing its colors: it is below 3:1, the lowest contrast required of any text. |
 | serious | `notMeasured` | The contrast the letters are seen at is not known: they are drawn by an outline or a shadow whose best color reaches the ratio, or the measurement was lost or not completed. | If the text falls short, it could be as hard to read as text below 3:1, which many people with low vision can't read without help. |
 
 **Margin.** `contrast-ratio`, in a ratio: the value must reach the threshold, and the result's `margin` names the element that came closest while meeting it.
@@ -1724,6 +1724,13 @@ Checks whether a &lt;meta http-equiv="refresh"&gt; that sends the visitor to ano
 
 **Expectation.** A delay of 0 passes: the redirect is immediate (RGAA 13.1.2). Any other delay, however long, is asked about (cantTell) and never failed: 13.1.2 has no 20-hour exception, but a redirect from an obsolete address to the new version of the page is essential, and then the criterion is not applicable (13.1, particular cases). Only a person can tell which case this is.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `overTwentyHours` | The page sends the visitor to another address by itself after a delay over 20 hours. | A change this far off rarely interrupts anyone, though it still happens without the user asking. |
+| serious | `withinTwentyHours` | The page sends the visitor to another address by itself after a delay above 0 and at most 20 hours, without the user asking. | People who read slowly or use a screen reader lose their place, or the page, before they finish, and nothing on the page lets them stop it. |
+
 ### `rgaa-meta-refresh-no-url-timing`
 
 **Meta refresh waits 20 hours or more**
@@ -1735,6 +1742,12 @@ Checks that a &lt;meta http-equiv="refresh"&gt; that reloads the page waits at l
 **Applies to.** Applies to a run over a whole document whose first valid &lt;meta http-equiv="refresh"&gt; reloads the page itself: its content has a delay and no URL, an empty URL, or the page's own address. HTML acts only on the first valid meta refresh of a document, so later ones are not read. A meta refresh that sends the visitor to another address is a redirect, left to rgaa-meta-redirect-immediate (RGAA 13.1.2). A &lt;meta&gt; inside &lt;noscript&gt; is ignored, as it never applies with scripting on. A run narrowed by contextSelector or engineOptions.fragment is notApplicable.
 
 **Expectation.** The delay is 72000 seconds (20 hours) or more, the last condition of RGAA 13.1.1 (« La limite de temps entre deux rafraîchissements est de vingt heures, au moins »). A shorter delay, 0 included, fails: a meta refresh gives the visitor no way to stop, relaunch or lengthen it, and no warning, which are the other three conditions.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `timedReload` | The page reloads itself after a delay under 20 hours, 0 included, which the user can't stop, extend or be warned of. | People who read slowly or use a screen reader lose their place, or the page, before they finish, and nothing on the page lets them stop it. |
 
 ### `rgaa-modal-tab-order`
 
@@ -1835,6 +1848,12 @@ RGAA 1.2.3 (&lt;object&gt;) and 1.2.6 (&lt;embed&gt;): a decorative image has ar
 
 Asks (cantTell): an &lt;object&gt; with role="none"/"presentation", no aria-hidden="true" and content inside it (presentationWithContent): that content may be its alternative.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `decorativeExposed` | An image &lt;object&gt; or &lt;embed&gt; marked decorative keeps a text alternative, or has role="none" or "presentation" without aria-hidden="true". | Assistive technology may announce an image, or a text alternative, meant to be ignored, which adds noise but takes nothing away. |
+
 ### `rgaa-object-image-role-img`
 
 **Image objects have role="img" and a text alternative**
@@ -1858,6 +1877,12 @@ Passes: role="img" and a text alternative. Fails: no text alternative, no fallba
 - a text alternative without role="img". The test's first condition and step 3 of its methodology ask for both, so the alternative alone does not meet it: an informative image passes only through a link or button right after it or a replacement mechanism, and a decorative one fails 1.2.3, as it keeps an alternative;
 - no text alternative, but a link or button right after the &lt;object&gt; (does it lead to an alternative content?);
 - no text alternative, but fallback content inside the &lt;object&gt;, which RGAA does not list as a text alternative for 1.1.6.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `noTextAlternative` | An image &lt;object&gt; that may carry information has no text alternative with role="img": none at all, one without role="img", only content between &lt;object&gt; and &lt;/object&gt;, or only a link or button after it that may not lead to an alternative. | Assistive technology may render no text for what the image shows, so a screen reader user loses its content unless nearby text says the same. |
 
 ### `rgaa-office-document-link`
 
@@ -1889,6 +1914,12 @@ Checks that the label attribute of every &lt;optgroup&gt; in a &lt;select&gt; th
 
 **Expectation.** The label is not empty and not only whitespace. RGAA 11.8.3 asks whether the content of the label attribute is relevant, and an empty one names nothing. That is all this rule decides: whether a non-empty label is relevant is for a person.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `emptyLabel` | An option group's label attribute is empty or only white space. | Screen reader users hear the options without the name of their group, and must work out what they have in common from the options themselves. |
+
 ### `rgaa-optgroup-label-present`
 
 **Option groups have a label**
@@ -1901,11 +1932,17 @@ Checks that every &lt;optgroup&gt; in a &lt;select&gt; has a label attribute.
 
 **Expectation.** The &lt;optgroup&gt; has a label attribute (RGAA 11.8.2: « vérifier qu'il possède un attribut label »). An empty or whitespace-only label meets 11.8.2; that it names nothing is a relevance failure under 11.8.3, which this rule does not judge.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `missingLabel` | An option group of a list has no label attribute. | Screen reader users hear the options without the name of their group, and must work out what they have in common from the options themselves. |
+
 ### `rgaa-orientation-content-parity`
 
 **Content stays the same in portrait and landscape**
 
-automatic · no formal WCAG SC mapping · confidence medium · default severity moderate
+automatic · no formal WCAG SC mapping · confidence medium · default severity critical
 
 Lays the page out as portrait and as landscape and fails content shown in one orientation and missing from the other, and asks about elements an orientation media query hides when the page cannot be laid out (RGAA 13.9.1).
 
@@ -1917,6 +1954,14 @@ RGAA 13.9.1 asks that « le contenu proposé reste le même quel que soit le mod
 
 - Where the page has a layout (a browser), it is laid out as portrait and as landscape, and the text and image alternatives shown in each are compared, leaving out the text of buttons and disclosure triggers, which is « le moyen d'y accéder ». Content shown in one orientation and hidden in the other, with its text shown nowhere else there, is reported on the outermost element hidden. It fails (CONTENT_MISSING) when it is content in its own right (2 words of 4 characters or more), no menu button or disclosure is shown in that orientation, and no more than a fifth of the hidden block's words are shown there; otherwise its presentation may just differ (a table shown as cards, a menu behind a button, another image alternative), and it is asked about (CONTENT_MAY_DIFFER). It is asked about when what is hidden holds the main content (a "rotate your device" page, which the essential-orientation exception may allow; MAIN_CONTENT_HIDDEN); when a control shown in that orientation opens it, a menu collapsed behind a toggle, since the means of reaching content may differ (CONTENT_BEHIND_CONTROL); and when an element an orientation rule hides has no text to compare (hiddenInOrientation). A short text about the orientation itself ("rotate your device", in the five languages of the pack's messages) shown in one orientation only is not content missing from the other. The page passes when every content shown in one orientation is shown in the other.
 - Without a layout (jsdom), each element that a style rule inside an orientation condition hides with `display: none`, `visibility: hidden` or `visibility: collapse` is asked about (hiddenInOrientation).
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| critical | `mainContentHidden` | What one orientation hides holds the page's main content. | People whose device is fixed in that orientation, as on a wheelchair mount, cannot reach the content at all. |
+| serious | `contentMissing` | Content shown in one orientation is, or may be, missing from the other: hidden there, behind a control, or shown in another form. | People whose device is fixed in the other orientation can reach that content only with help, though the rest of the page stays usable. |
+| critical | `notCompared` | An element that a style rule for one orientation hides could not be compared with the other orientation. | It may hold content, the main content included, that people whose device is fixed in one orientation cannot reach. |
 
 ### `rgaa-page-language-present`
 
@@ -1936,6 +1981,12 @@ RGAA 8.3.1 accepts either of two conditions: the language (lang and/or xml:lang)
 - passes when &lt;html&gt; has a non-empty xml:lang and no lang, on an XHTML 1.1 page or a page parsed as XML, where xml:lang is the attribute the methodology asks for; on any other page it asks (cantTell), because the glossary "Langue par défaut" makes lang mandatory for HTML 4 and HTML5 and requires both attributes for XHTML 1.0 served as text/html, while the test's wording (« lang et/ou xml:lang ») accepts either;
 - otherwise, passes when every text in &lt;body&gt; has an ancestor, itself included, whose nearest lang or xml:lang is non-empty, and asks when some of that text depends on xml:lang alone in the same conditions;
 - fails when some rendered text in &lt;body&gt; has no language at all, or when no element carries a language.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `noLanguage` | Text of the page has no default language: none on &lt;html&gt; or on the text or a parent, or only an attribute the page's document type does not use for it. | Screen readers read that text in the user's default language, which mispronounces it in any other, so a listener must switch the language by hand to follow it. |
 
 ### `rgaa-page-title-unique`
 
@@ -1957,6 +2008,12 @@ RGAA 8.6.1 asks that the title be relevant, and the glossary entry « Titre de p
 
 It passes when no other page shares the title.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `titleShared` | The page's title is the same as another page's of the site, or could not be compared with any. | Users who move between tabs or windows, or hear the title first with a screen reader, can't tell which page they are on without reading it. |
+
 ### `rgaa-page-zones-reachable`
 
 **Each area of the page can be reached or skipped**
@@ -1975,6 +2032,12 @@ RGAA 12.6.1: each area has a landmark matching its nature, a heading that says w
 - It never fails, since which blocks are areas is a person's call. It asks about an area found from its name, without a landmark: when a heading opens it (whether the heading says what it holds, ZONE_HEADING), a same-page link just before it skips it (ZONE_SKIP_LINK), a button just before it controls it (ZONE_TOGGLE), or a same-page link leads to it (whether that link is visible, ZONE_QUICK_LINK); and when it has none of these (ZONE_NO_MECHANISM). A page with no main landmark is asked about too (MAIN_NOT_FOUND).
 - It also asks about each block outside every area it found that holds links to other pages or places (ZONE_UNIDENTIFIED): a header, navigation or footer whose markup names it in no way the rule recognises, which would otherwise leave the page passing unseen. The block is the outermost element around those links that holds no area. Same-page links are left out, since a skip link sits there.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `zoneUnreachable` | An area of the page, the main content included, has no landmark, no heading that says what it holds, and no link or button to reach, skip or hide it. | Keyboard and screen reader users must move through the content before the area to reach it: usable, but with extra effort. |
+
 ### `rgaa-presentational-attributes-absent`
 
 **Page uses no presentational attributes**
@@ -1987,6 +2050,12 @@ Checks that no HTML element carries one of the presentational attributes RGAA li
 
 **Expectation.** No HTML element carries align, alink, background, bgcolor, border, cellpadding, cellspacing, char, charoff, clear, color, compact, frameborder, hspace, link, marginheight, marginwidth, text, valign, vlink or vspace; size is allowed only on &lt;select&gt;, and width and height only on &lt;img&gt;, &lt;object&gt;, &lt;embed&gt;, &lt;canvas&gt; and &lt;svg&gt;. That is RGAA 10.1.2's list as written, so width and height on an &lt;iframe&gt; or a &lt;video&gt;, and size on an &lt;input&gt;, are reported too. Width and height on a &lt;source&gt; in a &lt;picture&gt; are allowed like those on &lt;img&gt;: they give the dimensions of that image candidate, which HTML added in 2021, after RGAA's list was written; this is the pack's reading of a list that predates them. On any other &lt;source&gt; they are reported. One occurrence per element, naming every such attribute it carries.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `presentationalAttribute` | An HTML element carries a presentational attribute that RGAA lists, such as align, bgcolor or border. | Presentation written into the markup is harder for a person to replace with their own colours, sizes or spacing, though the content stays available. |
+
 ### `rgaa-presentational-elements-absent`
 
 **Page uses no presentational elements**
@@ -1998,6 +2067,12 @@ Checks that the page contains none of the presentational elements RGAA lists, su
 **Applies to.** Applies to any scan scope; whether it contains one of the elements RGAA 10.1.1 lists is always an answerable question.
 
 **Expectation.** None of &lt;basefont&gt;, &lt;big&gt;, &lt;blink&gt;, &lt;center&gt;, &lt;font&gt;, &lt;marquee&gt;, &lt;s&gt;, &lt;strike&gt; or &lt;tt&gt; is present, and &lt;u&gt; is not present either unless the document has the HTML5 doctype, which gave &lt;u&gt; a meaning of its own. That is RGAA 10.1.1's list as written: it includes &lt;s&gt;, which HTML5 keeps.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `presentationalElement` | The page uses a presentational element that RGAA lists, such as &lt;font&gt;, &lt;center&gt; or &lt;big&gt;. | Presentation written into the markup is harder for a person to replace with their own colours, sizes or spacing, though the content stays available. |
 
 ### `rgaa-quotation-review`
 
@@ -2039,7 +2114,7 @@ Flags a set of radio buttons with the same name that is not inside one fieldset,
 
 **Required fields show a required indication in their label**
 
-automatic · no formal WCAG SC mapping · confidence high · default severity serious
+automatic · no formal WCAG SC mapping · confidence high · default severity moderate
 
 Checks each required field of a form with two or more fields: fails one whose visible label and linked passages show no required indication, or whose « * » is explained only after its first use or never; asks where an icon, a legend or styles may carry it.
 
@@ -2049,6 +2124,12 @@ Checks each required field of a form with two or more fields: fails one whose vi
 
 - 11.10.2: a field with `required` or aria-required="true" shows a required indication (glossary « Indication de champ obligatoire »: text such as « obligatoire », or a sign such as « * ») visibly in its label or in a passage of text linked by aria-labelledby or aria-describedby. With a visible label, no indication in it or in those passages, none next to the field, and no image, icon or generated content that could be one, it fails (requiredNotIndicated). A sentence such as « tous les champs sont obligatoires » not linked to the field does not make up for it (allFieldsRequiredSentence): the particular case of 11.10 keeps the test applicable when all the fields are required. Linked by aria-describedby or aria-labelledby, the sentence is an indication in a linked passage, and passes. An indication found only next to the field, in a placeholder or a legend, an image or an icon, or a label hidden from view, is asked about (cantTell), as is a sentence with an exception (« sauf mention contraire »), which says optional fields are marked in some way the rule may not read (allFieldsRequiredWithException).
 - Glossary note: a sign such as « * » must be explained « visuellement et dans l'ordre du code source, avant la première utilisation ». When the page explains it only after the first field that uses it, that field fails (markerExplainedAfter). When the page never explains it, a field with `required` or aria-required="true" fails (markerNotExplained) and any other is asked about, since the sign may not mean "required" there.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `notIndicated` | A required field shows no required indication in its label or a passage of text linked to it, or uses a sign such as « * » that the page explains only after it, or never. | People who do not see or understand that the field is required find out only from an error after sending the form, and must go back to fill it in. |
 
 ### `rgaa-role-img-aria-name`
 
@@ -2062,11 +2143,18 @@ Checks that each exposed element with role="img" (other than &lt;img&gt; and an 
 
 **Expectation.** The element has a text alternative from one of the two sources RGAA 1.1.1 step 4 lists for role="img": text referenced by aria-labelledby, or a non-empty aria-label. A name that comes only from the title attribute, or no name at all, fails: the glossary entry "Alternative textuelle (image)" lists title for &lt;img&gt;, &lt;input type="image"&gt;, &lt;object&gt; and &lt;embed&gt; only. An element in the SVG namespace (a &lt;g role="img"&gt;, for example) named by a &lt;title&gt; child passes: since RGAA 4.1.2 the glossary entry "Alternative textuelle (image)" counts an SVG's &lt;title&gt; as its alternative, and 1.1.5 step 5 lists it.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `noTextAlternative` | An element with role="img" has no text alternative. | A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same. |
+| minor | `titleOnly` | An element with role="img" is named only by its title attribute. | Screen readers still read the title as the image's text alternative, so its content usually reaches the person. |
+
 ### `rgaa-same-name-checkboxes-review`
 
 **Sets of checkboxes and custom radio buttons are grouped if needed**
 
-manual · no formal WCAG SC mapping · confidence medium · default severity moderate
+manual · no formal WCAG SC mapping · confidence medium · default severity serious
 
 Flags two or more checkboxes sharing a name, or two or more role="radio" elements in one parent, that are not inside a fieldset or a role="group" (or, for radios, role="radiogroup"), for a person to decide whether they need grouping.
 
@@ -2074,11 +2162,17 @@ Flags two or more checkboxes sharing a name, or two or more role="radio" element
 
 **Expectation.** RGAA 11.5.1: « Les champs de même nature sont regroupés dans une balise &lt;fieldset&gt; », « dans une balise possédant un attribut WAI-ARIA role="group" », and, for radios (role="radio" included), « dans une balise possédant un attribut WAI-ARIA role="radiogroup" ou role="group" », « si nécessaire ». The glossary « Champs de même nature » names « un ensemble de boutons radio ou de cases à cocher qui se rapportent à une question » and adds that they « doivent être regroupés lorsque les intitulés de label ne sont pas suffisants ». A set with no common group is asked about (ungroupedCheckboxes, ungroupedRadios), since only a person can tell whether its labels are enough.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `groupUnnamed` | Checkboxes or radio buttons that answer one question are not in a group that names it. | A screen reader user hears the options without the question they answer, and has to find it in the text around them. |
+
 ### `rgaa-script-button-name-present`
 
 **Buttons outside a form have a name**
 
-automatic · no formal WCAG SC mapping · confidence high · default severity serious
+automatic · no formal WCAG SC mapping · confidence high · default severity critical
 
 Checks that each button outside a form, a component only a script can drive, has a name that RGAA 7.1.3 can judge.
 
@@ -2086,11 +2180,18 @@ Checks that each button outside a form, a component only a script can drive, has
 
 **Expectation.** RGAA 7.1.3: « Le composant possède un nom pertinent ». Unlike 7.1.1, the test offers no alternative. A button with no name at all (no aria-labelledby, aria-label, content, value, alt or title) has none to be relevant and fails (nameMissing). An &lt;input type="image"&gt; with no alt, aria-label, aria-labelledby or title, which the browser names with a generic "Submit", is asked about (imageButtonNoAlt). Whether a name is relevant is left to a person.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| critical | `nameMissing` | The button has no accessible name. | Screen reader users can't tell what the button does without working it out from what is around it, and speech input users can't call it by name. |
+| moderate | `defaultName` | An image button's only name is the browser's default, such as "Submit", which does not say what it does. | The button can still be found and pressed, but a screen reader user hears a generic name and has to work out its purpose from what is around it. |
+
 ### `rgaa-script-redirect-review`
 
 **A timed redirection done by a script can be controlled**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags each inline script that loads another address from a timer, for a person to check that the user can stop, extend or be warned of the redirection.
 
@@ -2098,17 +2199,29 @@ Flags each inline script that loads another address from a timer, for a person t
 
 **Expectation.** RGAA 13.1.3: each redirection done by a script lets the user stop or restart it, extend its time limit ten times at least, or be warned with twenty seconds to extend it, unless the limit is twenty hours or more. A timed redirection is asked about (timedScriptRedirect), for a person to check which of these holds.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `timedChange` | A script sends the visitor to another address after a delay, which the user can't stop, extend or be warned of. | People who read slowly or use a screen reader lose their place, or the page, before they finish, and nothing on the page lets them stop it. |
+
 ### `rgaa-scripted-components-review`
 
 **Scripted components are compatible with assistive technologies**
 
-manual · no formal WCAG SC mapping · confidence medium · default severity moderate
+manual · no formal WCAG SC mapping · confidence medium · default severity critical
 
 On a page with script, asks a person to check every scripted component against RGAA 7.1 (name, role, value, settings and state changes exposed and rendered by assistive technologies, a name that contains the visible label), and lists the elements in the markup that look like scripted components as a starting point.
 
 **Applies to.** Applies to every page that contains script, in the scanned document or any open shadow root inside it: an executable &lt;script&gt; element, an inline event handler attribute (onclick and the like) on any element, a href, src, action or formaction starting with "javascript:", or a custom element (a tag name with a hyphen, which only works through script). A page with none of these is notApplicable: RGAA 7.1 asks about scripts, and with no script nothing can create or drive a custom component.
 
 **Expectation.** Always cantTell on a page with script, never pass or fail. One occurrence at the scan root asks a person to check that every scripted component exposes its name, role, value, settings and state changes to assistive technologies (RGAA 7.1.1), is rendered correctly by them (7.1.2) and has a relevant name and role, with a name that contains its visible label (7.1.3), or that an accessible alternative exists. Behaviour attached from script files (addEventListener) cannot be seen in the markup, so this question stands even when nothing else is listed. After it, one occurrence per candidate element found in the markup, as a starting list for the auditor, never a complete one.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| critical | `componentNotExposed` | A scripted component's name, role, value, settings or state changes are not exposed to assistive technology, or its name does not contain its visible label. | Depending on what is missing, a screen reader or speech input user may be unable to identify or operate the component at all. |
 
 ### `rgaa-select-fake-groups-review`
 
@@ -2121,6 +2234,12 @@ Flags each &lt;select&gt; without &lt;optgroup&gt; whose options include disable
 **Applies to.** Applies to &lt;select&gt; elements with no &lt;optgroup&gt; that hold an option used as a group heading: two disabled options or more after the first one (a single one is often an item out of stock), or an option whose text is framed by dashes or similar signs (« -- Europe -- », « === Fruits === »). The first option, often a « Choisissez » placeholder, is left out. A page with none is notApplicable.
 
 **Expectation.** RGAA 11.8.1: « les items de même nature d'une liste de choix sont-ils regroupés avec une balise &lt;optgroup&gt;, si nécessaire ? » A fake heading option shows that the author grouped the items visually; assistive technologies read it as one more choice. Whether grouping is needed is for a person, so the list is asked about (fakeGroupHeading).
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `fakeGroups` | The options of a list are grouped by options that stand in for headings instead of &lt;optgroup&gt;. | Screen reader users hear the headings as options and don't hear each option's group, so they must work out the grouping from the order. |
 
 ### `rgaa-skip-link-placement`
 
@@ -2141,6 +2260,14 @@ RGAA 12.7.2, conditions 1 to 3: the link sits at the same place in the presentat
 
 It passes when it is visible, at least on focus, and every other page shows it at the same place and in the same focus order.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `notVisible` | The link to the main content stays invisible when it takes focus. | Sighted keyboard users don't see the link, so they don't know to use it and tab through the repeated blocks to reach the content. |
+| moderate | `notChecked` | Whether the link shows on focus, or sits at the same place as on the site's other pages, could not be checked. | The link may stay unseen by sighted keyboard users, who would then tab through the repeated blocks to reach the content. |
+| minor | `placeDiffers` | Another page of the site shows the link at another place, or in another focus order. | People who learn where the link is must look for it again on some pages, though it still works and shows when focused. |
+
 ### `rgaa-skip-link-present`
 
 **Pages have a skip link to the main content**
@@ -2159,6 +2286,12 @@ A same-page link outside the main content zone leads to it: its fragment resolve
 - on a skip link whose target does not exist, whether or not the page has navigation.
 
 A link whose target does not exist fails as a broken skip link only when its name or fragment says it leads to the content (« contenu », content, main, principal…); a broken first link that names something else (cookie settings, a menu) is no skip link to the content. It asks instead of failing when no navigation block comes before the main zone and no link leads to it (a one-page site may not need one), and on a skip link whose target exists but is hidden, sits before the zone with links or other focusable elements, but no navigation block, between the two, or sits inside the zone after links or other focusable elements outside navigation, and on a link to the content whose target lies before a navigation block that precedes the zone (a wrapper around a section menu and &lt;main&gt;). A skip link to a target inside navigation, after the zone, or with navigation between it and the zone leads elsewhere (to a menu, a search form, the footer) and does not count. A working skip link inside aria-hidden="true" is asked about (skipLinkAriaHidden): it works with the keyboard, but screen reader users cannot find it.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `noBypass` | No working link leads to the main content from before it: none at all, one whose target is missing, hidden or elsewhere, or one hidden from assistive technology; or the main content could not be located. | Keyboard and screen reader users must move through the repeated blocks before the main content to reach it: usable, but with extra effort. |
 
 ### `rgaa-status-message-review`
 
@@ -2179,6 +2312,13 @@ An element inside one with such a role is left out. A page with none is notAppli
 
 **Expectation.** RGAA 7.5.1 to 7.5.3: a status message telling of a success, a result or a state uses role="status"; one with a suggestion or an error, role="alert"; one with a progress, role="log", "progressbar" or "status". The methodology also accepts aria-live with aria-atomic="true", polite for a status and assertive for an alert, and aria-live="polite" for a log, which depends on what the message says. Whether the element is a status message (glossary « Message de statut »: a change in the content that informs the user without a change of context) is for a person, so each one is asked about.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `notAnnounced` | A status message has no status, alert, log or progressbar role and no aria-live. | Screen reader users aren't told of the status message and may miss the change, unless they search the page for it. |
+| minor | `roleMissing` | A status message has aria-live but not the status, alert, log or progressbar role it needs. | Screen readers still announce the message through aria-live, though perhaps not with the urgency its kind calls for. |
+
 ### `rgaa-svg-decorative-aria-hidden`
 
 **Decorative SVGs are hidden with aria-hidden="true"**
@@ -2196,6 +2336,12 @@ RGAA 1.2.4 asks a decorative &lt;svg&gt; for aria-hidden="true", and for no alte
 - An &lt;svg&gt; with role="presentation" or role="none" fails (presentationWithoutAriaHidden): the author marks it decorative, and unlike 1.2.1 for &lt;img&gt;, 1.2.4 accepts only aria-hidden="true".
 - Any other is asked about (cantTell): if it is decorative, such as an icon beside a button's text, it fails 1.2.4; if it carries information, 1.1.5 applies instead, which rgaa-svg-role-img and svg-text-alternative-present check. The 1.2.x methodology leaves that call to a person.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `decorativeExposed` | An &lt;svg&gt; that is or may be decorative is exposed to assistive technology: role="none" or "presentation" without aria-hidden="true", or no marking at all. | Screen reader users may hear an image meant to be ignored, which adds noise but takes nothing away. |
+
 ### `rgaa-svg-hidden-no-alternative`
 
 **Hidden decorative SVGs carry no text alternative**
@@ -2207,6 +2353,12 @@ Checks that an &lt;svg&gt; with aria-hidden="true" has no aria-label, aria-label
 **Applies to.** Applies to &lt;svg&gt; elements with aria-hidden="true", outer ones only, that draw something of their own. A sprite sheet, an &lt;svg&gt; whose children are only &lt;defs&gt;, &lt;symbol&gt;, &lt;title&gt;, &lt;desc&gt;, &lt;style&gt; and other elements that are never drawn, is no image (glossary « Image de décoration »): its symbols are checked where a &lt;use&gt; draws them. A page with none is notApplicable.
 
 **Expectation.** Neither the &lt;svg&gt; nor anything in it has an aria-label, aria-labelledby or title attribute with text, and any &lt;title&gt; or &lt;desc&gt; in it is empty (RGAA 1.2.4). aria-hidden="true" marks the SVG decorative, so it fails 1.2.4. If it in fact carries information, hiding it breaks 1.1.5 instead, which img-alt-decorative asks about: the SVG fails one of the two criteria, not both. Content drawn through &lt;use href="#id"&gt; (or xlink:href) counts as the SVG's own: the note of RGAA criterion 1.2 says 1.2.4 also applies to the &lt;svg&gt; or &lt;symbol&gt; a &lt;use&gt; element points to. Only same-document references are followed, recursively; an external file is not fetched.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `hiddenHasAlternative` | An &lt;svg&gt; with aria-hidden="true" keeps a text alternative: an aria-label, aria-labelledby or title attribute, or a non-empty &lt;title&gt; or &lt;desc&gt;. | The image and its alternative are both hidden from assistive technology, so the person loses nothing if the image only decorates. |
 
 ### `rgaa-svg-role-img`
 
@@ -2220,17 +2372,29 @@ Checks that an &lt;svg&gt; named by aria-labelledby, aria-label or &lt;title&gt;
 
 **Expectation.** The &lt;svg&gt; has role="img" (RGAA 1.1.5 step 3; step 4: "Si ce n'est pas le cas, le test est invalidé"), and has an alternative from one of the sources step 5 lists: the content of its &lt;title&gt;, aria-labelledby or aria-label. An alternative without role="img" fails when the SVG certainly carries information: it has a caption (a &lt;figure&gt; with a &lt;figcaption&gt;), or it takes focus itself (tabindex 0 or more). Otherwise it is asked about (cantTell): an icon beside a button's text is decorative, and then it fails 1.2.4 instead, which requires aria-hidden="true" and no alternative; the 1.1.5 methodology leaves that call to a person (« déterminer si l'image est porteuse d'information »). An &lt;svg role="img"&gt; named by its &lt;title&gt; alone passes: RGAA 4.1.2 added "Contenu de l'élément &lt;title&gt;" to step 5 (notes de révision 4.1 vers 4.1.2).
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `missingRoleImg` | An &lt;svg&gt; with a text alternative, which carries or may carry information, has no role="img". | Some browsers and screen readers do not render the alternative of an &lt;svg&gt; without role="img", so a screen reader user may get no text for what it shows unless nearby text says the same. |
+
 ### `rgaa-table-title-adjacent`
 
 **A heading just before a data table is tied to it if it is its title**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity minor
 
 Flags each data table with no caption or name that comes right after a heading, for a person to check whether the heading is the table's title and should be tied to it.
 
 **Applies to.** Applies to visible data tables (a &lt;table&gt; with a &lt;th&gt;, not role="presentation" or "none") with no &lt;caption&gt;, title, aria-label or aria-labelledby, whose previous element is a heading (&lt;h1&gt;-&lt;h6&gt;, or role="heading"). A page with none is notApplicable.
 
 **Expectation.** RGAA 5.4.1: « Pour chaque tableau de données ayant un titre, le titre est-il correctement associé au tableau de données ? » A heading right before the table may be the table's title, given as plain text and not tied to it, or the title of the section the table belongs to: a person decides (adjacentHeading). If it is the table's title, a &lt;caption&gt; or aria-labelledby ties it.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `titleNotTied` | A heading just before a data table is its title but is not tied to it as its caption or name. | Screen reader users hear the heading before the table, but it isn't given as the table's name when they move to the table. |
 
 ### `rgaa-text-direction-marked`
 
@@ -2251,11 +2415,18 @@ RGAA 8.10.1: « chaque texte dont le sens de lecture est différent du sens de l
 
 It asks (cantTell) where the characters may not be words of such a language, as a whole element (shortText) or a run inside other text (shortRun): a right-to-left run with fewer than two letters (a single letter, Arabic-Indic digits, a sign of those blocks such as ﷼), Arabic Mathematical Alphabetic Symbols (U+1EE00 to U+1EEFF), or a left-to-right run of one or two words in a right-to-left context (a brand name, an acronym). Text with no letter at all (Western digits, punctuation) is not looked at.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `directionNotMarked` | Text that reads in the other direction from its context has no dir attribute around it. | Its punctuation, numbers or neighbouring words can show in the wrong order, so a reader must work out the intended order, though the words themselves remain. |
+| minor | `bdiWithoutDir` | The text is in a &lt;bdi&gt; with no dir attribute. | The browser already isolates the text and shows it in its own direction, so little is lost to the reader. |
+
 ### `rgaa-text-image-review`
 
 **Images of text that carry information are replaced by styled text where possible**
 
-manual · no formal WCAG SC mapping · confidence high · default severity minor
+manual · no formal WCAG SC mapping · confidence high · default severity moderate
 
 Flags image buttons, images in headings and images named like text or banners, outside logos, for a person to check whether they show text that styled text could replace.
 
@@ -2263,11 +2434,17 @@ Flags image buttons, images in headings and images named like text or banners, o
 
 **Expectation.** RGAA 1.8.1 and 1.8.2: each informative image of text, « en l’absence d’un mécanisme de remplacement, doit si possible être remplacée par du texte stylé ». Whether the image holds text, whether a replacement mechanism exists, and whether its rendering is essential are for a person, so each such image is asked about (imageButton, imageInHeading, textImageName), one occurrence per element.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `imageOfText` | The image shows text that could be real text. | People who enlarge text or change its colours or spacing can't do so for this text, and it blurs when zoomed, though it can still be read. |
+
 ### `rgaa-th-association-present`
 
 **Table headers have an id, a scope or a header role**
 
-automatic · no formal WCAG SC mapping · confidence high · default severity serious
+automatic · no formal WCAG SC mapping · confidence high · default severity moderate
 
 Fails a &lt;th&gt; with no id, scope or header role in a table with headers on both axes; asks about other tables whose headers have none.
 
@@ -2281,11 +2458,18 @@ RGAA 5.7.1: each &lt;th&gt; « s'appliquant à la totalité de la ligne ou de la
 - A table whose headers all sit in a single row or a single column passes: criterion 5.7's particular case lets such headers be &lt;th&gt; without scope.
 - Elsewhere, the table is asked about once (noAssociationSimple): with spans, or headers that do not line up as a first row and first column, a header may cover only part of a row or column, which 5.7.1 leaves to 5.7.3.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `inferred` | A header of a table with headers on its first row and first column has no id, scope or header role. | Browsers then work out the header's direction themselves, usually correctly, so screen reader users rarely lose the link between header and cells. |
+| moderate | `complexTable` | A table with merged cells, or headers outside a first row and column, has headers with no id, scope or header role. | Browsers guess less reliably which cells such headers cover, so screen reader users may hear some cells with the wrong headers, or none, and must work them out from the table. |
+
 ### `rgaa-th-scope-row-col`
 
 **Table headers use scope="row" or scope="col", the right one**
 
-automatic · no formal WCAG SC mapping · confidence high · default severity moderate
+automatic · no formal WCAG SC mapping · confidence high · default severity serious
 
 Checks that every &lt;th&gt; with a scope attribute uses scope="row" or scope="col", which RGAA requires, and that the value matches whether the header heads a row or a column.
 
@@ -2297,6 +2481,13 @@ RGAA gives a &lt;th&gt; two choices. A header over a whole row or column that ha
 
 - a scope other than row or col (rowgroup, colgroup, a misspelt or empty value) fails (otherScope): the header fails 5.7.2 if it covers a whole row or column, and 5.7.3 if it covers part of one;
 - a scope pointing the wrong way fails (wrongAxis): scope="col" on the first cell of a body row whose other cells are &lt;td&gt;, under a first row of &lt;th&gt; only (a row header), and scope="row" on a cell of a first row of &lt;th&gt; only, above rows that start with a &lt;td&gt; (a column header). A table with a rowspan or colspan is left out of this check, since the cells' places are then a person's call.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `otherScope` | A header's scope is neither row nor col: rowgroup, colgroup, or a misspelt or empty value. | Browsers apply rowgroup and colgroup, and work out the direction of other headers themselves, usually correctly, so screen reader users rarely lose the link between header and cells. |
+| serious | `wrongAxis` | A header's scope points the wrong way: col on a row header, or row on a column header. | Screen reader users hear the header with cells it does not describe, and not with those it does, so they must work out what each value means from the table's layout. |
 
 ### `rgaa-title-placeholder-identical`
 
@@ -2310,17 +2501,29 @@ Asks about form fields whose title and placeholder are both present but differ: 
 
 **Expectation.** RGAA's glossary entry "Étiquette de champ de formulaire" says that a placeholder « est susceptible d'être restitué à la place de l'attribut title » and that « lorsque ces deux attributs title et placeholder sont présents, ils doivent être identiques ». A field whose two values are the same once whitespace is collapsed passes.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `titlePlaceholderDiffer` | A field's title and placeholder are both present and differ. | Assistive technologies may read either one as the field's label, so a person may hear a label other than the one others see, and must work out which applies. |
+
 ### `rgaa-tooltip-review`
 
 **Content shown on hover or focus can be dismissed, hovered and stays visible**
 
-manual · no formal WCAG SC mapping · confidence high · default severity minor
+manual · no formal WCAG SC mapping · confidence high · default severity moderate
 
 Flags author tooltips and popovers (role="tooltip", or a tooltip library attribute), for a person to check that what they show can be dismissed with Escape, hovered, and stays until the pointer or focus leaves.
 
 **Applies to.** Applies to author tooltips and popovers: an element with role="tooltip", and a visible element with a tooltip library's attribute (data-tooltip, data-tippy-content, data-balloon, or data-toggle / data-bs-toggle set to "tooltip", or to "popover" with a hover or focus trigger, since a popover otherwise opens on click). A role="tooltip" referenced by aria-describedby or aria-labelledby is reported on the element that references it. The title attribute is left out: 10.13's particular case makes content « contrôlé par l’agent utilisateur (par exemple, attribut title) » not applicable. A page with none is notApplicable.
 
 **Expectation.** RGAA 10.13: content that appears on hover or focus can be hidden by the user without moving the pointer or the focus (10.13.1), can be hovered without disappearing (10.13.2), and stays visible until the pointer or focus leaves, the user hides it, or it is no longer valid (10.13.3). Each is behaviour a script decides, so every tooltip is asked about, once per test, so that each answer is filed under its own test: tooltipRoleDismiss, tooltipRoleHover and tooltipRolePersist for a role="tooltip" (10.13.1, 10.13.2, 10.13.3), and the same for a library attribute (tooltipAttribute…).
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `contentOnHover` | A tooltip can't be dismissed with Escape, can't be hovered, or doesn't stay until the pointer or focus leaves. | People who zoom in or use a magnifier may be unable to read the tooltip, or what it covers, without moving away and back. |
 
 ### `rgaa-valid-lang`
 
@@ -2344,7 +2547,7 @@ Checks that the language code of lang on elements other than &lt;html&gt; is a v
 
 **Video caption tracks use kind="captions"**
 
-automatic · no formal WCAG SC mapping · confidence high · default severity moderate
+automatic · no formal WCAG SC mapping · confidence high · default severity serious
 
 Checks that a &lt;video&gt; with text tracks has at least one &lt;track kind="captions"&gt;, not only subtitles, and asks when its subtitles may be translations.
 
@@ -2358,6 +2561,13 @@ At least one of those tracks has kind="captions" (RGAA 4.3.2). When the only tra
 - fail when a subtitles track has a srclang in the language of the video, as the lang attribute of the &lt;video&gt; itself gives it (primary subtag), or a label that names captions (« sourds et malentendants », SME, SDH, CC): it is captions that do not say so;
 - cantTell otherwise: the track may be a translation, which is not a caption track (glossary « Sous-titres synchronisés », note 2), and then 4.3.2 does not apply and the question is 4.3.1's. The page's language is no evidence of the audio's: an English talk with French subtitles on a French page is a translation.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `neverShown` | A text track of the video has a kind HTML does not know, such as "caption", so it is never shown. | Deaf and hard-of-hearing users miss the video's dialogue and sounds unless a transcript or captioned version is offered elsewhere. |
+| moderate | `notMarkedCaptions` | The video's captions are, or may be, marked as subtitles instead of kind="captions". | The text still shows when chosen, but players that pick captions for deaf and hard-of-hearing users do not offer it as such, so they must find it among the subtitles. |
+
 ### `rgaa-viewport-zoom-review`
 
 **Text can reach 200% zoom despite a viewport meta tag that limits zoom**
@@ -2370,6 +2580,12 @@ Flags a &lt;meta name="viewport"&gt; that disables zoom or caps it below 200%, f
 
 **Expectation.** Always cantTell on such a tag, never pass or fail. RGAA 10.4.2 is met when text can be enlarged to 200% by any one of: the browser's text zoom, its graphic zoom, or a zoom control provided by the site (« selon une de ces conditions »). The viewport meta tag acts only on pinch zoom, which desktop browsers do not use, so whether it stops all three depends on the test environment. A person checks them.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `textNotEnlarged` | Neither the browser's text zoom, its page zoom nor a control of the site enlarges all the text of the page to 200%. | People with low vision can't enlarge the text as far as they need to read it, and must turn to other tools. |
+
 ### `rgaa-widget-label-in-name`
 
 **The accessible name of a scripted component contains its visible label**
@@ -2381,3 +2597,9 @@ Checks that an element with an ARIA widget role (tab, menu item, tree item, grid
 **Applies to.** Applies to elements with an explicit ARIA widget role that is neither a link, a button nor a form field (tab, menuitem, menuitemcheckbox, menuitemradio, treeitem, gridcell, option), and to buttons outside a form, whose visible text (or value) is their visible label, and that carry an aria-label or an aria-labelledby. Such a role marks a component built with a script (glossary "Composant d'interface"), and a button outside a form does nothing unless a script drives it; the buttons inside a form are 11.9.2's. A page with no such element is notApplicable.
 
 **Expectation.** RGAA 7.1.3 methodology step 2: the component's accessible name contains its visible label. Punctuation and capital letters are ignored (the particular cases of 7.1.3); accents are not folded. An accessible name that does not contain its words, in order, fails: an abbreviation written out, a word with another ending or text in parentheses left out gets no exception. Only the accessible name is checked; a title is not.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `labelNotInName` | The component's accessible name does not contain its visible label's words, together and in order. | Speech input users can't operate the component by saying the label they see, and must fall back on slower ways such as numbered overlays or a mouse grid. |
