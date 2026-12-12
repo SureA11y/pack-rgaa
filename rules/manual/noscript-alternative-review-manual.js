@@ -39,6 +39,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'alternativeLacking',
+      when: 'With JavaScript off, the <noscript> content gives less than the script does, such as only a message asking to turn JavaScript on.',
+      why: "People who browse with JavaScript off don't get that content or function unless they turn it on.",
+      i18n: {
+        whenKey: 'noscriptAlternativeReview_severity_alternativeLacking_when',
+        whyKey: 'noscriptAlternativeReview_severity_alternativeLacking_why'
+      }
+    }
+  ],
   category: 'robust',
   type: 'manual',
   defaultConfidence: 'high',

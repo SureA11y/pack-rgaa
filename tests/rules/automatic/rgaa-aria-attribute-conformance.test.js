@@ -199,6 +199,43 @@ test(`${RULE_ID}: aria-hidden on <html> and aria-hidden="true" on <body> fail`, 
   );
 });
 
+test(`${RULE_ID}: aria-hidden="true" on <html> or <body> is critical, another value on <html> moderate`, () => {
+  for (const [htmlAttr, bodyAttr, severity, key] of [
+    [' aria-hidden="true"', '', 'critical', 'pageHidden'],
+    ['', ' aria-hidden="true"', 'critical', 'pageHidden'],
+    [' aria-hidden="false"', '', 'moderate', 'stateConflict']
+  ]) {
+    const result = runa11yCoreOnHtml(
+      `<!doctype html><html lang="en"${htmlAttr}><head><title>t</title></head><body${bodyAttr}><p>x</p></body></html>`,
+      RUN
+    );
+    const rule = assertRule(result, RULE_ID, 'fail', { minOccurrences: 1, maxOccurrences: 1 });
+    assert.equal(rule.occurrences[0].severity, severity, htmlAttr + bodyAttr);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, htmlAttr + bodyAttr);
+    assert.equal(rule.severity, severity, htmlAttr + bodyAttr);
+    assert.equal(rule.error || null, null);
+  }
+});
+
+test(`${RULE_ID}: each reason code takes the severity of the core rule that checks the same thing`, () => {
+  for (const [body, severity, key] of [
+    ['<button aria-labeledby="x">a</button>', 'moderate', 'attrUnknown'],
+    ['<button aria-expanded="">a</button>', 'serious', 'valueInvalid'],
+    ['<button aria-labelledby="">a</button>', 'serious', 'valueInvalid'],
+    ['<div role="heading">a</div>', 'serious', 'stateMissing'],
+    ['<input type="checkbox" aria-checked="true">', 'serious', 'checkedConflict'],
+    ['<a href="/" aria-pressed="true">a</a>', 'moderate', 'notSupported'],
+    ['<span aria-label="x">a</span>', 'moderate', 'labelProhibited'],
+    ['<div hidden aria-hidden="false">a</div>', 'moderate', 'stateConflict']
+  ]) {
+    const rule = check(run(body), RULE_ID);
+    assert.equal(rule.occurrences.length, 1, body);
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+    assert.equal(rule.error || null, null, body);
+  }
+});
+
 // RGAA 8.2.1 judges the generated source, hidden markup included.
 test(`${RULE_ID}: hidden content is checked, while aria-valid-attr-value skips it`, () => {
   for (const body of [

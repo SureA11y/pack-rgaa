@@ -76,6 +76,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'itemsNotListItems',
+      when: 'Children of a role="list" container that reads as a list do not have role="listitem".',
+      why: "A screen reader user may be told the wrong number of items, or none, so the list's length and grouping can't be relied on, though every item can still be read.",
+      i18n: {
+        whenKey: 'ariaListItemRoles_severity_itemsNotListItems_when',
+        whyKey: 'ariaListItemRoles_severity_itemsNotListItems_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'medium',

@@ -42,6 +42,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'listNotMarked',
+      when: 'Text that is a list, ordered or not, is marked up as lines or paragraphs.',
+      why: "Screen reader users hear the items as lines of text, not as a list, so they are not told how many there are and can't move from item to item, though each can still be read.",
+      i18n: {
+        whenKey: 'fakeList_severity_listNotMarked_when',
+        whyKey: 'fakeList_severity_listNotMarked_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'low',

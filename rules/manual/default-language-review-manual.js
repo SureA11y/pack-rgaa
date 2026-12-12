@@ -60,6 +60,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'wrongLanguage',
+      when: "The page's default language code does not give the language the page is mainly written in.",
+      why: 'Screen readers read the page with the wrong pronunciation, so a listener must switch the language by hand to follow it.',
+      i18n: {
+        whenKey: 'defaultLanguageReview_severity_wrongLanguage_when',
+        whyKey: 'defaultLanguageReview_severity_wrongLanguage_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'high',

@@ -44,6 +44,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'alternativeOrControlMissing',
+      when: 'The embedded media lacks an alternative it needs (a transcript, captions or audio description), or its player lacks controls that the keyboard and assistive technology can use, or its sound plays for more than 3 seconds with no means to stop it.',
+      why: "People who can't hear or see the media, or who don't use a mouse, miss its content or can't control it, unless another version is offered elsewhere.",
+      i18n: {
+        whenKey: 'embeddedPlayerReview_severity_alternativeOrControlMissing_when',
+        whyKey: 'embeddedPlayerReview_severity_alternativeOrControlMissing_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',

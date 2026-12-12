@@ -143,3 +143,27 @@ test(`${RULE_ID}: words lined up with runs of spaces are asked about`, () => {
     assertRule(runa11yCoreOnHtml(page(body), RUN), RULE_ID, 'notApplicable');
   }
 });
+
+test(`${RULE_ID}: a spaced-out word is minor, words laid out with spaces moderate`, () => {
+  for (const [body, severity, key] of [
+    [FLAGGED, 'minor', 'spacedWord'],
+    ['<pre>Nom      Prix\nPomme    2 €\nPoire    3 €</pre>', 'moderate', 'spacedLayout'],
+    [
+      '<p>Nom&nbsp;&nbsp;&nbsp;&nbsp;Prix&nbsp;&nbsp;&nbsp;&nbsp;Stock</p>',
+      'moderate',
+      'spacedLayout'
+    ]
+  ]) {
+    const rule = assertRule(runa11yCoreOnHtml(page(body), RUN), RULE_ID, 'cantTell');
+    const occ = rule.occurrences[0];
+    assert.equal(occ.severity, severity, body);
+    assert.equal(occ.severityBasis.key, key, body);
+    assert.equal(rule.severity, severity, body);
+  }
+  const both = assertRule(
+    runa11yCoreOnHtml(page(`${FLAGGED}<pre>Nom      Prix\nPomme    2 €\nPoire    3 €</pre>`), RUN),
+    RULE_ID,
+    'cantTell'
+  );
+  assert.equal(both.severity, 'moderate');
+});

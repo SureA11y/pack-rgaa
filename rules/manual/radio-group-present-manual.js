@@ -43,7 +43,19 @@ const meta = {
   tags: ['rgaa', 'forms', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'groupUnnamed',
+      when: 'Radio buttons that answer one question are not grouped, and only their layout shows the question.',
+      why: 'A screen reader user hears the options without the question they answer, and has to find it in the text around them.',
+      i18n: {
+        whenKey: 'radioGroupPresent_severity_groupUnnamed_when',
+        whyKey: 'radioGroupPresent_severity_groupUnnamed_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'medium',

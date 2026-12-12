@@ -52,7 +52,19 @@ const meta = {
   tags: ['rgaa', 'tables', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noHeader',
+      when: 'The table holds data, and the cells that label its columns or rows are not header cells.',
+      why: "A screen reader user is not told the cell's headers, so what its value means must be worked out by moving along its row and column.",
+      i18n: {
+        whenKey: 'dataTableHeadersReview_severity_noHeader_when',
+        whyKey: 'dataTableHeadersReview_severity_noHeader_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'medium',

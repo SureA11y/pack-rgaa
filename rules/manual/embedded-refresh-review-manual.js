@@ -49,6 +49,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'uncontrolledRefresh',
+      when: 'The embedded content refreshes itself within 20 hours, and the user can neither stop the refresh, lengthen its delay, nor be warned of it in time.',
+      why: 'People who read slowly or use a screen reader may lose their place in that content when it changes, though the rest of the page stays as it was.',
+      i18n: {
+        whenKey: 'embeddedRefreshReview_severity_uncontrolledRefresh_when',
+        whyKey: 'embeddedRefreshReview_severity_uncontrolledRefresh_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'manual',
   defaultConfidence: 'low',

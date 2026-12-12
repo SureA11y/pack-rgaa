@@ -43,7 +43,19 @@ const meta = {
   tags: ['rgaa', 'color', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'minor',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'colorOnly',
+      when: 'The text refers to a colour, and that colour is the only way to get the information it gives.',
+      why: "People who can't tell the colours apart, and screen reader users, don't get the information unless they find it some other way or ask someone.",
+      i18n: {
+        whenKey: 'colorReferenceReview_severity_colorOnly_when',
+        whyKey: 'colorReferenceReview_severity_colorOnly_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',

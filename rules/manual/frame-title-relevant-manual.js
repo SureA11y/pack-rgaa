@@ -45,6 +45,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'titleNotRelevant',
+      when: "The frame's title does not say what the frame contains.",
+      why: 'Screen reader users reach the frame without knowing what it holds, and must enter it and read its content to find out.',
+      i18n: {
+        whenKey: 'frameTitleRelevant_severity_titleNotRelevant_when',
+        whyKey: 'frameTitleRelevant_severity_titleNotRelevant_why'
+      }
+    }
+  ],
   category: 'robust',
   type: 'manual',
   defaultConfidence: 'high',

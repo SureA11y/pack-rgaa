@@ -55,7 +55,19 @@ const meta = {
   tags: ['rgaa', 'motion', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'cannotStop',
+      when: "Content moves or blinks by itself for more than 5 seconds and the user can't pause, stop or hide it, or a video that carries information plays with no controls.",
+      why: 'People with attention or reading difficulties find the moving content, and the page around it, hard to read.',
+      i18n: {
+        whenKey: 'movingContentReview_severity_cannotStop_when',
+        whyKey: 'movingContentReview_severity_cannotStop_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'manual',
   defaultConfidence: 'high',

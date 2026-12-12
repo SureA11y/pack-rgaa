@@ -52,7 +52,19 @@ const meta = {
   tags: ['rgaa', 'links', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'notAccessible',
+      when: 'The office document is not accessible, and no accessible version of it is offered.',
+      why: "People who use assistive technology miss much or all of the document's content, unless they can get it in another form elsewhere.",
+      i18n: {
+        whenKey: 'officeDocumentLink_severity_notAccessible_when',
+        whyKey: 'officeDocumentLink_severity_notAccessible_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',

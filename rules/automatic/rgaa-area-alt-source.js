@@ -45,6 +45,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'unlistedSource',
+      when: 'A linked area of an image map is named only by its title or aria-labelledby, not by alt or aria-label.',
+      why: "Where an assistive technology does not read that name on an area, its user can't tell where the link leads; most do read it.",
+      i18n: {
+        whenKey: 'areaAltSource_severity_unlistedSource_when',
+        whyKey: 'areaAltSource_severity_unlistedSource_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'medium',

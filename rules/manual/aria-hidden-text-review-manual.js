@@ -43,7 +43,19 @@ const meta = {
   tags: ['rgaa', 'aria', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'infoHidden',
+      when: 'Text shown on screen but hidden from assistive technology holds information that the page gives nowhere else.',
+      why: 'A screen reader user does not get that information, unless someone who sees the page tells them.',
+      i18n: {
+        whenKey: 'ariaHiddenTextReview_severity_infoHidden_when',
+        whyKey: 'ariaHiddenTextReview_severity_infoHidden_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',

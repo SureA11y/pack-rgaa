@@ -114,7 +114,96 @@ const meta = {
   tags: ['rgaa', 'aria', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'critical',
+  severities: [
+    {
+      severity: 'critical',
+      key: 'pageHidden',
+      when: 'The <body> or <html> element has aria-hidden="true".',
+      why: 'The whole page is hidden from assistive technology, so a screen reader user cannot perceive any of its content.',
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_pageHidden_when',
+        whyKey: 'ariaAttributeConformance_severity_pageHidden_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'valueInvalid',
+      when: 'An aria-* attribute whose value is not valid, is out of range or empty, or refers to no element meant for it.',
+      why: "Assistive technology gets no value or a wrong one, so a screen reader user may not learn a control's state, value or related content without considerable effort.",
+      reasonCodes: ['invalidValue', 'emptyIdReference', 'idReferenceOtherTree'],
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_valueInvalid_when',
+        whyKey: 'ariaAttributeConformance_severity_valueInvalid_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'stateMissing',
+      when: "An element's role requires a state or property, for the W3C validator, that the element does not have.",
+      why: 'A screen reader user is given no state, or a default that may be wrong, so cannot tell, for example, whether a checkbox is checked without considerable effort.',
+      reasonCodes: ['missingRequired'],
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_stateMissing_when',
+        whyKey: 'ariaAttributeConformance_severity_stateMissing_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'checkedConflict',
+      when: 'aria-checked on a native checkbox or radio button.',
+      why: 'A screen reader user may be told a state other than the one the control is in, and has to confirm the choice another way, though the control still works.',
+      reasonCodes: ['nativeCheckedConflict'],
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_checkedConflict_when',
+        whyKey: 'ariaAttributeConformance_severity_checkedConflict_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'attrUnknown',
+      when: 'An aria-* attribute name that the W3C validator does not know, such as a misspelling.',
+      why: 'Assistive technology ignores the attribute, so a screen reader user misses what it was meant to say, though the element keeps its role and content.',
+      reasonCodes: ['unknownAttribute'],
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_attrUnknown_when',
+        whyKey: 'ariaAttributeConformance_severity_attrUnknown_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'notSupported',
+      when: 'An aria-* attribute that the element or its role does not allow.',
+      why: 'Assistive technology may ignore the attribute, so a screen reader user can miss the state or property it gives, though the element keeps its role and name.',
+      reasonCodes: ['attributeNotAllowed'],
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_notSupported_when',
+        whyKey: 'ariaAttributeConformance_severity_notSupported_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'labelProhibited',
+      when: 'aria-label, aria-labelledby or aria-braillelabel on an element whose role cannot be named.',
+      why: "A screen reader user may not hear the label the attribute gives, though the element's content is still read.",
+      reasonCodes: ['namingProhibited'],
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_labelProhibited_when',
+        whyKey: 'ariaAttributeConformance_severity_labelProhibited_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'stateConflict',
+      when: 'An ARIA attribute that contradicts a native one, such as aria-disabled="false" with disabled, or aria-placeholder with placeholder, or aria-hidden on <html> other than "true".',
+      why: 'Assistive technology may give a state or hint other than the native one, so a screen reader user may be misinformed, though the element still behaves as its native attribute says.',
+      reasonCodes: ['nativeAttributeConflict'],
+      i18n: {
+        whenKey: 'ariaAttributeConformance_severity_stateConflict_when',
+        whyKey: 'ariaAttributeConformance_severity_stateConflict_why'
+      }
+    }
+  ],
   category: 'robust',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -840,7 +929,7 @@ function runInPage(ctx) {
     return best;
   }
 
-  function report(el, reasonCode, params, messageId, hintId) {
+  function report(el, reasonCode, params, messageId, hintId, severityKey) {
     const key = messageId || reasonCode;
     const msg = MESSAGES[key];
     const outcome = msg.outcome || 'fail';
@@ -850,6 +939,7 @@ function runInPage(ctx) {
     for (const k of Object.keys(params)) hint = hint.split(`{{${k}}}`).join(params[k]);
     (outcome === 'fail' ? failOccurrences : cantTellOccurrences).push(
       helpers.reportOccurrence(el, {
+        ...(severityKey ? { severityBasis: { key: severityKey } } : {}),
         summary,
         hint,
         i18n: {
@@ -978,9 +1068,17 @@ function runInPage(ctx) {
       if (ns !== HTML_NS) continue;
       const R = 'nativeAttributeConflict';
       if (a === 'aria-hidden' && name === 'html') {
-        report(el, R, { element, attr: a, value }, R + 'Html');
+        // aria-hidden="true" on <html> or <body> hides the whole page.
+        report(
+          el,
+          R,
+          { element, attr: a, value },
+          R + 'Html',
+          null,
+          value === 'true' ? 'pageHidden' : null
+        );
       } else if (a === 'aria-hidden' && name === 'body' && value === 'true') {
-        report(el, R, { element, attr: a, value }, R + 'Body');
+        report(el, R, { element, attr: a, value }, R + 'Body', null, 'pageHidden');
       } else if (
         a === 'aria-placeholder' &&
         (name === 'input' || name === 'textarea') &&

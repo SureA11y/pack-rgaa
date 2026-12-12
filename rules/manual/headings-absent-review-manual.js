@@ -40,6 +40,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'headingNotMarked',
+      when: 'A passage of text that acts as a heading is not marked up as one.',
+      why: "Screen reader users can't find or jump to that section by its heading, and must read on to find where it starts.",
+      i18n: {
+        whenKey: 'headingsAbsentReview_severity_headingNotMarked_when',
+        whyKey: 'headingsAbsentReview_severity_headingNotMarked_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',

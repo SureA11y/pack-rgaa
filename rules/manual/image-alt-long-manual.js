@@ -44,6 +44,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'tooLong',
+      when: "An image's text alternative is a long description where a short text is wanted.",
+      why: 'Screen reader users hear a long text where a short one would do: tiring, but nothing is lost.',
+      i18n: {
+        whenKey: 'imageAltLong_severity_tooLong_when',
+        whyKey: 'imageAltLong_severity_tooLong_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'medium',

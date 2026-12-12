@@ -42,7 +42,19 @@ const meta = {
   tags: ['rgaa', 'forms', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'legendNotRelevant',
+      when: 'The legend of a group of form fields does not say what the fields have in common.',
+      why: 'A screen reader user hears the fields without what they have in common, and has to find it in the text around them.',
+      i18n: {
+        whenKey: 'legendRelevanceReview_severity_legendNotRelevant_when',
+        whyKey: 'legendRelevanceReview_severity_legendNotRelevant_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'medium',

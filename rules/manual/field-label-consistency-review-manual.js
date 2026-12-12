@@ -49,6 +49,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'labelsDiffer',
+      when: 'Fields that ask for the same information have labels that could make someone think different information is asked for.',
+      why: 'A person may hesitate or check twice what to enter, though each field still says what it asks for.',
+      i18n: {
+        whenKey: 'fieldLabelConsistencyReview_severity_labelsDiffer_when',
+        whyKey: 'fieldLabelConsistencyReview_severity_labelsDiffer_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'medium',

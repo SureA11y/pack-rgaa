@@ -19,7 +19,7 @@ See [`OUTPUT_SCHEMA.md`](https://github.com/SureA11y/core/blob/main/docs/OUTPUT_
 | Rule ID | Title | WCAG SC | Level | Confidence | Default severity |
 |---|---|---|---|---|---|
 | [`rgaa-area-alt-source`](#rgaa-area-alt-source) | Linked image-map areas are named by alt or aria-label | — | — | medium | moderate |
-| [`rgaa-aria-attribute-conformance`](#rgaa-aria-attribute-conformance) | aria-* attributes are valid for the W3C validator | — | — | high | moderate |
+| [`rgaa-aria-attribute-conformance`](#rgaa-aria-attribute-conformance) | aria-* attributes are valid for the W3C validator | — | — | high | critical |
 | [`rgaa-aria-list-item-roles`](#rgaa-aria-list-item-roles) | ARIA lists use role="listitem" for their items | — | — | medium | moderate |
 | [`rgaa-aria-role-conformance`](#rgaa-aria-role-conformance) | Role attributes are valid for the W3C validator | — | — | high | moderate |
 | [`rgaa-autocomplete-user-field`](#rgaa-autocomplete-user-field) | Fields about the user have a valid autocomplete value | — | — | high | moderate |
@@ -91,40 +91,40 @@ See [`OUTPUT_SCHEMA.md`](https://github.com/SureA11y/core/blob/main/docs/OUTPUT_
 
 | Rule ID | Title | WCAG SC | Level | Confidence | Default severity |
 |---|---|---|---|---|---|
-| [`rgaa-aria-hidden-text-review`](#rgaa-aria-hidden-text-review) | Visible text hidden from assistive technologies is meant to be ignored | — | — | high | moderate |
-| [`rgaa-captcha-review`](#rgaa-captcha-review) | CAPTCHA images have a relevant alternative and a non-graphic way in | — | — | high | serious |
-| [`rgaa-color-reference-review`](#rgaa-color-reference-review) | Text that refers to a colour does not give the information by colour alone | — | — | high | minor |
+| [`rgaa-aria-hidden-text-review`](#rgaa-aria-hidden-text-review) | Visible text hidden from assistive technologies is meant to be ignored | — | — | high | serious |
+| [`rgaa-captcha-review`](#rgaa-captcha-review) | CAPTCHA images have a relevant alternative and a non-graphic way in | — | — | high | critical |
+| [`rgaa-color-reference-review`](#rgaa-color-reference-review) | Text that refers to a colour does not give the information by colour alone | — | — | high | serious |
 | [`rgaa-complex-table-summary`](#rgaa-complex-table-summary) | Complex data tables have a summary | — | — | medium | moderate |
 | [`rgaa-complex-table-summary-quality`](#rgaa-complex-table-summary-quality) | Complex data table summaries are relevant | — | — | medium | moderate |
 | [`rgaa-consequential-form-review`](#rgaa-consequential-form-review) | Forms with financial, legal or data consequences can be checked, confirmed or undone | — | — | high | serious |
-| [`rgaa-context-change-review`](#rgaa-context-change-review) | A change of context from a field is announced first | — | — | high | moderate |
+| [`rgaa-context-change-review`](#rgaa-context-change-review) | A change of context from a field is announced first | — | — | high | serious |
 | [`rgaa-cryptic-content-review`](#rgaa-cryptic-content-review) | Cryptic content has a title or is defined by its context | — | — | high | minor |
 | [`rgaa-current-item-review`](#rgaa-current-item-review) | The active item of a menu is not shown by its look alone | — | — | high | moderate |
-| [`rgaa-data-table-headers-review`](#rgaa-data-table-headers-review) | Tables with no header cells are checked for unmarked headers | — | — | medium | moderate |
+| [`rgaa-data-table-headers-review`](#rgaa-data-table-headers-review) | Tables with no header cells are checked for unmarked headers | — | — | medium | serious |
 | [`rgaa-default-language-review`](#rgaa-default-language-review) | The page's default language code names its main language | — | — | high | serious |
 | [`rgaa-embedded-player-review`](#rgaa-embedded-player-review) | Media in embedded players has its alternatives and controls | — | — | high | serious |
 | [`rgaa-embedded-refresh-review`](#rgaa-embedded-refresh-review) | Embedded content that may refresh itself lets the user control the refresh | — | — | low | moderate |
 | [`rgaa-fake-list`](#rgaa-fake-list) | Text laid out as a list uses list markup | — | — | low | moderate |
-| [`rgaa-field-group-legend`](#rgaa-field-group-legend) | Groups of form fields have a legend | — | — | medium | moderate |
-| [`rgaa-field-hidden-label-review`](#rgaa-field-hidden-label-review) | A field with a visually hidden label is understandable from the screen | — | — | high | moderate |
+| [`rgaa-field-group-legend`](#rgaa-field-group-legend) | Groups of form fields have a legend | — | — | medium | serious |
+| [`rgaa-field-hidden-label-review`](#rgaa-field-hidden-label-review) | A field with a visually hidden label is understandable from the screen | — | — | high | serious |
 | [`rgaa-field-label-consistency-review`](#rgaa-field-label-consistency-review) | Fields asking for the same information have coherent labels | — | — | medium | minor |
 | [`rgaa-format-hint-review`](#rgaa-format-hint-review) | Fields with a format constraint suggest the format or an example | — | — | medium | moderate |
 | [`rgaa-frame-title-relevant`](#rgaa-frame-title-relevant) | Frame titles are relevant | — | — | high | moderate |
 | [`rgaa-headings-absent-review`](#rgaa-headings-absent-review) | A page with text but no heading is reviewed | — | — | high | moderate |
 | [`rgaa-image-alt-long`](#rgaa-image-alt-long) | Text alternatives of images are short | — | — | medium | minor |
-| [`rgaa-keyboard-only-event-handlers`](#rgaa-keyboard-only-event-handlers) | Keyboard-only inline event handlers should have a pointer equivalent | — | — | low | moderate |
+| [`rgaa-keyboard-only-event-handlers`](#rgaa-keyboard-only-event-handlers) | Keyboard-only inline event handlers should have a pointer equivalent | — | — | low | critical |
 | [`rgaa-label-placement-review`](#rgaa-label-placement-review) | Each field's label sits right next to it, on the expected side | — | — | medium | moderate |
 | [`rgaa-language-change-review`](#rgaa-language-change-review) | A passage in another language has its language given | — | — | high | moderate |
-| [`rgaa-legend-relevance-review`](#rgaa-legend-relevance-review) | Legends of groups of form fields are relevant | — | — | medium | moderate |
-| [`rgaa-letters-spaced-with-spaces`](#rgaa-letters-spaced-with-spaces) | Letters of a word are not spaced out with spaces | — | — | medium | minor |
+| [`rgaa-legend-relevance-review`](#rgaa-legend-relevance-review) | Legends of groups of form fields are relevant | — | — | medium | serious |
+| [`rgaa-letters-spaced-with-spaces`](#rgaa-letters-spaced-with-spaces) | Letters of a word are not spaced out with spaces | — | — | medium | moderate |
 | [`rgaa-link-context-review`](#rgaa-link-context-review) | Generic links whose only context is outside RGAA's list are reviewed | — | — | medium | minor |
-| [`rgaa-modal-tab-order`](#rgaa-modal-tab-order) | Focus stays inside an open modal dialog | — | — | high | moderate |
-| [`rgaa-moving-content-review`](#rgaa-moving-content-review) | Moving or blinking content can be controlled | — | — | high | moderate |
+| [`rgaa-modal-tab-order`](#rgaa-modal-tab-order) | Focus stays inside an open modal dialog | — | — | high | serious |
+| [`rgaa-moving-content-review`](#rgaa-moving-content-review) | Moving or blinking content can be controlled | — | — | high | serious |
 | [`rgaa-navigation-systems-review`](#rgaa-navigation-systems-review) | A page that shows fewer than two navigation systems is reviewed | — | — | high | moderate |
 | [`rgaa-noscript-alternative-review`](#rgaa-noscript-alternative-review) | A &lt;noscript&gt; alternative gives similar content and features | — | — | high | moderate |
-| [`rgaa-office-document-link`](#rgaa-office-document-link) | Downloadable office documents are accessible or have an accessible version | — | — | high | moderate |
+| [`rgaa-office-document-link`](#rgaa-office-document-link) | Downloadable office documents are accessible or have an accessible version | — | — | high | serious |
 | [`rgaa-quotation-review`](#rgaa-quotation-review) | Quotations use &lt;q&gt; or &lt;blockquote&gt; | — | — | high | minor |
-| [`rgaa-radio-group-present`](#rgaa-radio-group-present) | Radio buttons sharing a name are grouped | — | — | medium | moderate |
+| [`rgaa-radio-group-present`](#rgaa-radio-group-present) | Radio buttons sharing a name are grouped | — | — | medium | serious |
 | [`rgaa-same-name-checkboxes-review`](#rgaa-same-name-checkboxes-review) | Sets of checkboxes and custom radio buttons are grouped if needed | — | — | medium | moderate |
 | [`rgaa-script-redirect-review`](#rgaa-script-redirect-review) | A timed redirection done by a script can be controlled | — | — | high | moderate |
 | [`rgaa-scripted-components-review`](#rgaa-scripted-components-review) | Scripted components are compatible with assistive technologies | — | — | medium | moderate |
@@ -248,11 +248,17 @@ Checks that each linked &lt;area&gt; of a used image map takes its text alternat
 
 **Expectation.** The &lt;area&gt; has a non-empty alt or aria-label, the two sources RGAA 1.1.2 step 3 lists (the glossary entry "Alternative textuelle (image)" gives no aria-labelledby or title source for &lt;area&gt;). An &lt;area&gt; named only by title or aria-labelledby fails. A linked &lt;area&gt; always carries information: a decorative one has no href (1.2.2).
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `unlistedSource` | A linked area of an image map is named only by its title or aria-labelledby, not by alt or aria-label. | Where an assistive technology does not read that name on an area, its user can't tell where the link leads; most do read it. |
+
 ### `rgaa-aria-attribute-conformance`
 
 **aria-* attributes are valid for the W3C validator**
 
-automatic · no formal WCAG SC mapping · confidence high · default severity moderate
+automatic · no formal WCAG SC mapping · confidence high · default severity critical
 
 Checks, hidden content included, that every aria-* attribute is one the W3C validator knows, has a valid value, is allowed on its element and role, and does not contradict a native attribute, and that roles carry the attributes the validator requires.
 
@@ -277,17 +283,36 @@ It asks (cantTell) in two cases:
 
 aria-activedescendant whose id names no element in its own tree (the document, or the shadow root the element sits in) but names one in another tree of the page: the document from inside a shadow root, or a shadow root from the document. ID references do not cross a shadow boundary, yet the validator asks only that the attribute « refer to an element in the same document », which that element is; whether the id is meant for it is for a person. An id found in no tree of the page fails (invalidValue).
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| critical | `pageHidden` | The &lt;body&gt; or &lt;html&gt; element has aria-hidden="true". | The whole page is hidden from assistive technology, so a screen reader user cannot perceive any of its content. |
+| serious | `valueInvalid` | An aria-* attribute whose value is not valid, is out of range or empty, or refers to no element meant for it. | Assistive technology gets no value or a wrong one, so a screen reader user may not learn a control's state, value or related content without considerable effort. |
+| serious | `stateMissing` | An element's role requires a state or property, for the W3C validator, that the element does not have. | A screen reader user is given no state, or a default that may be wrong, so cannot tell, for example, whether a checkbox is checked without considerable effort. |
+| serious | `checkedConflict` | aria-checked on a native checkbox or radio button. | A screen reader user may be told a state other than the one the control is in, and has to confirm the choice another way, though the control still works. |
+| moderate | `attrUnknown` | An aria-* attribute name that the W3C validator does not know, such as a misspelling. | Assistive technology ignores the attribute, so a screen reader user misses what it was meant to say, though the element keeps its role and content. |
+| moderate | `notSupported` | An aria-* attribute that the element or its role does not allow. | Assistive technology may ignore the attribute, so a screen reader user can miss the state or property it gives, though the element keeps its role and name. |
+| moderate | `labelProhibited` | aria-label, aria-labelledby or aria-braillelabel on an element whose role cannot be named. | A screen reader user may not hear the label the attribute gives, though the element's content is still read. |
+| moderate | `stateConflict` | An ARIA attribute that contradicts a native one, such as aria-disabled="false" with disabled, or aria-placeholder with placeholder, or aria-hidden on &lt;html&gt; other than "true". | Assistive technology may give a state or hint other than the native one, so a screen reader user may be misinformed, though the element still behaves as its native attribute says. |
+
 ### `rgaa-aria-hidden-text-review`
 
 **Visible text hidden from assistive technologies is meant to be ignored**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags each element with aria-hidden="true" that holds visible text of two words or more, for a person to check that the text is given to assistive technologies otherwise or is meant to be ignored.
 
 **Applies to.** Applies to each outermost element with aria-hidden="true" that holds visible text of two words or more (letters, not only signs or icon glyphs). The whole page hidden (on &lt;html&gt; or &lt;body&gt;) is left to aria-hidden-body. A page with none is notApplicable.
 
 **Expectation.** RGAA 10.8.1: each hidden content « a vocation à être ignoré par les technologies d'assistance », or is made available to them by a user action. Its technical note: a content with aria-hidden="true" « ne sera donc plus vocalisable, mais restera visible ». Visible text a sighted user reads but a screen reader user never hears is fine when it repeats text given to them otherwise (a screen-reader-only copy, a label), and fails 10.8.1 when it is the only place the information is. Only a person can tell, so each such element is asked about (visibleTextHidden).
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `infoHidden` | Text shown on screen but hidden from assistive technology holds information that the page gives nowhere else. | A screen reader user does not get that information, unless someone who sees the page tells them. |
 
 ### `rgaa-aria-list-item-roles`
 
@@ -300,6 +325,12 @@ Checks that the children of an element with role="list" have role="listitem", wh
 **Applies to.** Applies to every element other than &lt;ul&gt; and &lt;ol&gt; whose role attribute makes it a list (first token "list") and that has at least one child element other than &lt;script&gt; and &lt;template&gt;. Lists hidden by the default hidden-content policy are not checked. A page with none is notApplicable.
 
 **Expectation.** Every child element has role="listitem". RGAA 9.3.1 and 9.3.2 accept a list built with &lt;ul&gt; or &lt;ol&gt; and &lt;li&gt;, or with role="list" and role="listitem" (step 2). A role="list" whose items are &lt;li&gt; elements without role="listitem", or other elements, is neither. Such a list is asked about (cantTell), never failed: 9.3.1 and 9.3.2 judge information "regroupées visuellement sous forme de liste", which is visual. A list whose children all have role="listitem" passes. Each finding is filed under one test: a list whose items are numbered (a numeric list-style-type, a CSS counter, or a text starting with a number) reads as an ordered list, under 9.3.2 (the `…Ordered` codes); any other under 9.3.1.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `itemsNotListItems` | Children of a role="list" container that reads as a list do not have role="listitem". | A screen reader user may be told the wrong number of items, or none, so the list's length and grouping can't be relied on, though every item can still be read. |
 
 ### `rgaa-aria-role-conformance`
 
@@ -392,7 +423,7 @@ Asks (cantTell) about any other canvas with nothing at all (noAlternativeMayBeDe
 
 **CAPTCHA images have a relevant alternative and a non-graphic way in**
 
-manual · no formal WCAG SC mapping · confidence high · default severity serious
+manual · no formal WCAG SC mapping · confidence high · default severity critical
 
 Flags CAPTCHA images and reCAPTCHA or hCaptcha widgets, for a person to check that the alternative says what the CAPTCHA is and does, and that a non-graphic CAPTCHA or another way to the function is offered.
 
@@ -400,17 +431,29 @@ Flags CAPTCHA images and reCAPTCHA or hCaptcha widgets, for a person to check th
 
 **Expectation.** RGAA 1.4: the alternative of an image used as a CAPTCHA « permet d’identifier la nature et la fonction de l’image ». RGAA 1.5: for each image used as a CAPTCHA, « il existe une autre forme de CAPTCHA non graphique, au moins » or « une autre solution d’accès à la fonctionnalité ». Both are for a person, so each CAPTCHA is asked about (imageCaptcha, under 1.4 and 1.5; captchaWidget, whose images come from another site, under 1.5), one occurrence per element.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| critical | `noWayThrough` | Only a person who sees the CAPTCHA's images can get past it, with no non-graphic version and no other way to the function, or its text alternative does not say what it is and what it is for. | A blind person can't get past the test, or isn't told what it is, so can't reach the function it guards without someone's help. |
+
 ### `rgaa-color-reference-review`
 
 **Text that refers to a colour does not give the information by colour alone**
 
-manual · no formal WCAG SC mapping · confidence high · default severity minor
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags text that indicates something by a colour (« indiqués en rouge », « shown in green »), for a person to check that the information is also given another way.
 
 **Applies to.** Applies to visible text that indicates something by a colour: « les champs indiqués en rouge », « les cases en vert », « shown in red », « the green items ». A colour name alone (« un t-shirt rouge ») does not count: the colour must follow a verb such as indiquer, signaler, marquer, surligner, afficher, or come with a word for a part of the page (champ, case, ligne, élément, texte, field, item, row, text…). Text in code, scripts, styles and form controls is left out. A page with none is notApplicable.
 
 **Expectation.** RGAA 3.1.2: « Pour chaque indication de couleur donnée par un texte, l’information ne doit pas être donnée uniquement par la couleur ». Each such text is asked about (colorReference), one occurrence per element: whether the same information is also given another way (a word, a sign, a shape) is for a person.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `colorOnly` | The text refers to a colour, and that colour is the only way to get the information it gives. | People who can't tell the colours apart, and screen reader users, don't get the information unless they find it some other way or ask someone. |
 
 ### `rgaa-complex-table-summary`
 
@@ -432,6 +475,12 @@ Applies to complex data tables, in RGAA's sense: tables whose header cells are n
 Tables with role="presentation" or "none" are left out. A page with none is notApplicable. When every complex table has its summary marked (aria-describedby, or a summary attribute where it counts), the rule passes: whether that summary is good is rgaa-complex-table-summary-quality's question.
 
 **Expectation.** A complex table without an aria-describedby that points to text (an id that names nothing, or an empty element, is no summary), and without a summary attribute where one still counts, is flagged for a person to check that a summary is available, as RGAA 5.1.1 asks: in the &lt;caption&gt;, or in a passage near the table. The summary attribute counts only on a &lt;table&gt; in a document whose doctype is not HTML5: 5.1.1 step 2 accepts it only "dans les versions de HTML et de XHTML antérieures à HTML 5". A document with no doctype is not HTML5. An ARIA table's summary comes only through aria-describedby.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `noSummary` | A complex data table has no summary that explains how it is built. | A screen reader user must work out how the headers and cells of the table relate by exploring it, though each cell can still be read. |
 
 ### `rgaa-complex-table-summary-quality`
 
@@ -460,6 +509,12 @@ A page with no such table is notApplicable, including a simple table and an HTML
 
 **Expectation.** Each complex table with a summary is asked about (cantTell): RGAA 5.2.1 asks whether the summary is relevant, that is whether it explains the nature and structure of the table. Only a person can tell, and a caption may hold only the table's title.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `summaryNotRelevant` | The summary of a complex data table gives only a title, or does not explain how the table is built. | A screen reader user must work out how the headers and cells of the table relate by exploring it, though each cell can still be read. |
+
 ### `rgaa-consequential-form-review`
 
 **Forms with financial, legal or data consequences can be checked, confirmed or undone**
@@ -480,17 +535,29 @@ Generic labels (« Valider », « Envoyer », « Confirmer », « Continuer », 
 
 **Expectation.** RGAA 11.12.1: a form « qui modifie ou supprime des données, ou qui transmet des réponses à un test ou un examen, ou dont la validation a des conséquences financières ou juridiques » lets the user change or cancel the data afterwards, check and correct them before a multi-step form is submitted, or confirm explicitly (a checkbox or an extra step). 11.12.2: a form that changes or deletes financial, legal or personal data offers a way to get them back or an explicit confirmation. What happens after submitting is not in the page, so each such form is asked about once (payment, accountDeletion, cancellation, signature, passwordChange, testAnswers).
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `noSafeguard` | A form with financial, legal or personal data consequences lets the user neither check, correct or confirm what they entered before it is sent, nor undo it after. | A person who makes a mistake entering data, as happens more often with a cognitive or motor disability or a screen reader, may pay, sign or lose data with no means to put it right. |
+
 ### `rgaa-context-change-review`
 
 **A change of context from a field is announced first**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags each form field whose inline handler submits a form or loads another page when its value changes, for a person to check that a text warns the user first.
 
 **Applies to.** Applies to form fields (&lt;select&gt;, &lt;input&gt;, &lt;textarea&gt;) whose inline onchange, oninput or onblur handler submits a form, loads another address or opens a window (submit(), location, window.open). A page with none is notApplicable.
 
 **Expectation.** RGAA 7.4.1: a script that starts a change of context passes when the user is warned by a text of what it does before it happens, or when a button or a link starts it. A field that navigates or submits as soon as its value changes is neither a button nor a link, so it passes only with that warning, which a person checks (fieldChangesContext).
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `unannouncedChange` | A field submits a form, loads another page or opens a window as soon as its value changes or it loses focus, and no text before it says so. | Keyboard and screen reader users are taken elsewhere without warning, often before they have finished choosing, as moving through a list with the arrow keys can set it off, and must find their way back. |
 
 ### `rgaa-contrast-minimum`
 
@@ -503,6 +570,14 @@ Checks that visible text has a contrast ratio of at least 4.5:1, or 3:1 for text
 **Applies to.** The same text as contrast-minimum: visible text that contrast-computable applies to, narrowed to text whose background and foreground are computable. Eligible text that is not computable leaves this rule notApplicable; contrast-computable asks about it.
 
 **Expectation.** Every computable text node reaches the ratio RGAA 3.2 requires for its size: 3:1 for text of 24px or more (3.2.3), and for bold text (computed weight 700 or more) of 18.5px or more (3.2.4); 4.5:1 for everything else (3.2.1, 3.2.2). The only difference from contrast-minimum is the bold threshold, WCAG's 14pt being about 18.67px, and the three cases below, which it asks about.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `reachesThreeToOne` | The text is below the ratio its size needs, but reaches 3:1. | It can still be read, but with effort for people with low vision: it meets 3:1, the contrast WCAG asks of large text and of graphics. |
+| serious | `belowThreeToOne` | The text is below 3:1. | Many people with low vision can't read it without zooming in or changing its colors: it is below 3:1, the lowest contrast WCAG asks of any text. |
+| serious | `notMeasured` | The contrast the letters are seen at is not known: they are drawn by an outline or a shadow whose best color reaches the ratio, or the measurement was lost or not completed. | If the text falls short, it could be as hard to read as text below 3:1, which many people with low vision can't read without help. |
 
 **Margin.** `contrast-ratio`, in a ratio: the value must reach the threshold, and the result's `margin` names the element that came closest while meeting it.
 
@@ -517,6 +592,12 @@ Flags text emoticons, emoji and ASCII art with no title, for a person to check t
 **Applies to.** Applies to visible cryptic content, as RGAA 13.5 lists it: text emoticons (« :-) », « ;) », « :D », « &lt;3 »), emoji, and ASCII art (a &lt;pre&gt; of three lines or more mostly made of signs). Content inside code (&lt;code&gt;, &lt;kbd&gt;, &lt;samp&gt;), hidden with aria-hidden="true", or given a name by role="img" with aria-label or aria-labelledby is left out. A page with none is notApplicable.
 
 **Expectation.** RGAA 13.5.1: each cryptic content has « un attribut title » or « une définition est donnée par le contexte adjacent ». Any without a title is asked about, one occurrence per element (emoticon, emoji, asciiArt): whether the text next to it defines it is for a person. One with a title on itself or its parent is reported apart (titleOnly), which RGAA's map counts toward no test (its title's relevance is 13.6.1's): a standard that doesn't accept a title, such as RAWeb 1.1, asks about it. Screen readers read an emoji by its Unicode name, which may not say what is meant.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `meaningNotGiven` | An emoticon, emoji or ASCII art has no title and nothing next to it says what it means, or only its title does. | A screen reader user hears its name or its characters rather than what it means, which the text around it usually makes clear. |
 
 ### `rgaa-css-colors-paired`
 
@@ -548,17 +629,29 @@ Flags each navigation link marked current by a class only, with no aria-current 
 
 **Expectation.** RGAA 10.9.1: information is not given « uniquement par la forme, taille ou position », and the glossary « Indication donnée par la forme, la taille ou la position » gives as its first example « la présence d'un marqueur visuel, pour indiquer la page active dans un menu de navigation ». Such a link is asked about (currentByLookOnly): if the class shows the active page, it needs aria-current="page" or a text that says so.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `currentNotTold` | Only a visual mark, such as a marker, an underline, a border, a size or a weight, shows which menu link is the current page. | Screen reader users aren't told which link is the current page, and must tell where they are from the page's title or main heading. |
+
 ### `rgaa-data-table-headers-review`
 
 **Tables with no header cells are checked for unmarked headers**
 
-manual · no formal WCAG SC mapping · confidence medium · default severity moderate
+manual · no formal WCAG SC mapping · confidence medium · default severity serious
 
 Flags a table of at least two rows and two columns with no &lt;th&gt; and no columnheader or rowheader role, or a table whose first row or column holds bold data cells, for a person to check whether headers should be marked up.
 
 **Applies to.** Applies to a &lt;table&gt;, or an element with role="table", that has at least two rows and two columns and no header cell at all: no &lt;th&gt; (without another role) and no cell with role="columnheader" or role="rowheader". Tables with role="presentation" or "none" are left out, and so is a table with no text in its cells. A table that has headers, no spans, and a first row or first column (of two cells or more) whose cells are all bold data cells applies too.
 
 **Expectation.** Each such table is asked about (cantTell). RGAA 5.6.1 and 5.6.2 want each header that applies to a whole column or row marked with &lt;th&gt; or a columnheader or rowheader role. A data table usually has headers in its first row or column, but only a person can tell whether this one does, or whether it is a layout table, which 5.3 and 5.8 cover. In a table with headers, a first row or column of bold data cells (&lt;strong&gt;, &lt;b&gt;, or a font weight of 600 or more) is asked about (BOLD_CELLS_MAY_BE_HEADERS): headers marked up as &lt;td&gt; fail 5.6.1 or 5.6.2.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `noHeader` | The table holds data, and the cells that label its columns or rows are not header cells. | A screen reader user is not told the cell's headers, so what its value means must be worked out by moving along its row and column. |
 
 ### `rgaa-default-language-review`
 
@@ -576,6 +669,12 @@ RGAA 8.4.1: « Pour chaque page web ayant une langue par défaut, le code de lan
 
 - undeterminedLang: the code is und (undetermined) or mul (multiple languages). Both are valid ISO 639-2 codes, but neither names the page's main language, which may still be known.
 - langMismatch: the page's own visible text (outside elements that carry their own lang, code, scripts and form controls) holds 50 words or more, and, by the share of frequent function words of each language, is clearly written in another language than the code says (lang="en" on a page of French text). A guess from words is not proof, so a person confirms.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `wrongLanguage` | The page's default language code does not give the language the page is mainly written in. | Screen readers read the page with the wrong pronunciation, so a listener must switch the language by hand to follow it. |
 
 ### `rgaa-dir-attribute-valid`
 
@@ -672,6 +771,12 @@ Flags YouTube, Vimeo, Dailymotion, PeerTube and SoundCloud players, for a person
 
 **Expectation.** A player shows « un média temporel », which theme 4 asks to have, if needed, a transcript (4.1), synchronised captions (4.3) and an audio description (4.5), to be identified by the text next to it (4.7), to be controllable by keyboard and any pointing device (4.11) and compatible with assistive technologies (4.13). What the media holds and what the player offers can't be read from the page, so each player is asked about (embeddedPlayer). One that starts by itself (autoplay=1 in its URL, auto_play=true for SoundCloud) is asked about under 4.10 too (embeddedPlayerAutoplay): sound that starts on its own must stop within 3 seconds or be controllable.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `alternativeOrControlMissing` | The embedded media lacks an alternative it needs (a transcript, captions or audio description), or its player lacks controls that the keyboard and assistive technology can use, or its sound plays for more than 3 seconds with no means to stop it. | People who can't hear or see the media, or who don't use a mouse, miss its content or can't control it, unless another version is offered elsewhere. |
+
 ### `rgaa-embedded-refresh-review`
 
 **Embedded content that may refresh itself lets the user control the refresh**
@@ -692,6 +797,12 @@ Hidden elements count, as they can still reload content. An element inside an &l
 
 **Expectation.** Each element found is asked about (cantTell). If it refreshes its content on its own, RGAA 13.1.1 wants the user to be able to stop or restart the refresh, lengthen the delay tenfold, be warned in time to lengthen it, or the delay to be twenty hours at least. The markup does not show whether any refresh happens.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `uncontrolledRefresh` | The embedded content refreshes itself within 20 hours, and the user can neither stop the refresh, lengthen its delay, nor be warned of it in time. | People who read slowly or use a screen reader may lose their place in that content when it changes, though the rest of the page stays as it was. |
+
 ### `rgaa-fake-list`
 
 **Text laid out as a list uses list markup**
@@ -704,11 +815,17 @@ Flags consecutive lines or paragraphs that start with bullets or consecutive num
 
 **Expectation.** Such text is flagged for a person to decide whether it is a list, which RGAA 9.3.1 (bullets) and 9.3.2 (numbers) want marked up with &lt;ul&gt;/&lt;ol&gt; and &lt;li&gt;, or role="list" and role="listitem".
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `listNotMarked` | Text that is a list, ordered or not, is marked up as lines or paragraphs. | Screen reader users hear the items as lines of text, not as a list, so they are not told how many there are and can't move from item to item, though each can still be read. |
+
 ### `rgaa-field-group-legend`
 
 **Groups of form fields have a legend**
 
-manual · no formal WCAG SC mapping · confidence medium · default severity moderate
+manual · no formal WCAG SC mapping · confidence medium · default severity serious
 
 Flags a &lt;fieldset&gt; without a legend, or a role="group" or role="radiogroup" without aria-label or aria-labelledby, holding form fields, for a person to decide whether it groups fields of the same kind.
 
@@ -716,17 +833,29 @@ Flags a &lt;fieldset&gt; without a legend, or a role="group" or role="radiogroup
 
 **Expectation.** RGAA 11.6.1 step 2: a &lt;fieldset&gt; has a &lt;legend&gt; child with text; an element with role="group" or role="radiogroup" has an aria-label or an aria-labelledby that resolves to text. A fieldset that itself carries role="group" or role="radiogroup" may use either. aria-label on a plain fieldset, and title on a group, do not count: step 2 names only those mechanisms. A group without one is flagged for a person to decide whether it groups fields of the same kind, which is when RGAA 11.6.1 requires a legend, and, if so, whether every field instead carries a title, aria-label, aria-labelledby or aria-describedby that names the group (step 3).
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `groupUnnamed` | Fields of the same kind are grouped with no legend, and nothing on the fields names the group. | A screen reader user hears the fields without what they have in common, and has to find it in the text around them. |
+
 ### `rgaa-field-hidden-label-review`
 
 **A field with a visually hidden label is understandable from the screen**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags each form field whose &lt;label&gt; is visually hidden, for a person to check that a title or visible text next to it makes the expected input understandable.
 
 **Applies to.** Applies to visible form fields (&lt;input&gt; other than hidden and the button types, &lt;select&gt;, &lt;textarea&gt;) whose &lt;label&gt; elements all hold text but are visually hidden (clipped away, 1 by 1 px with their overflow hidden, and the like), and that have no aria-labelledby pointing to visible text. A page with none is notApplicable.
 
 **Expectation.** RGAA 11.1.3 covers a field « ayant une étiquette dont le contenu n'est pas visible » and asks for one of: a title that makes the expected input understandable, a passage next to the field that becomes visible on focus, or a visible passage next to it. Whether the text on screen (a button beside a search field, a placeholder, an icon) does that is for a person: the field is asked about (hiddenLabel), naming whether it has a title.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `noVisibleLabel` | A field's label is hidden from sight, and nothing on screen and no title says what to enter. | Screen readers read the field's name, but people who see the page are not told what to enter and have to work it out from what is around it. |
 
 ### `rgaa-field-label-consistency-review`
 
@@ -739,6 +868,12 @@ Flags fields of a page with the same autocomplete value but different visible la
 **Applies to.** Applies to visible form fields (input other than hidden, the button types, checkbox and radio; select; textarea) that have a visible label (a &lt;label&gt;, or an aria-labelledby passage) and an autocomplete value naming a field (email, tel, postal-code…; not on or off). Fields with the same autocomplete value, section and shipping/billing/home/work tokens included, ask for the same information. A page where no two such fields have different labels is notApplicable.
 
 **Expectation.** RGAA 11.3.1: « Chaque étiquette associée à un champ de formulaire ayant la même fonction et répétée plusieurs fois dans une même page est-elle cohérente ? ». The glossary « Étiquettes cohérentes » asks that labels « réclamant la saisie d’une même information » be « formulées sans ambiguïté pour que l’utilisateur sache que l’information qu’il doit communiquer est la même ». Two different wordings can still be unambiguous, so a set whose labels differ once case, accents, punctuation, text in parentheses and the words for required or optional are ignored is asked about (inconsistentLabels), once, on its first field.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `labelsDiffer` | Fields that ask for the same information have labels that could make someone think different information is asked for. | A person may hesitate or check twice what to enter, though each field still says what it asks for. |
 
 ### `rgaa-field-label-in-name-sources`
 
@@ -832,6 +967,12 @@ Flags a field with a pattern, minlength, min/max or inputmode whose label, descr
 
 **Expectation.** RGAA 11.11.1: « Pour chaque erreur de saisie, les types et les formats de données sont-ils suggérés, si nécessaire ? »; 11.11.2: « des exemples de valeurs attendues sont-ils suggérés, si nécessaire ? ». The error message itself only shows once a value is rejected, and it may be the one the browser writes, so a field whose constraint is stated nowhere around it is asked about (formatWithoutHint).
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `formatNotTold` | The error message of a field with a format constraint does not give the expected type or format. | A person is told the field is wrong but not how to fix it, so must guess the format and try again until it is accepted. |
+
 ### `rgaa-frame-title-attribute-present`
 
 **Frames have a title attribute**
@@ -855,6 +996,12 @@ Flags each &lt;iframe&gt; and &lt;frame&gt; with a title for a person to check t
 **Applies to.** Applies to every &lt;iframe&gt; and &lt;frame&gt; in the scan scope whose title attribute is not empty or blank, and that is not hidden from assistive technologies by aria-hidden="true", on itself or on an ancestor (RGAA glossary "Titre de cadre", note 2, makes 2.2 not applicable to it). Frames hidden by the default hidden-content policy are not checked. A frame with no title, or an empty one, has no « titre de cadre »: rgaa-frame-title-attribute-present fails it under 2.1.1. A page with no applicable frame is notApplicable.
 
 **Expectation.** Each such frame is flagged, quoting its title and its address, for a person to check RGAA 2.2.1: the content of the title attribute is relevant, that is, it says what the frame contains. The glossary accepts a generic mention for a frame used only for technical purposes, such as title="contenus techniques Facebook".
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `titleNotRelevant` | The frame's title does not say what the frame contains. | Screen reader users reach the frame without knowing what it holds, and must enter it and read its content to find out. |
 
 ### `rgaa-heading-content-present`
 
@@ -896,6 +1043,12 @@ Flags a page with 30 words or more of text and no heading at all, for a person t
 **Applies to.** Applies to a page with no heading at all (no &lt;h1&gt;-&lt;h6&gt; and no role="heading", hidden ones included) whose visible text holds 30 words or more. A page with a heading, or with less text, is notApplicable, and so is a scan of part of a page (a contextSelector or a fragment), which cannot see the whole page.
 
 **Expectation.** RGAA 9.1.3: « chaque passage de texte constituant un titre est-il structuré à l'aide d'une balise &lt;hx&gt; » or role="heading" with aria-level. A page of some length with no heading at all usually has passages that act as headings, but a short page may have none: the page is asked about (noHeading), for a person to look for them.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `headingNotMarked` | A passage of text that acts as a heading is not marked up as one. | Screen reader users can't find or jump to that section by its heading, and must read on to find where it starts. |
 
 ### `rgaa-html-elements-attributes-valid`
 
@@ -973,6 +1126,12 @@ Flags an image whose text alternative is longer than 80 characters, for a person
 
 **Expectation.** A text alternative longer than 80 characters (spaces collapsed), from any of those sources, is flagged for a person to decide whether it is short and concise, as RGAA 1.3.9 asks, or one of the particular cases it allows. RGAA's test gives no number: 80 characters is a threshold for asking, not a limit. The occurrence lists each source over the threshold. Fallback content of &lt;canvas&gt; and &lt;object&gt; is not measured.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `tooLong` | An image's text alternative is a long description where a short text is wanted. | Screen reader users hear a long text where a short one would do: tiring, but nothing is lost. |
+
 ### `rgaa-img-alt-present`
 
 **Images that are not spacers have an alt attribute**
@@ -1043,13 +1202,19 @@ Such an image fails one criterion, and which one depends on what it is: 1.1.1 if
 
 **Keyboard-only inline event handlers should have a pointer equivalent**
 
-manual · no formal WCAG SC mapping · confidence low · default severity moderate
+manual · no formal WCAG SC mapping · confidence low · default severity critical
 
 Flags elements that are not interactive natively and have an inline key handler (onkeydown, onkeyup, onkeypress) but no click or pointer handler, for a person to check that the action also works with a mouse, touch or stylus.
 
 **Applies to.** Applies to elements that carry a non-empty inline key handler (`onkeydown`, `onkeyup` or `onkeypress`) and are not interactive natively: not a link or area with href, button, input other than hidden, select, textarea, option, summary, details, label, iframe, embed, audio or video with controls, img with usemap, or an element made editable with contenteditable. Hidden content is skipped, as in the other rules. A page with no such element is notApplicable.
 
 **Expectation.** Each such element with no inline click or pointer handler (`onclick`, `ondblclick`, `onmousedown`, `onmouseup`, `onpointerdown`, `onpointerup`, `ontouchstart`, `ontouchend`) is flagged (cantTell) for a person to check RGAA 7.3.1 steps 4 and 5: the action is also available with any pointing device (mouse, touch, stylus), on this element or on another element of the page that does the same thing. Never pass or fail.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| critical | `keyboardOnly` | An action can only be done from the keyboard: neither the element nor another one on the page lets a mouse, touch screen or stylus do it. | A person using only a pointing device, such as a mouse or a touch screen, can't trigger this action. |
 
 ### `rgaa-label-for-target-valid`
 
@@ -1075,6 +1240,12 @@ In a browser, flags form fields whose visible label is far from them, or is not 
 
 **Expectation.** RGAA 11.4.1: « Chaque étiquette de champ et son champ associé sont-ils accolés ? », accolés being « visuellement proches de manière à ce que la relation entre les deux ne puisse pas prêter à confusion ». A label more than 100 px (or 3 of its lines, if more) from its field is asked about (labelFarFromField). A wrapping label is taken as next to the field it holds. RGAA 11.4.2: a label of a field other than a check box, radio button or switch is « visuellement accolée immédiatement au-dessus ou à gauche du champ » (« à droite » for a right-to-left language). One that is neither is asked about (labelNotAboveOrLeft). RGAA 11.4.3: for a check box, a radio button or role checkbox, radio or switch, the label is « immédiatement au-dessous ou à droite du champ » (« à gauche » for a right-to-left language). One that is neither is asked about (labelNotBelowOrRight). The particular cases make 11.4.2 and 11.4.3 not applicable when the label « mélange une portion de texte qui se lit de droite à gauche avec une portion de texte qui se lit de gauche à droite », or when a form « contient des labels de plusieurs langues qui se liraient de droite à gauche et inversement »: those labels are only checked for distance. Fields « utilisés dans un contexte où il pourrait être légitime […] de placer les étiquettes de manière différente » are for a person, which is why the rule only asks.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `labelApart` | A field's label is far from it, or on another side than the expected one, with no particular case that allows it. | People who zoom in or see only part of the screen may miss the label or take it for another field's, and enter data in the wrong place. |
+
 ### `rgaa-language-change-review`
 
 **A passage in another language has its language given**
@@ -1086,6 +1257,12 @@ Flags a block of 8 words or more whose text, guessed from its frequent words, is
 **Applies to.** Applies to visible blocks of text (a paragraph, list item, cell, heading, quotation, label, caption, div…) whose own text, without the blocks inside them and the elements inside them that carry their own lang, holds 8 words or more, and whose language in effect (the nearest lang or xml:lang on the block or a parent) is one the rule can recognise: fr, en, es, pt, it, de, nl. Code, preformatted text, scripts, styles, form controls, buttons and aria-hidden content are left out. A page with no such passage is notApplicable.
 
 **Expectation.** RGAA 8.7.1: « Dans chaque page web, chaque texte écrit dans une langue différente de la langue par défaut vérifie-t-il une de ces conditions (hors cas particuliers) ? L’indication de langue est donnée sur l’élément contenant le texte (attribut lang et/ou xml:lang) ; […] sur un des éléments parents ». A block whose text is clearly in another language, by the share of frequent function words of each language, is asked about (undeclaredLanguageChange), one occurrence per element. The particular cases make proper nouns and foreign common nouns of the dictionary not applicable: words of that kind do not count in the guess, passages under 8 words are not looked at, and a passage whose words other than function words all start with a capital (a name, the title of a work) is skipped. A guess is not proof, so a person confirms.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `languageNotGiven` | A passage is in another language than the page, and neither its element nor a parent gives its language. | The passage is read in the page's language and may be mispronounced, while the rest of the page is unaffected and context usually carries it. |
 
 ### `rgaa-layout-table-no-data-markup`
 
@@ -1103,7 +1280,7 @@ Checks that a table marked as layout (role="presentation" or "none") has no capt
 
 **Legends of groups of form fields are relevant**
 
-manual · no formal WCAG SC mapping · confidence medium · default severity moderate
+manual · no formal WCAG SC mapping · confidence medium · default severity serious
 
 Flags each &lt;legend&gt; of a fieldset, and each aria-label or aria-labelledby of a role="group" or role="radiogroup", holding form fields, for a person to check that it says what the fields have in common.
 
@@ -1111,17 +1288,30 @@ Flags each &lt;legend&gt; of a fieldset, and each aria-label or aria-labelledby 
 
 **Expectation.** RGAA 11.7.1: « Chaque légende associée à un regroupement de champs de même nature est-elle pertinente ? ». The glossary « Légende » names the &lt;legend&gt; of a &lt;fieldset&gt;, and the passage linked by aria-labelledby or the aria-label of a role="group". Relevance is for a person, so each legend is asked about (legendRelevance), quoted.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `legendNotRelevant` | The legend of a group of form fields does not say what the fields have in common. | A screen reader user hears the fields without what they have in common, and has to find it in the text around them. |
+
 ### `rgaa-letters-spaced-with-spaces`
 
 **Letters of a word are not spaced out with spaces**
 
-manual · no formal WCAG SC mapping · confidence medium · default severity minor
+manual · no formal WCAG SC mapping · confidence medium · default severity moderate
 
 Flags text where four or more single letters in a row (three capitals when they are the whole text) are separated by spaces, for a person to confirm whether a word is spaced out that way.
 
 **Applies to.** Applies to text with four or more single letters in a row separated by spaces ("S O L D E S"), or three capital letters in a row when they are the whole text of the element ("T O P"). The text is the element's inline text: its own text nodes joined with the text of its inline children (span, b, a, ...), so letters split across spans ("&lt;span&gt;S&lt;/span&gt; &lt;span&gt;O&lt;/span&gt; ...") are read as one run. It is read outside &lt;pre&gt;, &lt;code&gt;, &lt;textarea&gt;, &lt;script&gt; and &lt;style&gt;. Applies too to a &lt;pre&gt; (not of code) with two lines or more that hold runs of three spaces or more between words, and to a text with two runs or more of three non-breaking spaces between words. A page with none is notApplicable.
 
 **Expectation.** Such text is flagged for a person to confirm whether it is a word spaced out with spaces, which RGAA 10.1.3 forbids: a screen reader spells it letter by letter. CSS letter-spacing gives the same look. Words lined up with runs of spaces are asked about too (spacesAsTable in a &lt;pre&gt;, spacesAsColumns elsewhere): 10.1.3 forbids spaces used « pour simuler des tableaux » or « des colonnes de texte ».
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `spacedWord` | A word is spaced out with space characters between its letters. | A screen reader spells the word letter by letter, so the listener must piece it together, which takes effort but loses nothing. |
+| moderate | `spacedLayout` | Runs of space characters lay out text as a table or as columns. | Screen readers read it line by line across the layout, with no cells or headers, so a listener must work out which words belong together. |
 
 ### `rgaa-link-content-label-present`
 
@@ -1146,6 +1336,12 @@ Flags links named by a generic phrase or a bare file format whose only context i
 **Applies to.** Applies to links (a[href], area[href], role="link") whose whole accessible name is a known generic phrase ("en savoir plus", "click here", ...) or a bare file format ("PDF"), the lists link-name-quality uses with more French phrases (« Découvrir », « Plus d'info », « Voir tout »…); on a page with no language declared, every list applies. Its only nearby context is one that RGAA's glossary entry "Contexte du lien" does not list: the text an aria-describedby points to, or the text of an enclosing &lt;dd&gt;, &lt;dt&gt;, &lt;blockquote&gt; or &lt;figcaption&gt;. A link with context from its paragraph, list item or table cell (or, for a format name, the table's header row), or with no context at all, is left to link-name-quality. A page with no such link is notApplicable.
 
 **Expectation.** RGAA 6.1.1 to 6.1.4 accept a link whose name alone, or together with its context, gives its function and destination. The glossary lists six contexts: the sentence, the &lt;p&gt;, the &lt;li&gt; (or a parent &lt;li&gt;), the preceding heading, the associated &lt;th&gt; and the &lt;td&gt;. WCAG technique ARIA1 accepts aria-describedby for 2.4.4, so link-name-quality accepts it and stays silent. Each such link is flagged for a person to check whether one of RGAA's six contexts makes it explicit.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `contextOnly` | The link's name is a generic phrase, and only text outside the contexts RGAA lists, from aria-describedby or an enclosing &lt;dd&gt;, &lt;dt&gt;, &lt;blockquote&gt; or &lt;figcaption&gt;, says where it leads. | Screen reader users who browse a list of links, out of context, can't tell where this one leads. |
 
 ### `rgaa-link-label-in-name-sources`
 
@@ -1301,7 +1497,7 @@ Checks that a &lt;meta http-equiv="refresh"&gt; that reloads the page waits at l
 
 **Focus stays inside an open modal dialog**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags each open dialog marked aria-modal="true" while elements outside it can still take focus, for a person to check that focus stays inside it.
 
@@ -1309,17 +1505,29 @@ Flags each open dialog marked aria-modal="true" while elements outside it can st
 
 **Expectation.** The 12.8.1 methodology names this case: « l'ordre de tabulation dans une fenêtre modale ne doit considérer que les éléments … au sein de cette fenêtre ». aria-modal="true" tells assistive technologies that the rest of the page is out of reach, but does not stop the Tab key: elements outside the dialog that can take focus (not disabled, no tabindex="-1", not inert, not hidden) are reachable unless a script keeps focus inside the dialog, which only a person can check. The dialog is asked about (cantTell), naming how many such elements there are.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `behindModal` | While the modal dialog is open, keyboard focus reaches elements outside it. | Focus moves to elements under the dialog, so a sighted keyboard user can't see where it is and loses their place. |
+
 ### `rgaa-moving-content-review`
 
 **Moving or blinking content can be controlled**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags content that moves or blinks by itself for more than 5 seconds (marquee, autoplaying video without controls, endless SVG animations, CSS and script animations), for a person to check that it can be stopped, hidden or read without the movement.
 
 **Applies to.** Applies to content that moves or blinks by itself for more than 5 seconds, as the page shows it: a &lt;marquee&gt;; a &lt;video&gt; that plays by itself (autoplay) with no controls attribute; an SVG animation (&lt;animate&gt;, &lt;animateTransform&gt;, &lt;animateMotion&gt;, &lt;set&gt;) repeated indefinitely; and, where the page has a layout, an animation running on visible content when the scan starts (CSS animation, CSS transition or one a script started) that repeats indefinitely or lasts more than 5 seconds. A page with none is notApplicable.
 
 **Expectation.** RGAA 13.8.1 (moving content) and 13.8.2 (blinking content): content triggered automatically lasts 5 seconds or less, or the user can stop and restart it, show and hide it, or see all of its information without the movement. Each case is asked about (cantTell): a script or a button elsewhere in the page may give that control, which only a person can try. A CSS animation of opacity, visibility or colour only is reported as blinking (blinkingAnimation), any other as moving (movingAnimation).
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `cannotStop` | Content moves or blinks by itself for more than 5 seconds and the user can't pause, stop or hide it, or a video that carries information plays with no controls. | People with attention or reading difficulties find the moving content, and the page around it, hard to read. |
 
 ### `rgaa-navigation-systems-review`
 
@@ -1341,6 +1549,12 @@ Elements count whether or not they are shown, since a menu or search form is oft
 
 **Expectation.** RGAA 12.1.1: « chaque ensemble de pages vérifie-t-il une de ces conditions » : a menu and a site map, a menu and a search engine, or a search engine and a site map. A page that shows fewer than two may still belong to a set that offers them, or to a site of « un nombre très limité de pages », where the criterion does not apply: it is asked about once (fewerThanTwoSystems, with what was found).
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `fewerThanTwo` | The set of pages offers fewer than two of a navigation menu, a site map and a search engine. | People who find the one way of moving around the site hard to use have no second way to find a page, though each page can still be reached. |
+
 ### `rgaa-noscript-alternative-review`
 
 **A &lt;noscript&gt; alternative gives similar content and features**
@@ -1352,6 +1566,12 @@ Flags each &lt;noscript&gt; element with text, for a person to check that it giv
 **Applies to.** Applies to each &lt;noscript&gt; element in the body whose content holds text. One holding only tags, such as a tracking image or frame, is no alternative and is left out. A page with none is notApplicable.
 
 **Expectation.** RGAA 7.2.1: a script with an alternative passes when « l'alternative entre &lt;noscript&gt; et &lt;/noscript&gt; permet d'accéder à des contenus et des fonctionnalités similaires ». Each &lt;noscript&gt; with text is asked about (noscriptAlternative), for a person to compare it with what the script gives; a message such as « Activez JavaScript » gives neither.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `alternativeLacking` | With JavaScript off, the &lt;noscript&gt; content gives less than the script does, such as only a message asking to turn JavaScript on. | People who browse with JavaScript off don't get that content or function unless they turn it on. |
 
 ### `rgaa-object-embed-decorative-aria-hidden`
 
@@ -1400,13 +1620,19 @@ Passes: role="img" and a text alternative. Fails: no text alternative, no fallba
 
 **Downloadable office documents are accessible or have an accessible version**
 
-manual · no formal WCAG SC mapping · confidence high · default severity moderate
+manual · no formal WCAG SC mapping · confidence high · default severity serious
 
 Flags each link or form that downloads an office document (PDF, Word, OpenDocument, spreadsheet, presentation, EPUB, RTF) for a person to check the document or its accessible version.
 
 **Applies to.** Applies to links (&lt;a href&gt;, &lt;area href&gt;), forms and submit buttons that download an office document. A link qualifies when its `download` filename, the path of its address, or a value in its query string (`/get?file=report.pdf`) ends with an office document extension, when its type attribute names an office MIME type, or when its text, title or aria-label announces a format as a download is announced: in brackets ("Rapport annuel (PDF, 2 Mo)"), next to a file size, or after a separator at its end ("Rapport annuel - PDF"). A form qualifies by its `action`, and a submit button by its `formaction`, read the same way. The extensions are those of the formats RGAA's glossary entry "Version accessible" names: Microsoft Office (.doc, .docx, .docm, .dot, .dotx, .dotm, .xls, .xlsx, .xlsm, .xlsb, .xlt, .xltx, .xltm, .ppt, .pptx, .pptm, .pps, .ppsx, .ppsm, .pot, .potx, .potm), OpenDocument (.odt, .ott, .ods, .ots, .odp, .otp, .odg, .otg), PDF and EPUB, plus .rtf. A page with none is notApplicable.
 
 **Expectation.** Each such link or form is flagged for a person to check one of the conditions of RGAA 13.3.1: the document is accessible, or an accessible version is offered for download or in HTML.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `notAccessible` | The office document is not accessible, and no accessible version of it is offered. | People who use assistive technology miss much or all of the document's content, unless they can get it in another form elsewhere. |
 
 ### `rgaa-optgroup-label-not-empty`
 
@@ -1542,17 +1768,29 @@ Flags paragraphs and passages of 8 words or more in quotation marks outside &lt;
 
 **Expectation.** RGAA 9.4: « Dans chaque page web, chaque citation est-elle correctement indiquée ? ». 9.4.1: « chaque citation courte utilise-t-elle une balise &lt;q&gt; ? »; 9.4.2: « chaque bloc de citation utilise-t-il une balise &lt;blockquote&gt; ? ». A block in quotation marks is asked about as a possible block quotation (quotedBlock, 9.4.2), a passage in running text as a possible short quotation (quotedPassage, 9.4.1), one occurrence per element: whether the text quotes someone is for a person.
 
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| minor | `quoteNotMarked` | A quotation, short or in a block, is not marked up with &lt;q&gt; or &lt;blockquote&gt;. | Screen readers may not say where the quotation starts and ends, but its quotation marks and the text around it usually show it. |
+
 ### `rgaa-radio-group-present`
 
 **Radio buttons sharing a name are grouped**
 
-manual · no formal WCAG SC mapping · confidence medium · default severity moderate
+manual · no formal WCAG SC mapping · confidence medium · default severity serious
 
 Flags a set of radio buttons with the same name that is not inside one fieldset, role="group" or role="radiogroup", for a person to decide whether it needs grouping.
 
 **Applies to.** Applies to sets of two or more &lt;input type="radio"&gt; with the same name in the same form (or outside any form). A page with none is notApplicable. When every set is grouped, the rule passes; under a scoped scan it reports notApplicable instead, since a set can reach past the scanned part of the page (ENGINE_OPTIONS.md, "What a scoped result means").
 
 **Expectation.** Every radio button of the set sits in one &lt;fieldset&gt;, role="group" or role="radiogroup" element, one of the ways RGAA 11.5.1 accepts. That element need not be the closest group around each radio: an outer fieldset holding every radio of the set groups them even when inner groups split them. A set that is not is flagged: 11.5.1 applies "si nécessaire", so a person decides whether this set needs grouping.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| serious | `groupUnnamed` | Radio buttons that answer one question are not grouped, and only their layout shows the question. | A screen reader user hears the options without the question they answer, and has to find it in the text around them. |
 
 ### `rgaa-required-field-indication`
 
@@ -1852,6 +2090,12 @@ Checks that the language code of lang on elements other than &lt;html&gt; is a v
 **Applies to.** The same elements as valid-lang: an element other than &lt;html&gt; with a non-empty lang attribute and text (or an alt) whose language it sets.
 
 **Expectation.** The language code, which the RGAA glossary "Code de langue" defines as the part before the first hyphen, is an ISO 639-1, ISO 639-2 or later ISO 639 code (8.8.1 step 2, « conforme à la norme ISO 639-1 ou ISO 639-2 et suivantes »). The only difference from valid-lang: the three-letter ISO 639-2 and 639-3 codes of languages that have a two-letter one (fra, fre, eng, ger…), which the IANA registry leaves out, and the qaa to qtz range ISO 639-2 reserves for local use, pass here and fail there. Whether the code names the right language (« pertinent ») is for a person.
+
+**Severity by finding.** Each finding carries the severity of the criterion it meets, and the result the highest.
+
+| Severity | Key | When | Why |
+|---|---|---|---|
+| moderate | `invalidLanguage` | An element below html has a lang whose primary subtag is not an accepted language code. | The text it covers is read in the surrounding or default language and may be mispronounced, while the rest of the page is unaffected and context usually carries it. |
 
 ### `rgaa-video-captions-track-kind`
 

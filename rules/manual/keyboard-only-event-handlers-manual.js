@@ -51,7 +51,19 @@ const meta = {
   tags: ['rgaa', 'structure', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'critical',
+  severities: [
+    {
+      severity: 'critical',
+      key: 'keyboardOnly',
+      when: 'An action can only be done from the keyboard: neither the element nor another one on the page lets a mouse, touch screen or stylus do it.',
+      why: "A person using only a pointing device, such as a mouse or a touch screen, can't trigger this action.",
+      i18n: {
+        whenKey: 'keyboardOnlyEventHandlers_severity_keyboardOnly_when',
+        whyKey: 'keyboardOnlyEventHandlers_severity_keyboardOnly_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'manual',
   defaultConfidence: 'low',
