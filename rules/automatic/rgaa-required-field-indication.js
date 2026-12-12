@@ -63,7 +63,19 @@ const meta = {
   tags: ['rgaa', 'forms', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'notIndicated',
+      when: 'A required field shows no required indication in its label or a passage of text linked to it, or uses a sign such as « * » that the page explains only after it, or never.',
+      why: 'People who do not see or understand that the field is required find out only from an error after sending the form, and must go back to fill it in.',
+      i18n: {
+        whenKey: 'requiredFieldIndication_severity_notIndicated_when',
+        whyKey: 'requiredFieldIndication_severity_notIndicated_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -655,7 +667,7 @@ function runInPage(ctx) {
   if (applicable === 0) {
     return { ruleId: rule.ruleId, outcome: 'notApplicable', severity: 'minor', occurrences: [] };
   }
-  const tiered = helpers.resolveTieredOutcome(fails, cantTells, rule.defaultSeverity || 'serious');
+  const tiered = helpers.resolveTieredOutcome(fails, cantTells, rule.defaultSeverity || 'moderate');
   return { ruleId: rule.ruleId, ...tiered };
 }
 

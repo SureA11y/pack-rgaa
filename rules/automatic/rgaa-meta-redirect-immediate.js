@@ -49,6 +49,28 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'overTwentyHours',
+      when: 'The page sends the visitor to another address by itself after a delay over 20 hours.',
+      why: 'A change this far off rarely interrupts anyone, though it still happens without the user asking.',
+      i18n: {
+        whenKey: 'metaRedirectImmediate_severity_overTwentyHours_when',
+        whyKey: 'metaRedirectImmediate_severity_overTwentyHours_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'withinTwentyHours',
+      when: 'The page sends the visitor to another address by itself after a delay above 0 and at most 20 hours, without the user asking.',
+      why: 'People who read slowly or use a screen reader lose their place, or the page, before they finish, and nothing on the page lets them stop it.',
+      i18n: {
+        whenKey: 'metaRedirectImmediate_severity_withinTwentyHours_when',
+        whyKey: 'metaRedirectImmediate_severity_withinTwentyHours_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'medium',
@@ -148,6 +170,8 @@ function runInPage(ctx) {
     severity: rule.defaultSeverity || 'serious',
     occurrences: [
       helpers.reportOccurrence(first.el, {
+        // 72000 seconds is the 20 hours WCAG sets for a timed change.
+        severityBasis: { key: first.delay > 72000 ? 'overTwentyHours' : 'withinTwentyHours' },
         summary: `This page sends the visitor to another address after ${delay} seconds.`,
         hint: 'Check whether it leaves an obsolete address for the new version of the page. If not, make the redirect immediate (content="0; url=…").',
         i18n: {

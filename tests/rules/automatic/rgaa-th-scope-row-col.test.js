@@ -189,3 +189,22 @@ test(`${RULE_ID}: a scope close to col or row names the value meant`, () => {
   );
   assert.equal(group.i18n.hintKey, 'thScopeRowCol_hint_fail_otherScope');
 });
+
+test(`${RULE_ID}: a scope pointing the wrong way is serious, another value minor`, () => {
+  for (const [body, severity, key] of [
+    [
+      '<table><tr><th scope="col">Day</th><th scope="col">Hours</th></tr><tr><th scope="col">Monday</th><td>9</td></tr></table>',
+      'serious',
+      'wrongAxis'
+    ],
+    [
+      '<table><tr><th scope="colgroup">G</th></tr><tr><td>1</td></tr></table>',
+      'minor',
+      'otherScope'
+    ]
+  ]) {
+    const rule = assertRule(runa11yCoreOnHtml(page(body), RUN), RULE_ID, 'fail');
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+  }
+});

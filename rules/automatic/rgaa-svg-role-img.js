@@ -56,6 +56,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'missingRoleImg',
+      when: 'An <svg> with a text alternative, which carries or may carry information, has no role="img".',
+      why: 'Some browsers and screen readers do not render the alternative of an <svg> without role="img", so a screen reader user may get no text for what it shows unless nearby text says the same.',
+      i18n: {
+        whenKey: 'svgRoleImg_severity_missingRoleImg_when',
+        whyKey: 'svgRoleImg_severity_missingRoleImg_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',

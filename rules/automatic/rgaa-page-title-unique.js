@@ -54,6 +54,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'titleShared',
+      when: "The page's title is the same as another page's of the site, or could not be compared with any.",
+      why: "Users who move between tabs or windows, or hear the title first with a screen reader, can't tell which page they are on without reading it.",
+      i18n: {
+        whenKey: 'pageTitleUnique_severity_titleShared_when',
+        whyKey: 'pageTitleUnique_severity_titleShared_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'high',

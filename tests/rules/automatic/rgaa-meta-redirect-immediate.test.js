@@ -129,3 +129,16 @@ test(`${RULE_ID}: fixture coverage (tests/fixtures/${RULE_ID}-all-scenarios.html
   });
   assert.equal(rule.occurrences[0].data.details.url, '/new-address');
 });
+
+test(`${RULE_ID}: a redirect within 20 hours is serious, a later one minor`, () => {
+  for (const [content, severity, key] of [
+    ['1; url=/new', 'serious', 'withinTwentyHours'],
+    ['72000; url=/new', 'serious', 'withinTwentyHours'],
+    ['72001; url=/new', 'minor', 'overTwentyHours']
+  ]) {
+    const rule = assertRule(run(page(content)), RULE_ID, 'cantTell');
+    assert.equal(rule.occurrences[0].severity, severity, content);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, content);
+    assert.equal(rule.severity, severity, content);
+  }
+});

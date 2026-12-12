@@ -44,6 +44,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'emptyLabel',
+      when: "An option group's label attribute is empty or only white space.",
+      why: 'Screen reader users hear the options without the name of their group, and must work out what they have in common from the options themselves.',
+      i18n: {
+        whenKey: 'optgroupLabelNotEmpty_severity_emptyLabel_when',
+        whyKey: 'optgroupLabelNotEmpty_severity_emptyLabel_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'automatic',
   defaultConfidence: 'high',

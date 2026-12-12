@@ -49,6 +49,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'decorativeExposed',
+      when: 'An image <object> or <embed> marked decorative keeps a text alternative, or has role="none" or "presentation" without aria-hidden="true".',
+      why: 'Assistive technology may announce an image, or a text alternative, meant to be ignored, which adds noise but takes nothing away.',
+      i18n: {
+        whenKey: 'objectEmbedDecorativeAriaHidden_severity_decorativeExposed_when',
+        whyKey: 'objectEmbedDecorativeAriaHidden_severity_decorativeExposed_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',

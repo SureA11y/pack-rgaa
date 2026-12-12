@@ -46,7 +46,31 @@ const meta = {
   tags: ['rgaa', 'buttons', 'name', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'critical',
+  severities: [
+    {
+      severity: 'critical',
+      key: 'nameMissing',
+      reasonCodes: ['nameMissing'],
+      when: 'The button has no accessible name.',
+      why: "Screen reader users can't tell what the button does without working it out from what is around it, and speech input users can't call it by name.",
+      i18n: {
+        whenKey: 'scriptButtonNamePresent_severity_nameMissing_when',
+        whyKey: 'scriptButtonNamePresent_severity_nameMissing_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'defaultName',
+      reasonCodes: ['imageButtonNoAlt'],
+      when: 'An image button\'s only name is the browser\'s default, such as "Submit", which does not say what it does.',
+      why: 'The button can still be found and pressed, but a screen reader user hears a generic name and has to work out its purpose from what is around it.',
+      i18n: {
+        whenKey: 'scriptButtonNamePresent_severity_defaultName_when',
+        whyKey: 'scriptButtonNamePresent_severity_defaultName_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -472,7 +496,7 @@ function runInPage(ctx) {
   const resolved = helpers.resolveTieredOutcome(
     failOccurrences,
     cantTellOccurrences,
-    rule.defaultSeverity || 'serious'
+    rule.defaultSeverity || 'critical'
   );
   return { ruleId: rule.ruleId, ...resolved };
 }

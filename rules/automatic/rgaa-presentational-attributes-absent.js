@@ -60,6 +60,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'presentationalAttribute',
+      when: 'An HTML element carries a presentational attribute that RGAA lists, such as align, bgcolor or border.',
+      why: 'Presentation written into the markup is harder for a person to replace with their own colours, sizes or spacing, though the content stays available.',
+      i18n: {
+        whenKey: 'presentationalAttributesAbsent_severity_presentationalAttribute_when',
+        whyKey: 'presentationalAttributesAbsent_severity_presentationalAttribute_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',

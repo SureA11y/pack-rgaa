@@ -41,6 +41,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'presentationalElement',
+      when: 'The page uses a presentational element that RGAA lists, such as <font>, <center> or <big>.',
+      why: 'Presentation written into the markup is harder for a person to replace with their own colours, sizes or spacing, though the content stays available.',
+      i18n: {
+        whenKey: 'presentationalElementsAbsent_severity_presentationalElement_when',
+        whyKey: 'presentationalElementsAbsent_severity_presentationalElement_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',

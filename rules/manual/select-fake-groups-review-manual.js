@@ -40,6 +40,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'fakeGroups',
+      when: 'The options of a list are grouped by options that stand in for headings instead of <optgroup>.',
+      why: "Screen reader users hear the headings as options and don't hear each option's group, so they must work out the grouping from the order.",
+      i18n: {
+        whenKey: 'selectFakeGroupsReview_severity_fakeGroups_when',
+        whyKey: 'selectFakeGroupsReview_severity_fakeGroups_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'high',

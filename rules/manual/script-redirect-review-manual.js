@@ -39,7 +39,19 @@ const meta = {
   tags: ['rgaa', 'scripts', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'timedChange',
+      when: "A script sends the visitor to another address after a delay, which the user can't stop, extend or be warned of.",
+      why: 'People who read slowly or use a screen reader lose their place, or the page, before they finish, and nothing on the page lets them stop it.',
+      i18n: {
+        whenKey: 'scriptRedirectReview_severity_timedChange_when',
+        whyKey: 'scriptRedirectReview_severity_timedChange_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'manual',
   defaultConfidence: 'high',
@@ -103,7 +115,7 @@ function runInPage(ctx) {
   return {
     ruleId: rule.ruleId,
     outcome: 'cantTell',
-    severity: rule.defaultSeverity || 'moderate',
+    severity: rule.defaultSeverity || 'serious',
     occurrences
   };
 }

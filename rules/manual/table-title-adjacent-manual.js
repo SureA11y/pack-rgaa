@@ -40,7 +40,19 @@ const meta = {
   tags: ['rgaa', 'tables', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'titleNotTied',
+      when: 'A heading just before a data table is its title but is not tied to it as its caption or name.',
+      why: "Screen reader users hear the heading before the table, but it isn't given as the table's name when they move to the table.",
+      i18n: {
+        whenKey: 'tableTitleAdjacent_severity_titleNotTied_when',
+        whyKey: 'tableTitleAdjacent_severity_titleNotTied_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',
@@ -128,7 +140,7 @@ function runInPage(ctx) {
   return {
     ruleId: rule.ruleId,
     outcome: 'cantTell',
-    severity: rule.defaultSeverity || 'moderate',
+    severity: rule.defaultSeverity || 'minor',
     occurrences
   };
 }

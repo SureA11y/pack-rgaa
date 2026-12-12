@@ -119,3 +119,14 @@ test(`${RULE_ID}: fixture coverage (tests/fixtures/${RULE_ID}-all-scenarios.html
     ['tdm_case_04', 'cantTell', 'shortRun']
   ]);
 });
+
+test(`${RULE_ID}: unmarked text is moderate, a <bdi> without dir minor`, () => {
+  for (const [body, severity, key] of [
+    [`<p>Bienvenue : ${AR}</p>`, 'moderate', 'directionNotMarked'],
+    ['<p>Utilisateur <bdi>إيان</bdi> : 3 messages</p>', 'minor', 'bdiWithoutDir']
+  ]) {
+    const rule = assertRule(runa11yCoreOnHtml(page(body), RUN), RULE_ID, 'fail');
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+  }
+});

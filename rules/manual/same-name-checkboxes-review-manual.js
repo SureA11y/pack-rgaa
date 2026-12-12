@@ -50,7 +50,19 @@ const meta = {
   tags: ['rgaa', 'forms', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'groupUnnamed',
+      when: 'Checkboxes or radio buttons that answer one question are not in a group that names it.',
+      why: 'A screen reader user hears the options without the question they answer, and has to find it in the text around them.',
+      i18n: {
+        whenKey: 'sameNameCheckboxesReview_severity_groupUnnamed_when',
+        whyKey: 'sameNameCheckboxesReview_severity_groupUnnamed_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'medium',
@@ -224,7 +236,7 @@ function runInPage(ctx) {
   return {
     ruleId: rule.ruleId,
     outcome: 'cantTell',
-    severity: rule.defaultSeverity || 'moderate',
+    severity: rule.defaultSeverity || 'serious',
     occurrences
   };
 }

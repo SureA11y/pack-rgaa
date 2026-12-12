@@ -34,6 +34,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'missingLabel',
+      when: 'An option group of a list has no label attribute.',
+      why: 'Screen reader users hear the options without the name of their group, and must work out what they have in common from the options themselves.',
+      i18n: {
+        whenKey: 'optgroupLabelPresent_severity_missingLabel_when',
+        whyKey: 'optgroupLabelPresent_severity_missingLabel_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'automatic',
   defaultConfidence: 'high',

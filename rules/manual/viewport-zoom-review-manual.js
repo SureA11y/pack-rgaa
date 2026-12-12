@@ -47,6 +47,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'textNotEnlarged',
+      when: "Neither the browser's text zoom, its page zoom nor a control of the site enlarges all the text of the page to 200%.",
+      why: "People with low vision can't enlarge the text as far as they need to read it, and must turn to other tools.",
+      i18n: {
+        whenKey: 'viewportZoomReview_severity_textNotEnlarged_when',
+        whyKey: 'viewportZoomReview_severity_textNotEnlarged_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'medium',

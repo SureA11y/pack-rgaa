@@ -51,7 +51,31 @@ const meta = {
   tags: ['rgaa', 'media', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'neverShown',
+      reasonCodes: ['invalidKind'],
+      when: 'A text track of the video has a kind HTML does not know, such as "caption", so it is never shown.',
+      why: "Deaf and hard-of-hearing users miss the video's dialogue and sounds unless a transcript or captioned version is offered elsewhere.",
+      i18n: {
+        whenKey: 'videoCaptionsTrackKind_severity_neverShown_when',
+        whyKey: 'videoCaptionsTrackKind_severity_neverShown_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'notMarkedCaptions',
+      reasonCodes: ['noCaptionsKind', 'subtitlesMayBeTranslation'],
+      when: 'The video\'s captions are, or may be, marked as subtitles instead of kind="captions".',
+      why: 'The text still shows when chosen, but players that pick captions for deaf and hard-of-hearing users do not offer it as such, so they must find it among the subtitles.',
+      i18n: {
+        whenKey: 'videoCaptionsTrackKind_severity_notMarkedCaptions_when',
+        whyKey: 'videoCaptionsTrackKind_severity_notMarkedCaptions_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -217,7 +241,7 @@ function runInPage(ctx) {
   const resolved = helpers.resolveTieredOutcome(
     occurrences,
     cantTellOccurrences,
-    rule.defaultSeverity || 'moderate'
+    rule.defaultSeverity || 'serious'
   );
   return { ruleId: rule.ruleId, ...resolved };
 }

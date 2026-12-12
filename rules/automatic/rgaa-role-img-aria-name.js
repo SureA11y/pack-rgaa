@@ -53,6 +53,30 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noTextAlternative',
+      reasonCodes: ['missingAlternative'],
+      when: 'An element with role="img" has no text alternative.',
+      why: 'A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.',
+      i18n: {
+        whenKey: 'roleImgAriaName_severity_noTextAlternative_when',
+        whyKey: 'roleImgAriaName_severity_noTextAlternative_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'titleOnly',
+      reasonCodes: ['titleOnly'],
+      when: 'An element with role="img" is named only by its title attribute.',
+      why: "Screen readers still read the title as the image's text alternative, so its content usually reaches the person.",
+      i18n: {
+        whenKey: 'roleImgAriaName_severity_titleOnly_when',
+        whyKey: 'roleImgAriaName_severity_titleOnly_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',

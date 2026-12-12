@@ -268,6 +268,40 @@ test(`${RULE_ID} in Chromium`, { skip }, async (t) => {
     assert.deepEqual(findings(result).findings, [['v', 'cantTell', 'hiddenInOrientation']]);
   });
 
+  await t.test(
+    'main content hidden or not compared is critical, other content serious',
+    async () => {
+      for (const [css, body, severity, key] of [
+        [
+          '#t{display:none} @media (orientation: portrait){#t{display:block}}',
+          '<p id="t">Offre mobile</p>',
+          'serious',
+          'contentMissing'
+        ],
+        [
+          '@media (orientation: portrait){main{display:none}}',
+          '<main><h1>Titre</h1><p>Texte</p></main>',
+          'critical',
+          'mainContentHidden'
+        ],
+        [
+          '@media (orientation: portrait){#v{display:none}}',
+          '<p>Texte</p><div id="v" style="width:10px;height:10px;background:red"></div>',
+          'critical',
+          'notCompared'
+        ]
+      ]) {
+        const [result] = await scan(page(css, body));
+        const rule = result.checksResults.find((r) => r.ruleId === RULE_ID);
+        assert.deepEqual(
+          rule.occurrences.map((o) => [o.severity, o.severityBasis.key]),
+          [[severity, key]],
+          body
+        );
+      }
+    }
+  );
+
   await t.test('a layout change only passes', async () => {
     const [result] = await scan(
       page(

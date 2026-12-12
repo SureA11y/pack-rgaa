@@ -185,3 +185,14 @@ test(`${RULE_ID}: a kind close to captions names it`, () => {
   assert.equal(occ.i18n.hintKey, 'videoCaptionsTrackKind_hint_fail_suggest');
   assert.match(occ.hint, /^Did you mean kind="captions"\?/);
 });
+
+test(`${RULE_ID}: a track never shown is serious, captions marked as subtitles moderate`, () => {
+  for (const [body, severity, key] of [
+    [page(video('kind="caption" srclang="en"')), 'serious', 'neverShown'],
+    [page(langVideo('en', 'kind="subtitles" srclang="en"')), 'moderate', 'notMarkedCaptions']
+  ]) {
+    const rule = assertRule(runa11yCoreOnHtml(body, RUN), RULE_ID, 'fail');
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+  }
+});

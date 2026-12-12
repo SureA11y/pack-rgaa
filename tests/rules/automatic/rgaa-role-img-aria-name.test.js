@@ -234,3 +234,14 @@ test(`${RULE_ID}: a title alone is quoted`, () => {
   assert.equal(occ.i18n.hintKey, 'roleImgAriaName_hint_fail_titleOnly');
   assert.match(occ.hint, /^Its title "Graph" does not count as a text alternative here/);
 });
+
+test(`${RULE_ID}: no text alternative is serious, a title-only name minor`, () => {
+  for (const [body, severity, key] of [
+    ['<span role="img">★★★</span>', 'serious', 'noTextAlternative'],
+    ['<div role="img" title="Graphique"></div>', 'minor', 'titleOnly']
+  ]) {
+    const rule = assertRule(run(body), RULE_ID, 'fail');
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+  }
+});

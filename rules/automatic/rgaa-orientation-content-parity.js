@@ -83,7 +83,42 @@ const meta = {
   tags: ['rgaa', 'structure', 'css', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'critical',
+  severities: [
+    {
+      severity: 'critical',
+      key: 'mainContentHidden',
+      reasonCodes: ['MAIN_CONTENT_HIDDEN'],
+      when: "What one orientation hides holds the page's main content.",
+      why: 'People whose device is fixed in that orientation, as on a wheelchair mount, cannot reach the content at all.',
+      i18n: {
+        whenKey: 'orientationContentParity_severity_mainContentHidden_when',
+        whyKey: 'orientationContentParity_severity_mainContentHidden_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'contentMissing',
+      reasonCodes: ['CONTENT_MISSING', 'CONTENT_BEHIND_CONTROL', 'CONTENT_MAY_DIFFER'],
+      when: 'Content shown in one orientation is, or may be, missing from the other: hidden there, behind a control, or shown in another form.',
+      why: 'People whose device is fixed in the other orientation can reach that content only with help, though the rest of the page stays usable.',
+      i18n: {
+        whenKey: 'orientationContentParity_severity_contentMissing_when',
+        whyKey: 'orientationContentParity_severity_contentMissing_why'
+      }
+    },
+    {
+      severity: 'critical',
+      key: 'notCompared',
+      reasonCodes: ['hiddenInOrientation'],
+      when: 'An element that a style rule for one orientation hides could not be compared with the other orientation.',
+      why: 'It may hold content, the main content included, that people whose device is fixed in one orientation cannot reach.',
+      i18n: {
+        whenKey: 'orientationContentParity_severity_notCompared_when',
+        whyKey: 'orientationContentParity_severity_notCompared_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'medium',
@@ -690,7 +725,7 @@ function runInPage(ctx) {
   if (fails.length || questions.length) {
     return {
       ruleId: rule.ruleId,
-      ...helpers.resolveTieredOutcome(fails, questions, rule.defaultSeverity || 'moderate')
+      ...helpers.resolveTieredOutcome(fails, questions, rule.defaultSeverity || 'critical')
     };
   }
   if (decided) return { ruleId: rule.ruleId, outcome: 'pass', severity: 'minor', occurrences: [] };

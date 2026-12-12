@@ -45,7 +45,19 @@ const meta = {
   tags: ['rgaa', 'images', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'minor',
+  defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'imageOfText',
+      when: 'The image shows text that could be real text.',
+      why: "People who enlarge text or change its colours or spacing can't do so for this text, and it blurs when zoomed, though it can still be read.",
+      i18n: {
+        whenKey: 'textImageReview_severity_imageOfText_when',
+        whyKey: 'textImageReview_severity_imageOfText_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',
@@ -238,7 +250,7 @@ function runInPage(ctx) {
   return {
     ruleId: rule.ruleId,
     outcome: 'cantTell',
-    severity: rule.defaultSeverity || 'minor',
+    severity: rule.defaultSeverity || 'moderate',
     occurrences
   };
 }

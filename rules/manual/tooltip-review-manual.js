@@ -94,7 +94,19 @@ const meta = {
   tags: ['rgaa', 'aria', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'minor',
+  defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'contentOnHover',
+      when: "A tooltip can't be dismissed with Escape, can't be hovered, or doesn't stay until the pointer or focus leaves.",
+      why: 'People who zoom in or use a magnifier may be unable to read the tooltip, or what it covers, without moving away and back.',
+      i18n: {
+        whenKey: 'tooltipReview_severity_contentOnHover_when',
+        whyKey: 'tooltipReview_severity_contentOnHover_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',
@@ -251,7 +263,7 @@ function runInPage(ctx) {
   return {
     ruleId: rule.ruleId,
     outcome: 'cantTell',
-    severity: rule.defaultSeverity || 'minor',
+    severity: rule.defaultSeverity || 'moderate',
     occurrences
   };
 }

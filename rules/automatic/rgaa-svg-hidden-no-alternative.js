@@ -46,6 +46,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'hiddenHasAlternative',
+      when: 'An <svg> with aria-hidden="true" keeps a text alternative: an aria-label, aria-labelledby or title attribute, or a non-empty <title> or <desc>.',
+      why: 'The image and its alternative are both hidden from assistive technology, so the person loses nothing if the image only decorates.',
+      i18n: {
+        whenKey: 'svgHiddenNoAlternative_severity_hiddenHasAlternative_when',
+        whyKey: 'svgHiddenNoAlternative_severity_hiddenHasAlternative_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',

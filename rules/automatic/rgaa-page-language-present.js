@@ -57,6 +57,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noLanguage',
+      when: "Text of the page has no default language: none on <html> or on the text or a parent, or only an attribute the page's document type does not use for it.",
+      why: "Screen readers read that text in the user's default language, which mispronounces it in any other, so a listener must switch the language by hand to follow it.",
+      i18n: {
+        whenKey: 'pageLanguagePresent_severity_noLanguage_when',
+        whyKey: 'pageLanguagePresent_severity_noLanguage_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'automatic',
   defaultConfidence: 'high',

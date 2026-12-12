@@ -82,6 +82,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'noBypass',
+      when: 'No working link leads to the main content from before it: none at all, one whose target is missing, hidden or elsewhere, or one hidden from assistive technology; or the main content could not be located.',
+      why: 'Keyboard and screen reader users must move through the repeated blocks before the main content to reach it: usable, but with extra effort.',
+      i18n: {
+        whenKey: 'skipLinkPresent_severity_noBypass_when',
+        whyKey: 'skipLinkPresent_severity_noBypass_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'high',

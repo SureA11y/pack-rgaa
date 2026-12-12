@@ -118,3 +118,14 @@ test(`${RULE_ID}: an image button with a misspelled alt names it`, () => {
   assert.equal(occ.i18n.hintKey, 'buttonNameCause_hint_misspelledAttribute');
   assert.match(occ.hint, /did you mean alt\?/);
 });
+
+test(`${RULE_ID}: a button with no name is critical, a default image button name moderate`, () => {
+  for (const [body, outcome, severity, key] of [
+    ['<button type="button"></button>', 'fail', 'critical', 'nameMissing'],
+    ['<input type="image" src="a.png">', 'cantTell', 'moderate', 'defaultName']
+  ]) {
+    const rule = assertRule(runa11yCoreOnHtml(page(body), RUN), RULE_ID, outcome);
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+  }
+});
