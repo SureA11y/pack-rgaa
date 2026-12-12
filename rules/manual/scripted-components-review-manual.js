@@ -79,7 +79,19 @@ const meta = {
   tags: ['rgaa', 'aria', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'critical',
+  severities: [
+    {
+      severity: 'critical',
+      key: 'componentNotExposed',
+      when: "A scripted component's name, role, value, settings or state changes are not exposed to assistive technology, or its name does not contain its visible label.",
+      why: 'Depending on what is missing, a screen reader or speech input user may be unable to identify or operate the component at all.',
+      i18n: {
+        whenKey: 'scriptedComponentsReview_severity_componentNotExposed_when',
+        whyKey: 'scriptedComponentsReview_severity_componentNotExposed_why'
+      }
+    }
+  ],
   category: 'robust',
   type: 'manual',
   defaultConfidence: 'medium',
@@ -689,7 +701,7 @@ function runInPage(ctx) {
   return {
     ruleId: rule.ruleId,
     outcome: 'cantTell',
-    severity: rule.defaultSeverity || 'moderate',
+    severity: rule.defaultSeverity || 'critical',
     occurrences
   };
 }

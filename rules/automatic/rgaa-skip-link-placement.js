@@ -83,6 +83,50 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'notVisible',
+      reasonCodes: ['SKIP_LINK_NOT_VISIBLE'],
+      when: 'The link to the main content stays invisible when it takes focus.',
+      why: "Sighted keyboard users don't see the link, so they don't know to use it and tab through the repeated blocks to reach the content.",
+      i18n: {
+        whenKey: 'skipLinkPlacement_severity_notVisible_when',
+        whyKey: 'skipLinkPlacement_severity_notVisible_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'notChecked',
+      reasonCodes: [
+        'SKIP_LINK_VISIBILITY_UNKNOWN',
+        'SKIP_LINK_VIEWPORT_DIFFERS',
+        'SKIP_LINK_SINGLE_PAGE'
+      ],
+      when: "Whether the link shows on focus, or sits at the same place as on the site's other pages, could not be checked.",
+      why: 'The link may stay unseen by sighted keyboard users, who would then tab through the repeated blocks to reach the content.',
+      i18n: {
+        whenKey: 'skipLinkPlacement_severity_notChecked_when',
+        whyKey: 'skipLinkPlacement_severity_notChecked_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'placeDiffers',
+      reasonCodes: [
+        'SKIP_LINK_POSITION_DIFFERS',
+        'SKIP_LINK_POSITION_SHIFTED',
+        'SKIP_LINK_POSITION_MAY_DIFFER',
+        'SKIP_LINK_ORDER_DIFFERS'
+      ],
+      when: 'Another page of the site shows the link at another place, or in another focus order.',
+      why: 'People who learn where the link is must look for it again on some pages, though it still works and shows when focused.',
+      i18n: {
+        whenKey: 'skipLinkPlacement_severity_placeDiffers_when',
+        whyKey: 'skipLinkPlacement_severity_placeDiffers_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'medium',

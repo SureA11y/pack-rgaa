@@ -60,6 +60,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'labelNotInName',
+      when: "The component's accessible name does not contain its visible label's words, together and in order.",
+      why: "Speech input users can't operate the component by saying the label they see, and must fall back on slower ways such as numbered overlays or a mouse grid.",
+      i18n: {
+        whenKey: 'widgetLabelInName_severity_labelNotInName_when',
+        whyKey: 'widgetLabelInName_severity_labelNotInName_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'high',

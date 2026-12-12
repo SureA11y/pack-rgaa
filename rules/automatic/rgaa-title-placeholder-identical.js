@@ -43,6 +43,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'titlePlaceholderDiffer',
+      when: "A field's title and placeholder are both present and differ.",
+      why: "Assistive technologies may read either one as the field's label, so a person may hear a label other than the one others see, and must work out which applies.",
+      i18n: {
+        whenKey: 'titlePlaceholderIdentical_severity_titlePlaceholderDiffer_when',
+        whyKey: 'titlePlaceholderIdentical_severity_titlePlaceholderDiffer_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'automatic',
   defaultConfidence: 'medium',

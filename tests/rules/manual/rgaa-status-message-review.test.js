@@ -84,3 +84,14 @@ test(`${RULE_ID}: fixture coverage (tests/fixtures/${RULE_ID}-all-scenarios.html
   const rule = assertRule(result, RULE_ID, 'cantTell', { minOccurrences: 1, maxOccurrences: 1 });
   assert.match(rule.occurrences[0].html, /id="smr_case_01"/);
 });
+
+test(`${RULE_ID}: a message with no way to be announced is moderate, one with aria-live minor`, () => {
+  for (const [body, severity, key] of [
+    ['<p class="alert alert-success">Message envoyé avec succès</p>', 'moderate', 'notAnnounced'],
+    ['<div aria-live="polite">Votre panier est mis à jour</div>', 'minor', 'roleMissing']
+  ]) {
+    const rule = assertRule(runa11yCoreOnHtml(page(body), RUN), RULE_ID, 'cantTell');
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+  }
+});

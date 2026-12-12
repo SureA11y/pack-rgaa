@@ -148,3 +148,21 @@ test(`${RULE_ID}: a skip link into the zone past a breadcrumb is checked`, () =>
   const rule = assertRule(run(body), RULE_ID, 'cantTell', { minOccurrences: 1 });
   assert.ok(rule.data.page.skipLink, 'the link is found');
 });
+
+test(`${RULE_ID}: an unchecked visibility is moderate, another focus order minor`, () => {
+  const rule = check(
+    run(SKIP + NAV + MAIN, {
+      probes: {
+        'crawl.skipLinks': {
+          pages: [{ url: 'https://example.test/b', skipLink: { focusOrder: 2 } }]
+        }
+      }
+    })
+  );
+  const graded = Object.fromEntries(
+    rule.occurrences.map((o) => [o.data.details.reasonCode, [o.severity, o.severityBasis.key]])
+  );
+  assert.deepEqual(graded.SKIP_LINK_VISIBILITY_UNKNOWN, ['moderate', 'notChecked']);
+  assert.deepEqual(graded.SKIP_LINK_ORDER_DIFFERS, ['minor', 'placeDiffers']);
+  assert.equal(rule.severity, 'moderate');
+});

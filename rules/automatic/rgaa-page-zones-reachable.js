@@ -66,6 +66,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'zoneUnreachable',
+      when: 'An area of the page, the main content included, has no landmark, no heading that says what it holds, and no link or button to reach, skip or hide it.',
+      why: 'Keyboard and screen reader users must move through the content before the area to reach it: usable, but with extra effort.',
+      i18n: {
+        whenKey: 'pageZonesReachable_severity_zoneUnreachable_when',
+        whyKey: 'pageZonesReachable_severity_zoneUnreachable_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'medium',

@@ -64,6 +64,30 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'directionNotMarked',
+      reasonCodes: ['directionNotMarked', 'shortText', 'shortRun'],
+      when: 'Text that reads in the other direction from its context has no dir attribute around it.',
+      why: 'Its punctuation, numbers or neighbouring words can show in the wrong order, so a reader must work out the intended order, though the words themselves remain.',
+      i18n: {
+        whenKey: 'textDirectionMarked_severity_directionNotMarked_when',
+        whyKey: 'textDirectionMarked_severity_directionNotMarked_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'bdiWithoutDir',
+      reasonCodes: ['bdiWithoutDir'],
+      when: 'The text is in a <bdi> with no dir attribute.',
+      why: 'The browser already isolates the text and shows it in its own direction, so little is lost to the reader.',
+      i18n: {
+        whenKey: 'textDirectionMarked_severity_bdiWithoutDir_when',
+        whyKey: 'textDirectionMarked_severity_bdiWithoutDir_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'automatic',
   defaultConfidence: 'high',

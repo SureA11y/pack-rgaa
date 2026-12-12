@@ -50,7 +50,31 @@ const meta = {
   tags: ['rgaa', 'tables', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'otherScope',
+      reasonCodes: ['otherScope'],
+      when: "A header's scope is neither row nor col: rowgroup, colgroup, or a misspelt or empty value.",
+      why: 'Browsers apply rowgroup and colgroup, and work out the direction of other headers themselves, usually correctly, so screen reader users rarely lose the link between header and cells.',
+      i18n: {
+        whenKey: 'thScopeRowCol_severity_otherScope_when',
+        whyKey: 'thScopeRowCol_severity_otherScope_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'wrongAxis',
+      reasonCodes: ['wrongAxis'],
+      when: "A header's scope points the wrong way: col on a row header, or row on a column header.",
+      why: "Screen reader users hear the header with cells it does not describe, and not with those it does, so they must work out what each value means from the table's layout.",
+      i18n: {
+        whenKey: 'thScopeRowCol_severity_wrongAxis_when',
+        whyKey: 'thScopeRowCol_severity_wrongAxis_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -205,7 +229,7 @@ function runInPage(ctx) {
     return {
       ruleId: rule.ruleId,
       outcome: 'fail',
-      severity: rule.defaultSeverity || 'moderate',
+      severity: rule.defaultSeverity || 'serious',
       occurrences
     };
   }

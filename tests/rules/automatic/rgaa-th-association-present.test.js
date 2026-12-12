@@ -112,3 +112,19 @@ test(`${RULE_ID}: the headers it counts are named`, () => {
     '3 header(s) of this table have no id, scope or header role: "Nom | Âge | b".'
   );
 });
+
+test(`${RULE_ID}: headers on a first row and column are minor, a table with spans moderate`, () => {
+  for (const [body, outcome, severity, key] of [
+    [BOTH((t) => `<th>${t}</th>`), 'fail', 'minor', 'inferred'],
+    [
+      '<table><tr><th colspan="2">Population</th></tr><tr><th>Paris</th><td>2</td></tr><tr><th>Lyon</th><td>1</td></tr></table>',
+      'cantTell',
+      'moderate',
+      'complexTable'
+    ]
+  ]) {
+    const rule = assertRule(runa11yCoreOnHtml(page(body), RUN), RULE_ID, outcome);
+    assert.equal(rule.occurrences[0].severity, severity, body);
+    assert.equal(rule.occurrences[0].severityBasis.key, key, body);
+  }
+});

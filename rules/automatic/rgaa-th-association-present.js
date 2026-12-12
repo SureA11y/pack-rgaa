@@ -46,7 +46,31 @@ const meta = {
   tags: ['rgaa', 'tables', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'inferred',
+      reasonCodes: ['noAssociation'],
+      when: 'A header of a table with headers on its first row and first column has no id, scope or header role.',
+      why: "Browsers then work out the header's direction themselves, usually correctly, so screen reader users rarely lose the link between header and cells.",
+      i18n: {
+        whenKey: 'thAssociationPresent_severity_inferred_when',
+        whyKey: 'thAssociationPresent_severity_inferred_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'complexTable',
+      reasonCodes: ['noAssociationSimple'],
+      when: 'A table with merged cells, or headers outside a first row and column, has headers with no id, scope or header role.',
+      why: 'Browsers guess less reliably which cells such headers cover, so screen reader users may hear some cells with the wrong headers, or none, and must work them out from the table.',
+      i18n: {
+        whenKey: 'thAssociationPresent_severity_complexTable_when',
+        whyKey: 'thAssociationPresent_severity_complexTable_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -190,7 +214,7 @@ function runInPage(ctx) {
   if (applicable === 0) {
     return { ruleId: rule.ruleId, outcome: 'notApplicable', severity: 'minor', occurrences: [] };
   }
-  const tiered = helpers.resolveTieredOutcome(fails, cantTells, rule.defaultSeverity || 'serious');
+  const tiered = helpers.resolveTieredOutcome(fails, cantTells, rule.defaultSeverity || 'moderate');
   return { ruleId: rule.ruleId, ...tiered };
 }
 

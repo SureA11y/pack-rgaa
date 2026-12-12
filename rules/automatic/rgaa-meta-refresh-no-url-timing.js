@@ -51,6 +51,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'timedReload',
+      when: "The page reloads itself after a delay under 20 hours, 0 included, which the user can't stop, extend or be warned of.",
+      why: 'People who read slowly or use a screen reader lose their place, or the page, before they finish, and nothing on the page lets them stop it.',
+      i18n: {
+        whenKey: 'metaRefreshNoUrlTiming_severity_timedReload_when',
+        whyKey: 'metaRefreshNoUrlTiming_severity_timedReload_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'high',

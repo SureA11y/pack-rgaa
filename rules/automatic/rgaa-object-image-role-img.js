@@ -70,6 +70,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noTextAlternative',
+      when: 'An image <object> that may carry information has no text alternative with role="img": none at all, one without role="img", only content between <object> and </object>, or only a link or button after it that may not lead to an alternative.',
+      why: 'Assistive technology may render no text for what the image shows, so a screen reader user loses its content unless nearby text says the same.',
+      i18n: {
+        whenKey: 'objectImageRoleImg_severity_noTextAlternative_when',
+        whyKey: 'objectImageRoleImg_severity_noTextAlternative_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'medium',

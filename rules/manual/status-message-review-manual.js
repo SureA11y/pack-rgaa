@@ -50,6 +50,30 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'notAnnounced',
+      reasonCodes: ['possibleStatusMessage'],
+      when: 'A status message has no status, alert, log or progressbar role and no aria-live.',
+      why: "Screen reader users aren't told of the status message and may miss the change, unless they search the page for it.",
+      i18n: {
+        whenKey: 'statusMessageReview_severity_notAnnounced_when',
+        whyKey: 'statusMessageReview_severity_notAnnounced_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'roleMissing',
+      reasonCodes: ['liveWithoutRole'],
+      when: 'A status message has aria-live but not the status, alert, log or progressbar role it needs.',
+      why: 'Screen readers still announce the message through aria-live, though perhaps not with the urgency its kind calls for.',
+      i18n: {
+        whenKey: 'statusMessageReview_severity_roleMissing_when',
+        whyKey: 'statusMessageReview_severity_roleMissing_why'
+      }
+    }
+  ],
   category: 'robust',
   type: 'manual',
   defaultConfidence: 'high',
