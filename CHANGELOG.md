@@ -4,6 +4,22 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-12
+
+Needs `@surea11y/core` 1.20 or a later 1.x (`^1.20.0`): core ignores a rule's severity levels before 1.20. Tested with 1.20.0.
+
+### Added
+
+- **Every rule of the pack grades its findings**, on core 1.20's severity scale: each failing or undecided finding carries its own severity and the reason for it (`severityBasis`), in French and English, and a result takes the highest among its findings. 24 of the 109 rules give more than one level where findings differ in harm, for example an `<img>` given the role link or button with no name is `critical`, an image with no text alternative `serious`, and a frame an `aria-label` or `aria-labelledby` names but that has no `title` `minor`. The rule catalog lists each rule's levels.
+- The two variants of core rules, the contrast rule among them, grade as their core rule does.
+
+### Changed
+
+- **Default severities follow the levels**: each rule's default is now the highest level its criteria give, so a gate on severity can fail or pass a page it did not before.
+- `rgaa-html-lang-code-valid`: an invalid `xml:lang` beside a valid `lang` is `moderate`, as browsers take an HTML page's language from `lang`; an invalid `lang` stays `serious`.
+- `rgaa-media-transcript-adjacent` lists `transcriptMentionOnly` among its reason codes.
+
+
 ## [1.3.1] - 2026-12-07
 
 Needs `@surea11y/core` 1.18 or a later 1.x (`^1.18.0`), as before; tested with 1.19.1.
