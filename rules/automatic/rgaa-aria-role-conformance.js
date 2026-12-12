@@ -150,12 +150,21 @@ const meta = {
     {
       severity: 'serious',
       key: 'noTextAlternative',
-      reasonCodes: ['imgRoleEmptyAlt', 'imgRoleNoName'],
       when: 'An <img> with a role other than presentation or none has an empty alt, or no alt, aria-label or aria-labelledby.',
       why: 'A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.',
       i18n: {
         whenKey: 'ariaRoleConformance_severity_noTextAlternative_when',
         whyKey: 'ariaRoleConformance_severity_noTextAlternative_why'
+      }
+    },
+    {
+      severity: 'critical',
+      key: 'controlUnnamed',
+      when: 'An <img> given the role link or button has no accessible name: an empty alt or none, and no aria-label or aria-labelledby.',
+      why: "The control has no name, so a screen reader user can't tell what it does or where it leads, and speech input users can't call it by name.",
+      i18n: {
+        whenKey: 'ariaRoleConformance_severity_controlUnnamed_when',
+        whyKey: 'ariaRoleConformance_severity_controlUnnamed_why'
       }
     }
   ]
@@ -547,7 +556,15 @@ function runInPage(ctx) {
         if ((role === 'presentation' || role === 'none') && !unknown.length) {
           if (noName) report(el, 'imgPresentationRole', { element, role });
         } else {
-          report(el, emptyAlt ? 'imgRoleEmptyAlt' : 'imgRoleNoName', { element });
+          // A link or button with nothing to name it is an unnamed control, as core grades one.
+          const control = !named && (role === 'link' || role === 'button');
+          report(
+            el,
+            emptyAlt ? 'imgRoleEmptyAlt' : 'imgRoleNoName',
+            { element },
+            null,
+            control ? 'controlUnnamed' : 'noTextAlternative'
+          );
         }
         continue;
       }

@@ -362,3 +362,20 @@ test(`${RULE_ID}: each reason code takes its criterion's severity`, () => {
   ]);
   assert.equal(rule.severity, 'serious');
 });
+
+test(`${RULE_ID}: an image given a link or button role with no name is critical`, () => {
+  const rule = assertRule(
+    run(
+      '<img src="a.png" role="button" alt=""><img src="b.png" role="link"><img src="c.png" role="button" alt="" aria-label="Envoyer"><img src="d.png" role="img">'
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['imgRoleEmptyAlt', 'critical', 'controlUnnamed'],
+    ['imgRoleNoName', 'critical', 'controlUnnamed'],
+    ['imgRoleEmptyAlt', 'serious', 'noTextAlternative'],
+    ['imgRoleNoName', 'serious', 'noTextAlternative']
+  ]);
+  assert.equal(rule.severity, 'critical');
+});

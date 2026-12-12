@@ -68,6 +68,16 @@ const meta = {
         whenKey: 'htmlLangCodeValid_severity_noLanguage_when',
         whyKey: 'htmlLangCodeValid_severity_noLanguage_why'
       }
+    },
+    {
+      severity: 'moderate',
+      key: 'xmlLangOnly',
+      when: "The page's xml:lang starts with a code that is not an ISO 639 language code, while its lang is valid.",
+      why: 'A page served as XML takes its language from xml:lang, so a screen reader may read it with the wrong pronunciation; served as HTML, browsers use the valid lang.',
+      i18n: {
+        whenKey: 'htmlLangCodeValid_severity_xmlLangOnly_when',
+        whyKey: 'htmlLangCodeValid_severity_xmlLangOnly_why'
+      }
     }
   ]
 };
@@ -168,6 +178,11 @@ function runInPage(ctx) {
   }
 
   const occurrences = [];
+  // Browsers take an HTML page's language from lang, so a bad xml:lang beside a good lang loses less.
+  const langValid = declared.some(
+    ([attribute, value]) =>
+      attribute === 'lang' && helpers.isIso639LanguageCode(value.split('-')[0])
+  );
   for (const [attribute, value] of declared) {
     const code = value.split('-')[0];
     // Any ISO 639 code: the registry's, plus the three-letter ISO 639-2 and
@@ -176,6 +191,9 @@ function runInPage(ctx) {
     const meant = meantValue(value);
     occurrences.push(
       helpers.reportOccurrence(html, {
+        severityBasis: {
+          key: attribute === 'xml:lang' && langValid ? 'xmlLangOnly' : 'noLanguage'
+        },
         summary: `The page's default language is given as ${attribute}="${value}", and "${code}" is not an ISO 639 language code.`,
         hint: meant
           ? meant.underscore

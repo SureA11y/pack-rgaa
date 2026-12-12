@@ -166,3 +166,16 @@ test(`${RULE_ID}: the hint names the value meant`, () => {
     assert.equal(occ.hint, hint, lang);
   }
 });
+
+test(`${RULE_ID}: a bad xml:lang beside a valid lang is moderate, a bad lang serious`, () => {
+  const graded = (rule) =>
+    rule.occurrences.map((o) => [o.data.details.attribute, o.severity, o.severityBasis.key]);
+  const both = assertRule(run(page(' lang="fr" xml:lang="french"')), RULE_ID, 'fail');
+  assert.deepEqual(graded(both), [['xml:lang', 'moderate', 'xmlLangOnly']]);
+  assert.equal(both.severity, 'moderate');
+  const bad = assertRule(run(page(' lang="french" xml:lang="fr_FR"')), RULE_ID, 'fail');
+  assert.deepEqual(graded(bad), [
+    ['lang', 'serious', 'noLanguage'],
+    ['xml:lang', 'serious', 'noLanguage']
+  ]);
+});
