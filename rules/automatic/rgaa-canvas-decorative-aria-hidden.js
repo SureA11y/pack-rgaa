@@ -61,6 +61,18 @@ const meta = {
     'presentationWithContent',
     'presentationWithoutAriaHidden'
   ],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'decorativeMarkup',
+      when: 'A <canvas> marked decorative keeps a text alternative or fallback content, or lacks aria-hidden="true".',
+      why: 'Assistive technology ignores the canvas or reads a little text with it, which adds noise but takes away nothing a person needs.',
+      i18n: {
+        whenKey: 'canvasDecorativeAriaHidden_severity_decorativeMarkup_when',
+        whyKey: 'canvasDecorativeAriaHidden_severity_decorativeMarkup_why'
+      }
+    }
+  ],
   review: {
     presentationWithContent: {
       steps: [

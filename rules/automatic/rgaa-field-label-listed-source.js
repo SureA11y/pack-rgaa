@@ -87,6 +87,47 @@ const meta = {
     'emptySource',
     'duplicateId'
   ],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'labelMissing',
+      reasonCodes: [
+        'noLabel',
+        'emptySource',
+        'labelForNotLabelable',
+        'labelForCustomElement',
+        'duplicateId'
+      ],
+      when: 'The field has no label: no source RGAA lists names it, its sources are empty, or its <label for> may not reach it.',
+      why: "Screen reader users can't tell what the field asks for without working it out from what is around it, and speech input users can't call it by name.",
+      i18n: {
+        whenKey: 'fieldLabelListedSource_severity_labelMissing_when',
+        whyKey: 'fieldLabelListedSource_severity_labelMissing_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'placeholderOnly',
+      reasonCodes: ['placeholderOnly'],
+      when: "Only the field's placeholder names it.",
+      why: 'Screen readers read the placeholder as its name, but it disappears once the field is filled in, so people who see the page have to remember or guess what it asked for.',
+      i18n: {
+        whenKey: 'fieldLabelListedSource_severity_placeholderOnly_when',
+        whyKey: 'fieldLabelListedSource_severity_placeholderOnly_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'sourceNotListed',
+      reasonCodes: ['contentOnly', 'wrappingLabel', 'wrappingLabelAdjacentButton'],
+      when: 'A <label> that wraps the field without for, or its own text, names the field: sources RGAA does not list.',
+      why: 'Browsers and screen readers read that name, so a person loses little; only the way the label is tied to the field is not one RGAA lists.',
+      i18n: {
+        whenKey: 'fieldLabelListedSource_severity_sourceNotListed_when',
+        whyKey: 'fieldLabelListedSource_severity_sourceNotListed_why'
+      }
+    }
+  ],
   review: {
     wrappingLabelAdjacentButton: {
       steps: [

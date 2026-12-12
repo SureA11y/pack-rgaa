@@ -297,3 +297,21 @@ test(`${RULE_ID}: a word split across inline elements is one word of the visible
     { maxOccurrences: 0 }
   );
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: a name without the label is serious, another source without it minor`, () => {
+  const rule = assertRule(
+    run(
+      '<a href="/a" aria-label="Accueil du site">Contact</a><a href="/b" aria-label="Plan du site" title="Aller">Plan du site</a>'
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['NAME_LACKS_VISIBLE_LABEL', 'serious', 'labelNotInName'],
+    ['SOURCE_LACKS_VISIBLE_LABEL', 'minor', 'sourceLacksLabel']
+  ]);
+  assert.equal(rule.severity, 'serious');
+});

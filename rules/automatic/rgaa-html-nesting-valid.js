@@ -87,7 +87,7 @@ const meta = {
   tags: ['rgaa', 'structure', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
   category: 'robust',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -109,6 +109,60 @@ const meta = {
     'extraMain',
     'otherDoctype',
     'flowInPhrasing'
+  ],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'listStructure',
+      reasonCodes: [
+        'listChild',
+        'listText',
+        'listItemParent',
+        'dlChild',
+        'dlText',
+        'dlGroupOrder',
+        'dlItemParent'
+      ],
+      when: 'A list or description list holds something other than its items, or a list item, term or description sits outside one.',
+      why: 'A screen reader user may be told the wrong number of items, or not which description goes with which term, though every item can still be read.',
+      i18n: {
+        whenKey: 'htmlNestingValid_severity_listStructure_when',
+        whyKey: 'htmlNestingValid_severity_listStructure_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'nestedControl',
+      reasonCodes: ['interactiveDescendant', 'tabindexDescendant'],
+      when: 'A link or button contains interactive content or an element with tabindex.',
+      why: 'The inner control may be announced with no role, or only as part of the outer one, so a screen reader user may not know it is there or what it does.',
+      i18n: {
+        whenKey: 'htmlNestingValid_severity_nestedControl_when',
+        whyKey: 'htmlNestingValid_severity_nestedControl_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'repairedMarkup',
+      reasonCodes: ['dlMixedGroups', 'flowInPhrasing', 'ismapOutsideLink', 'extraMain'],
+      when: 'Description list groups with and without <div> mixed, block content inside phrasing content, ismap on an image outside a link, or a second <main> without the hidden attribute.',
+      why: 'Browsers repair or ignore this markup, so a person loses little: at most, a screen reader user jumping to the main content may land on the wrong <main>.',
+      i18n: {
+        whenKey: 'htmlNestingValid_severity_repairedMarkup_when',
+        whyKey: 'htmlNestingValid_severity_repairedMarkup_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'notChecked',
+      reasonCodes: ['otherDoctype'],
+      when: "The page declares a doctype other than HTML5, so its nesting was not checked against that doctype's rules.",
+      why: "Nesting that breaks its doctype's rules can hide a control inside another or break a list's structure, as it can under HTML5.",
+      i18n: {
+        whenKey: 'htmlNestingValid_severity_notChecked_when',
+        whyKey: 'htmlNestingValid_severity_notChecked_why'
+      }
+    }
   ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it

@@ -108,6 +108,41 @@ const meta = {
   coverage: {},
   margin: { measure: 'contrast-ratio', unit: 'ratio', limit: 'min' },
   reasonCodes: ['lowContrast', 'oneSide', 'notComputable', 'notMeasured'],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'belowThreeToOne',
+      reasonCodes: ['lowContrast'],
+      when: 'Every focus indicator is below 3:1 against the colors next to it, and nothing else changes on focus.',
+      why: 'People with low vision may not see where focus is, and struggle to tell which element they are about to use: the indicator is below 3:1, the contrast WCAG asks of graphics.',
+      i18n: {
+        whenKey: 'focusIndicatorContrast_severity_belowThreeToOne_when',
+        whyKey: 'focusIndicatorContrast_severity_belowThreeToOne_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'oneSide',
+      reasonCodes: ['oneSide'],
+      when: 'The focus indicator reaches 3:1 against one of the colors next to it, but not the other.',
+      why: 'The indicator stands out on one side, so focus can usually still be found, with more effort for people with low vision.',
+      i18n: {
+        whenKey: 'focusIndicatorContrast_severity_oneSide_when',
+        whyKey: 'focusIndicatorContrast_severity_oneSide_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'notMeasured',
+      reasonCodes: ['notComputable', 'notMeasured'],
+      when: "The indicator's contrast could not be worked out, or focus changes something that was not measured.",
+      why: 'If the indicator falls short, people with low vision may not see where focus is, as with one below 3:1.',
+      i18n: {
+        whenKey: 'focusIndicatorContrast_severity_notMeasured_when',
+        whyKey: 'focusIndicatorContrast_severity_notMeasured_why'
+      }
+    }
+  ],
   review: {
     oneSide: {
       steps: [

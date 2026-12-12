@@ -91,7 +91,7 @@ const meta = {
   tags: ['rgaa', 'aria', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
   category: 'robust',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -103,6 +103,61 @@ const meta = {
     'imgRoleEmptyAlt',
     'imgRoleNoName',
     'imgPresentationRole'
+  ],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'noEffect',
+      reasonCodes: ['emptyRole', 'imgPresentationRole'],
+      when: 'An empty role attribute, or role="presentation" or "none" on an <img> with no alt.',
+      why: 'Browsers ignore the empty role and treat the image as decorative, as the author meant, so assistive technology users lose nothing.',
+      i18n: {
+        whenKey: 'ariaRoleConformance_severity_noEffect_when',
+        whyKey: 'ariaRoleConformance_severity_noEffect_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'roleUnusable',
+      when: 'The role attribute holds no role the validator accepts, only unknown, abstract or misspelled tokens.',
+      why: 'The role meant is not exposed, so a screen reader user hears the element as something else or as nothing, and a control left with no role is hard to identify and use.',
+      i18n: {
+        whenKey: 'ariaRoleConformance_severity_roleUnusable_when',
+        whyKey: 'ariaRoleConformance_severity_roleUnusable_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'fallbackRole',
+      when: 'An unknown or abstract token sits beside a role the validator accepts, which the element takes.',
+      why: 'The element is exposed with the accepted role, so a screen reader user still hears a valid role; only the extra token is invalid.',
+      i18n: {
+        whenKey: 'ariaRoleConformance_severity_fallbackRole_when',
+        whyKey: 'ariaRoleConformance_severity_fallbackRole_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'roleNotAllowed',
+      reasonCodes: ['roleNotAllowed'],
+      when: 'A role that ARIA in HTML does not allow on the element.',
+      why: 'Assistive technology announces the role given, which can conflict with how the element behaves, so a screen reader user may expect it to act otherwise; its content stays reachable.',
+      i18n: {
+        whenKey: 'ariaRoleConformance_severity_roleNotAllowed_when',
+        whyKey: 'ariaRoleConformance_severity_roleNotAllowed_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'noTextAlternative',
+      reasonCodes: ['imgRoleEmptyAlt', 'imgRoleNoName'],
+      when: 'An <img> with a role other than presentation or none has an empty alt, or no alt, aria-label or aria-labelledby.',
+      why: 'A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.',
+      i18n: {
+        whenKey: 'ariaRoleConformance_severity_noTextAlternative_when',
+        whyKey: 'ariaRoleConformance_severity_noTextAlternative_why'
+      }
+    }
   ]
 };
 
@@ -411,13 +466,14 @@ function runInPage(ctx) {
       '"{{token}}" is not a WAI-ARIA role: did you mean "{{suggestion}}"? Write the role exactly as WAI-ARIA spells it, in lowercase.'
   };
 
-  function report(el, reasonCode, params, hintId) {
+  function report(el, reasonCode, params, hintId, severityKey) {
     const msg = MESSAGES[reasonCode];
     let summary = msg.summary;
     for (const k of Object.keys(params)) summary = summary.split(`{{${k}}}`).join(params[k]);
     let hint = hintId ? HINTS[hintId] : msg.hint;
     for (const k of Object.keys(params)) hint = hint.split(`{{${k}}}`).join(params[k]);
     const occurrence = helpers.reportOccurrence(el, {
+      ...(severityKey ? { severityBasis: { key: severityKey } } : {}),
       summary,
       hint,
       i18n: {
@@ -462,6 +518,9 @@ function runInPage(ctx) {
     }
 
     const unknown = tokens.filter((t) => !ROLES.has(t));
+    const role = tokens.find((t) => ROLES.has(t)) || '';
+    // An accepted token beside the unknown one still gives the element a role.
+    const unknownKey = role ? 'fallbackRole' : 'roleUnusable';
     for (const token of unknown) {
       const suggestion = nearestRole(token);
       if (suggestion) {
@@ -469,12 +528,13 @@ function runInPage(ctx) {
           el,
           'unknownRoleToken',
           { element, value: String(value), token, suggestion },
-          'unknownRoleTokenSuggest'
+          'unknownRoleTokenSuggest',
+          unknownKey
         );
-      } else report(el, 'unknownRoleToken', { element, value: String(value), token });
+      } else {
+        report(el, 'unknownRoleToken', { element, value: String(value), token }, null, unknownKey);
+      }
     }
-
-    const role = tokens.find((t) => ROLES.has(t)) || '';
 
     if (ns === HTML_NS && name === 'img') {
       const alt = attr(el, 'alt');

@@ -487,3 +487,25 @@ test(`${RULE_ID}: an <output> outside any form is not applicable, one in a form 
     'pass'
   );
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: no label is serious, a placeholder moderate, an unlisted source minor`, () => {
+  const rule = assertRule(
+    runa11yCoreOnHtml(
+      page(
+        '<input type="text"><input type="text" placeholder="Nom"><label>Ville <input type="text"></label>'
+      ),
+      RUN
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['noLabel', 'serious', 'labelMissing'],
+    ['placeholderOnly', 'moderate', 'placeholderOnly'],
+    ['wrappingLabel', 'minor', 'sourceNotListed']
+  ]);
+  assert.equal(rule.severity, 'serious');
+});

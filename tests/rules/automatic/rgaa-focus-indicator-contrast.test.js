@@ -286,3 +286,18 @@ test(`${RULE_ID}: a focus style on an ancestor makes the outline unmeasured`, ()
     assert.equal(rule.occurrences[0].data.details.reasonCode, 'notMeasured', css);
   }
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: below 3:1 is serious, 3:1 on one side moderate, unmeasured serious`, () => {
+  const low = only(page('a:focus{outline:none;box-shadow:0 0 0 2px #eee}'), 'fail');
+  assert.deepEqual(graded(low), [['lowContrast', 'serious', 'belowThreeToOne']]);
+  const side = only(
+    page('a{background:#000;color:#fff} a:focus{outline:2px solid #fff}'),
+    'cantTell'
+  );
+  assert.deepEqual(graded(side), [['oneSide', 'moderate', 'oneSide']]);
+  const unknown = only(page('a:focus{outline:2px solid var(--c)}'), 'cantTell');
+  assert.deepEqual(graded(unknown), [['notComputable', 'serious', 'notMeasured']]);
+});

@@ -55,12 +55,24 @@ const meta = {
   tags: ['rgaa', 'forms', 'buttons', 'name', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'critical',
   category: 'understandable',
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['nameMissing', 'imageButtonNoAlt', 'formAttributeOnly'],
+  severities: [
+    {
+      severity: 'critical',
+      key: 'nameMissing',
+      when: 'The button in a form has no label, or is an image button whose only name is the browser\'s generic "Submit".',
+      why: "A screen reader user is not told what the button does, and a speech input user can't call it by name.",
+      i18n: {
+        whenKey: 'formButtonNamePresent_severity_nameMissing_when',
+        whyKey: 'formButtonNamePresent_severity_nameMissing_why'
+      }
+    }
+  ],
   review: {
     imageButtonNoAlt: {
       steps: [

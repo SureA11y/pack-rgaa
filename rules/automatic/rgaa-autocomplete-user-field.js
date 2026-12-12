@@ -65,6 +65,18 @@ const meta = {
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['malformedUserField', 'contradictsType', 'noAutocomplete', 'onOff', 'noFieldName'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'purposeUnknown',
+      when: "A field about the user has no autocomplete value from RGAA's list, or one that is malformed or that its type contradicts.",
+      why: "The browser can't fill the field in or tell what it asks for, so a person who relies on autofill must type it all, which takes more effort but stays possible.",
+      i18n: {
+        whenKey: 'autocompleteUserField_severity_purposeUnknown_when',
+        whyKey: 'autocompleteUserField_severity_purposeUnknown_why'
+      }
+    }
+  ],
   review: {
     contradictsType: {
       steps: [

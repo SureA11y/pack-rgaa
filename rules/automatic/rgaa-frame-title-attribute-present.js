@@ -50,12 +50,34 @@ const meta = {
   tags: ['rgaa', 'iframe', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'moderate',
   category: 'robust',
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
-  reasonCodes: ['missingTitle', 'emptyTitle']
+  reasonCodes: ['missingTitle', 'emptyTitle'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'nameMissing',
+      when: 'The frame has no title, or an empty one, and no aria-label; with no title at all, no aria-labelledby either.',
+      why: 'Screen reader users reach the frame without knowing what it holds, and must enter it and read its content to find out.',
+      i18n: {
+        whenKey: 'frameTitleAttributePresent_severity_nameMissing_when',
+        whyKey: 'frameTitleAttributePresent_severity_nameMissing_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'titleMissing',
+      when: 'The frame has no title, or an empty one, but an aria-label names it, or, with no title at all, an aria-labelledby.',
+      why: 'Screen readers announce the frame by that name, so little is lost; only the title attribute RGAA asks for is missing.',
+      i18n: {
+        whenKey: 'frameTitleAttributePresent_severity_titleMissing_when',
+        whyKey: 'frameTitleAttributePresent_severity_titleMissing_why'
+      }
+    }
+  ]
 };
 
 function runInPage(ctx) {
@@ -156,8 +178,11 @@ function runInPage(ctx) {
     } else if (standIn) {
       hint = `It has ${standIn.attribute}="${standIn.value}", but RGAA 2.1.1 asks for the title attribute, which ${standIn.attribute} does not replace. Add a title that says what the frame contains.`;
     }
+    // A frame an aria-label or aria-labelledby names loses only the title RGAA asks for.
+    const named = ariaLabel || (standIn && standIn.kind === 'ariaName');
     occurrences.push(
       helpers.reportOccurrence(el, {
+        severityBasis: { key: named ? 'titleMissing' : 'nameMissing' },
         summary: present
           ? `This <${element}> has an empty title attribute.`
           : `This <${element}> has no title attribute.`,

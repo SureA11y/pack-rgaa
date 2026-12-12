@@ -54,7 +54,19 @@ const meta = {
   coverage: {},
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
-  reasonCodes: ['ariaOptionGroups']
+  reasonCodes: ['ariaOptionGroups'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'ariaGroups',
+      when: 'An ARIA listbox groups its options with role="group".',
+      why: 'Support for groups in an ARIA listbox is uneven, so a screen reader user may not hear which group an option belongs to, though every option can still be chosen.',
+      i18n: {
+        whenKey: 'listboxOptionGroupsAbsent_severity_ariaGroups_when',
+        whyKey: 'listboxOptionGroupsAbsent_severity_ariaGroups_why'
+      }
+    }
+  ]
 };
 
 function runInPage(ctx) {

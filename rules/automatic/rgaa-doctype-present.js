@@ -43,7 +43,19 @@ const meta = {
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
-  reasonCodes: ['missingDoctype']
+  reasonCodes: ['missingDoctype'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'quirksMode',
+      when: 'The page declares no doctype.',
+      why: 'Browsers then display the page in quirks mode, where layout and text sizes can differ from what the author tested, which may break zooming or reflow for people who rely on them.',
+      i18n: {
+        whenKey: 'doctypePresent_severity_quirksMode_when',
+        whyKey: 'doctypePresent_severity_quirksMode_why'
+      }
+    }
+  ]
 };
 
 // A document shown in a frame is no web page of its own (RGAA's « page web »).

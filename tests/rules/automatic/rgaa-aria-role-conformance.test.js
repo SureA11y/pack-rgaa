@@ -330,3 +330,35 @@ test(`${RULE_ID}: the hint names the role a misspelled token was meant to be`, (
   const widget = assertRule(run('<div role="widget">a</div>'), RULE_ID, 'fail').occurrences[0];
   assert.equal(widget.i18n.hintKey, 'ariaRoleConformance_hint_fail_unknownRoleToken');
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: an unknown token is serious alone and minor beside an accepted role`, () => {
+  const rule = assertRule(
+    run('<div role="buton">a</div><div role="buton button">b</div>'),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['unknownRoleToken', 'serious', 'roleUnusable'],
+    ['unknownRoleToken', 'minor', 'fallbackRole']
+  ]);
+});
+
+test(`${RULE_ID}: each reason code takes its criterion's severity`, () => {
+  const rule = assertRule(
+    run(
+      '<div role="">a</div><img src="a.png" role="presentation"><nav role="tab">b</nav><img src="b.png" role="img" alt="">'
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['emptyRole', 'minor', 'noEffect'],
+    ['imgPresentationRole', 'minor', 'noEffect'],
+    ['roleNotAllowed', 'moderate', 'roleNotAllowed'],
+    ['imgRoleEmptyAlt', 'serious', 'noTextAlternative']
+  ]);
+  assert.equal(rule.severity, 'serious');
+});

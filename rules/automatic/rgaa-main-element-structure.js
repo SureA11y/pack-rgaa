@@ -74,7 +74,7 @@ const meta = {
   tags: ['rgaa', 'landmarks', 'structure', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'minor',
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -90,6 +90,18 @@ const meta = {
     'revealableMain',
     'allHidden',
     'roleZoneOnly'
+  ],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'mainStructure',
+      when: 'The main content is not in one visible <main> element, or a header, navigation or footer zone is marked by its role alone.',
+      why: 'Screen reader users may not jump to the main content or a zone by landmark, or may land on the wrong one, but can still reach it by its headings or by reading on.',
+      i18n: {
+        whenKey: 'mainElementStructure_severity_mainStructure_when',
+        whyKey: 'mainElementStructure_severity_mainStructure_why'
+      }
+    }
   ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it

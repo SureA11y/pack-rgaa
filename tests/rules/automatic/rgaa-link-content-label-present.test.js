@@ -338,3 +338,19 @@ test(`${RULE_ID}: the question names the content that is not plain text`, () => 
     'Ce lien n’a pas de texte propre : son seul intitulé est l’attribut aria-label « Accueil » d’un élément <span> placé à l’intérieur.'
   );
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: a link with no name is critical, one named outside its content minor`, () => {
+  const rule = assertRule(
+    run('<a href="/a"></a><a href="/b" aria-label="Accueil"></a>'),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['noContentLabel', 'critical', 'nameMissing'],
+    ['nameOutsideContent', 'minor', 'nameOutsideContent']
+  ]);
+  assert.equal(rule.severity, 'critical');
+});

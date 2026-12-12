@@ -43,12 +43,24 @@ const meta = {
   tags: ['rgaa', 'images', 'aria', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'moderate',
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['targetMissing', 'someTargetsMissing', 'emptyDescription'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'descriptionNotLinked',
+      when: "The image's aria-describedby points to no element, to only some of the ids it lists, or to passages with no text.",
+      why: 'A screen reader user is not pointed from the image to its detailed description, and must look for it on the page by reading on.',
+      i18n: {
+        whenKey: 'imgDescribedbyTarget_severity_descriptionNotLinked_when',
+        whyKey: 'imgDescribedbyTarget_severity_descriptionNotLinked_why'
+      }
+    }
+  ],
   review: {
     someTargetsMissing: {
       steps: [

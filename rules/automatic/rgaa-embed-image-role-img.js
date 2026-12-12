@@ -77,6 +77,30 @@ const meta = {
     'adjacentLinkOrButton',
     'noAlternativeMayBeDecorative'
   ],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noTextAlternative',
+      reasonCodes: ['noAlternative', 'adjacentLinkOrButton', 'noAlternativeMayBeDecorative'],
+      when: 'The image <embed> has no text alternative, or only a link or button after it that may not lead to one.',
+      why: 'A screen reader user gets no text for what the embedded image shows, so it is lost to them unless nearby text says the same.',
+      i18n: {
+        whenKey: 'embedImageRoleImg_severity_noTextAlternative_when',
+        whyKey: 'embedImageRoleImg_severity_noTextAlternative_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'nameWithoutRole',
+      reasonCodes: ['alternativeWithoutRoleImg'],
+      when: 'The image <embed> has a text alternative but no role="img".',
+      why: 'Without the img role, assistive technology may not present the embed as an image or read its name, so a screen reader user may miss what it shows.',
+      i18n: {
+        whenKey: 'embedImageRoleImg_severity_nameWithoutRole_when',
+        whyKey: 'embedImageRoleImg_severity_nameWithoutRole_why'
+      }
+    }
+  ],
   review: {
     alternativeWithoutRoleImg: {
       steps: [

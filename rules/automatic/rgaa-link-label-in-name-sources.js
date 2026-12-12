@@ -73,6 +73,30 @@ const meta = {
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
   reasonCodes: ['NAME_LACKS_VISIBLE_LABEL', 'SOURCE_LACKS_VISIBLE_LABEL', 'POSSIBLE_SYMBOL'],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'labelNotInName',
+      reasonCodes: ['NAME_LACKS_VISIBLE_LABEL', 'POSSIBLE_SYMBOL'],
+      when: "The link's name, or a source that may give it, does not contain its visible label's words, together and in order, or may leave out what a symbol label means.",
+      why: "Speech input users can't follow the link by saying the label they see, and must fall back on slower ways such as numbered overlays or a mouse grid.",
+      i18n: {
+        whenKey: 'linkLabelInNameSources_severity_labelNotInName_when',
+        whyKey: 'linkLabelInNameSources_severity_labelNotInName_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'sourceLacksLabel',
+      reasonCodes: ['SOURCE_LACKS_VISIBLE_LABEL'],
+      when: 'A title, aria-label or aria-labelledby that does not give the link its name leaves out its visible label.',
+      why: "The link's name holds its visible label, so speech input users can still say it; a screen reader may read the other source as extra text that doesn't match what is shown.",
+      i18n: {
+        whenKey: 'linkLabelInNameSources_severity_sourceLacksLabel_when',
+        whyKey: 'linkLabelInNameSources_severity_sourceLacksLabel_why'
+      }
+    }
+  ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it
   // passes and if it fails. In English; reports show it as "How to check".

@@ -370,3 +370,25 @@ test(`${RULE_ID}: an element is named as "the <x> element", whatever its tag`, (
   assert.ok(occ);
   assert.match(occ.summary, /^This <div> is inside the <i> element, which may only hold/);
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: repaired markup is minor, list structure moderate, nested controls serious`, () => {
+  const rule = assertRule(
+    run(page('<span><div>a</div></span><ul><p>b</p></ul><a href="/x"><button>c</button></a>')),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule).sort(), [
+    ['flowInPhrasing', 'minor', 'repairedMarkup'],
+    ['interactiveDescendant', 'serious', 'nestedControl'],
+    ['listChild', 'moderate', 'listStructure']
+  ]);
+  assert.equal(rule.severity, 'serious');
+});
+
+test(`${RULE_ID}: a page under another doctype takes the rule's worst level`, () => {
+  const rule = assertRule(run(page('<ul><li>a</li></ul>', HTML401)), RULE_ID, 'cantTell');
+  assert.deepEqual(graded(rule), [['otherDoctype', 'serious', 'notChecked']]);
+});

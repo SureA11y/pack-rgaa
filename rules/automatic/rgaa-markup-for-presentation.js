@@ -54,7 +54,7 @@ const meta = {
   tags: ['rgaa', 'structure', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'minor',
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -67,6 +67,18 @@ const meta = {
     'placeholder',
     'consecutiveBr',
     'spacesForMargin'
+  ],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'presentationalMarkup',
+      when: 'A heading marked presentational, an empty paragraph or blockquote, consecutive <br>, or spaces used as a margin.',
+      why: 'Screen readers may announce blank lines or empty elements, which slows reading a little but hides no content.',
+      i18n: {
+        whenKey: 'markupForPresentation_severity_presentationalMarkup_when',
+        whyKey: 'markupForPresentation_severity_presentationalMarkup_why'
+      }
+    }
   ],
   review: {
     emptyBlockquote: {

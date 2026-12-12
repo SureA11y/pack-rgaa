@@ -200,3 +200,24 @@ test(`${RULE_ID}: the only content of a link or a button is left out`, () => {
     assertRule(run(body), RULE_ID, 'notApplicable');
   }
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: a name without role="img" is moderate, no alternative serious`, () => {
+  const rule = assertRule(
+    runa11yCoreOnHtml(
+      page(
+        '<canvas aria-label="Ventes" width="50" height="50"></canvas><canvas role="img" width="50" height="50"></canvas>'
+      ),
+      RUN
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['nameWithoutRoleImg', 'moderate', 'nameWithoutRole'],
+    ['roleImgWithoutAriaName', 'serious', 'noTextAlternative']
+  ]);
+  assert.equal(rule.severity, 'serious');
+});

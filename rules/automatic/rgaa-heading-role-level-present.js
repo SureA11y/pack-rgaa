@@ -48,7 +48,19 @@ const meta = {
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
-  reasonCodes: ['missingAriaLevel', 'ariaLevelNotNumber']
+  reasonCodes: ['missingAriaLevel', 'ariaLevelNotNumber'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'levelMissing',
+      when: 'An element with role="heading" has no aria-level, or one that is not a number.',
+      why: "Screen readers announce it at level 2, which may not be its place among the page's headings, so a screen reader user may misread how the sections nest.",
+      i18n: {
+        whenKey: 'headingRoleLevelPresent_severity_levelMissing_when',
+        whyKey: 'headingRoleLevelPresent_severity_levelMissing_why'
+      }
+    }
+  ]
 };
 
 function runInPage(ctx) {

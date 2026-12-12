@@ -61,6 +61,18 @@ const meta = {
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['invalidDoctype', 'unknownPublicId'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'quirksMode',
+      when: 'The doctype does not describe an HTML page, or names a public identifier that is not a known HTML document type.',
+      why: 'Browsers then display the page in quirks mode, where layout and text sizes can differ from what the author tested, which may break zooming or reflow for people who rely on them.',
+      i18n: {
+        whenKey: 'doctypeValid_severity_quirksMode_when',
+        whyKey: 'doctypeValid_severity_quirksMode_why'
+      }
+    }
+  ],
   review: {
     unknownPublicId: {
       steps: [

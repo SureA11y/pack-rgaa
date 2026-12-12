@@ -58,6 +58,18 @@ const meta = {
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
   reasonCodes: ['hiddenImgHasAlternative', 'decorativeImgHasAlternative'],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'extraAlternative',
+      when: 'An image marked decorative has a non-empty aria-label, aria-labelledby or title.',
+      why: 'Assistive technology either ignores the image or reads that text with it, which adds noise but takes nothing away.',
+      i18n: {
+        whenKey: 'imgDecorativeNoAlternative_severity_extraAlternative_when',
+        whyKey: 'imgDecorativeNoAlternative_severity_extraAlternative_why'
+      }
+    }
+  ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it
   // passes and if it fails. In English; reports show it as "How to check".
