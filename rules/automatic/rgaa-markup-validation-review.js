@@ -77,6 +77,18 @@ const meta = {
     'ORIGINAL_SOURCE',
     'REPORT_TRUNCATED'
   ],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'invalidMarkup',
+      when: "The W3C validator reports an error in the page's generated source, or its report is missing, failed, truncated or on the original source.",
+      why: 'An error in the markup can change what assistive technology is told about an element, though most leave the content usable.',
+      i18n: {
+        whenKey: 'markupValidationReview_severity_invalidMarkup_when',
+        whyKey: 'markupValidationReview_severity_invalidMarkup_why'
+      }
+    }
+  ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it
   // passes and if it fails. In English; reports show it as "How to check".

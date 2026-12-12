@@ -96,6 +96,18 @@ const meta = {
     'BACKGROUND_WITHOUT_COLOR',
     'BACKGROUND_IMAGE_WITHOUT_COLOR'
   ],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'unpaired',
+      when: 'A text color, background color or background image reaches text without the color that goes with it.',
+      why: 'A person who sets their own text or background colors may get text close in color to its background, which is hard to read until they turn the page’s colors off.',
+      i18n: {
+        whenKey: 'cssColorsPaired_severity_unpaired_when',
+        whyKey: 'cssColorsPaired_severity_unpaired_why'
+      }
+    }
+  ],
   review: {
     COLOR_WITHOUT_BACKGROUND: {
       steps: [

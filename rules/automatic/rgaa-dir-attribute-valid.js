@@ -53,7 +53,19 @@ const meta = {
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
-  reasonCodes: ['invalidDir', 'autoDir', 'directionNotRelevant']
+  reasonCodes: ['invalidDir', 'autoDir', 'directionNotRelevant'],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'directionMarkup',
+      when: 'A dir value other than ltr or rtl, dir="auto" on reverse-direction text, or a dir that changes the direction of text written in the other one.',
+      why: 'Browsers still lay out the letters of each word in their own direction, so the text stays readable, though punctuation and the order of words around it may show in the wrong place.',
+      i18n: {
+        whenKey: 'dirAttributeValid_severity_directionMarkup_when',
+        whyKey: 'dirAttributeValid_severity_directionMarkup_why'
+      }
+    }
+  ]
 };
 
 function runInPage(ctx) {

@@ -53,6 +53,18 @@ const meta = {
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['DOCTYPE_AFTER_HTML', 'SOURCE_MISSING', 'SOURCE_TOO_SHORT'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'quirksMode',
+      when: 'The doctype comes after the <html> tag, or the start of the source that would show where it is was not available.',
+      why: 'Browsers then display the page in quirks mode, where layout and text sizes can differ from what the author tested, which may break zooming or reflow for people who rely on them.',
+      i18n: {
+        whenKey: 'doctypePosition_severity_quirksMode_when',
+        whyKey: 'doctypePosition_severity_quirksMode_why'
+      }
+    }
+  ],
   review: {
     SOURCE_MISSING: {
       steps: [

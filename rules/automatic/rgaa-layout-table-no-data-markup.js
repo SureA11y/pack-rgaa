@@ -58,6 +58,18 @@ const meta = {
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
   reasonCodes: ['dataLikeTableMarkedLayout', 'dataMarkupInLayoutTable'],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'dataMarkup',
+      when: 'A table marked as layout has a caption, a summary, header cells or header attributes.',
+      why: 'Assistive technology may present it as a data table, with headers or a caption, so a screen reader user may read the layout cell by cell as if it held data.',
+      i18n: {
+        whenKey: 'layoutTableNoDataMarkup_severity_dataMarkup_when',
+        whyKey: 'layoutTableNoDataMarkup_severity_dataMarkup_why'
+      }
+    }
+  ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it
   // passes and if it fails. In English; reports show it as "How to check".

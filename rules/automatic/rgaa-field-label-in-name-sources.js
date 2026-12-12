@@ -74,6 +74,18 @@ const meta = {
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['NAME_LACKS_VISIBLE_LABEL', 'POSSIBLE_SYMBOL'],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'labelNotInName',
+      when: "The source that gives the field its name does not contain its visible label's words, together and in order, or may leave out what a symbol label means.",
+      why: "Speech input users can't operate the control by saying the label they see, and must fall back on slower ways such as numbered overlays or a mouse grid.",
+      i18n: {
+        whenKey: 'fieldLabelInNameSources_severity_labelNotInName_when',
+        whyKey: 'fieldLabelInNameSources_severity_labelNotInName_why'
+      }
+    }
+  ],
   review: {
     POSSIBLE_SYMBOL: {
       steps: [

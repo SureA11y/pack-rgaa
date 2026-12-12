@@ -63,6 +63,18 @@ const meta = {
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['spacerNoAlt', 'spacerBlankAlt', 'noAltUnknownRole', 'blankAltUnknownRole'],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'noEmptyAlt',
+      when: 'A spacer, or an image that may be decorative, has no alt attribute and no other alternative.',
+      why: 'Screen readers may announce the image, often by its file name, which adds noise to the page without hiding anything.',
+      i18n: {
+        whenKey: 'imgNoAltDecorative_severity_noEmptyAlt_when',
+        whyKey: 'imgNoAltDecorative_severity_noEmptyAlt_why'
+      }
+    }
+  ],
   review: {
     noAltUnknownRole: {
       steps: [

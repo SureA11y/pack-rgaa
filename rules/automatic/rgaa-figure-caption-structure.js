@@ -59,7 +59,19 @@ const meta = {
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
-  reasonCodes: ['missingRole', 'missingAriaLabel', 'ariaLabelMismatch']
+  reasonCodes: ['missingRole', 'missingAriaLabel', 'ariaLabelMismatch'],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'captionNotTied',
+      when: 'A <figure> with an image and a caption lacks role="figure" or role="group", or an aria-label that repeats the caption.',
+      why: 'Browsers already tie a <figcaption> to its <figure>, so most screen reader users still hear the caption with the image; only the markup RGAA adds is missing.',
+      i18n: {
+        whenKey: 'figureCaptionStructure_severity_captionNotTied_when',
+        whyKey: 'figureCaptionStructure_severity_captionNotTied_why'
+      }
+    }
+  ]
 };
 
 function runInPage(ctx) {

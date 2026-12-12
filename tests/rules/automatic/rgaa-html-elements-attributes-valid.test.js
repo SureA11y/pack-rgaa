@@ -465,3 +465,27 @@ test(`${RULE_ID}: markup inside an open shadow root fails like markup outside it
   assert.equal(occ.data.details.inShadowRoot, undefined);
   assert.equal(occ.uncertainty, undefined);
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: ignored markup is minor, an ignored value moderate, an image button with no alt serious`, () => {
+  const rule = assertRule(
+    run(
+      page('<center>a</center><p lang="en_US">b</p><form><input type="image" src="ok.png"></form>')
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['obsoleteElement', 'minor', 'ignoredMarkup'],
+    ['langValue', 'moderate', 'valueIgnored'],
+    ['inputImageAlt', 'serious', 'imageButtonNoAlt']
+  ]);
+  assert.equal(rule.severity, 'serious');
+});
+
+test(`${RULE_ID}: a page under another doctype takes the rule's worst level`, () => {
+  const rule = assertRule(run(page('<p>a</p>', XHTML10)), RULE_ID, 'cantTell');
+  assert.deepEqual(graded(rule), [['otherDoctype', 'serious', 'notChecked']]);
+});

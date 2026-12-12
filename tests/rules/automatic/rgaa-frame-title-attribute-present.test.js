@@ -225,3 +225,25 @@ test(`${RULE_ID}: an empty title beside an aria-label names that text`, () => {
   assert.equal(occ.i18n.hintKey, 'frameTitleAttributePresent_hint_empty_ariaLabel');
   assert.match(occ.hint, /^Its aria-label holds "Map"/);
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: a frame no attribute names is moderate, one an aria-label names minor`, () => {
+  const rule = assertRule(
+    runa11yCoreOnHtml(
+      page(
+        '<iframe src="a.html"></iframe><iframe src="b.html" aria-label="Carte"></iframe><iframe src="c.html" title="" aria-label="Plan"></iframe>'
+      ),
+      RUN
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule), [
+    ['missingTitle', 'moderate', 'nameMissing'],
+    ['missingTitle', 'minor', 'titleMissing'],
+    ['emptyTitle', 'minor', 'titleMissing']
+  ]);
+  assert.equal(rule.severity, 'moderate');
+});

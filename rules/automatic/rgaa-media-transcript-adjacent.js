@@ -60,7 +60,7 @@ const meta = {
   tags: ['rgaa', 'media', 'timebasedmedia', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'medium',
@@ -68,6 +68,30 @@ const meta = {
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
   reasonCodes: ['noAdjacentTranscript', 'describedTranscriptNotAdjacent'],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'alternativeMissing',
+      reasonCodes: ['noAdjacentTranscript', 'transcriptMentionOnly'],
+      when: 'No transcript, or link or button to one, sits right before or after the audio or video.',
+      why: "People who can't hear the audio, or can't see or hear the video, miss its content unless a text version is offered elsewhere.",
+      i18n: {
+        whenKey: 'mediaTranscriptAdjacent_severity_alternativeMissing_when',
+        whyKey: 'mediaTranscriptAdjacent_severity_alternativeMissing_why'
+      }
+    },
+    {
+      severity: 'minor',
+      key: 'notAdjacent',
+      reasonCodes: ['describedTranscriptNotAdjacent'],
+      when: 'A transcript is tied to the media by aria-describedby but does not sit right before or after it.',
+      why: 'Screen readers can reach the transcript from the media, so little is lost; people who see the page may have to look for it.',
+      i18n: {
+        whenKey: 'mediaTranscriptAdjacent_severity_notAdjacent_when',
+        whyKey: 'mediaTranscriptAdjacent_severity_notAdjacent_why'
+      }
+    }
+  ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it
   // passes and if it fails. In English; reports show it as "How to check".

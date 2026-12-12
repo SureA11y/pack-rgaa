@@ -57,7 +57,19 @@ const meta = {
   coverage: {},
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
-  reasonCodes: ['invalidLanguageCode']
+  reasonCodes: ['invalidLanguageCode'],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noLanguage',
+      when: "The page's lang or xml:lang starts with a code that is not an ISO 639 language code.",
+      why: "Screen readers read the page in the user's default language, which mispronounces a page in any other, so a listener must switch the language by hand to follow it.",
+      i18n: {
+        whenKey: 'htmlLangCodeValid_severity_noLanguage_when',
+        whyKey: 'htmlLangCodeValid_severity_noLanguage_why'
+      }
+    }
+  ]
 };
 
 // A document shown in a frame is no web page of its own (RGAA's « page web »).

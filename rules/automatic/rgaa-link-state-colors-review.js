@@ -108,7 +108,7 @@ const meta = {
   tags: ['rgaa', 'links', 'color', 'contrast', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
   category: 'perceivable',
   type: 'automatic',
   defaultConfidence: 'medium',
@@ -121,6 +121,18 @@ const meta = {
     'STATE_COLOR_CHANGE',
     'BROWSER_STATE_COLORS',
     'STYLESHEET_UNREADABLE'
+  ],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'stateColorOnly',
+      when: "A link state shown only by a change of color is below 3:1 against the surrounding text, or the state's colors could not be read.",
+      why: "In that state, people who can't tell the colors apart may not see where the link is, as with a link set apart by color alone.",
+      i18n: {
+        whenKey: 'linkStateColorsReview_severity_stateColorOnly_when',
+        whyKey: 'linkStateColorsReview_severity_stateColorOnly_why'
+      }
+    }
   ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it

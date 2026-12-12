@@ -183,3 +183,23 @@ test(`${RULE_ID}: the only content of a link or a button is left out`, () => {
     assertRule(run(body), RULE_ID, 'notApplicable');
   }
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: an alternative without role="img" is moderate, none serious`, () => {
+  const rule = assertRule(
+    runa11yCoreOnHtml(
+      page(
+        '<embed type="image/png" src="a.png" title="Ventes"><p>x</p><embed type="image/png" src="b.png" role="img">'
+      ),
+      RUN
+    ),
+    RULE_ID,
+    'fail'
+  );
+  assert.deepEqual(graded(rule).sort(), [
+    ['alternativeWithoutRoleImg', 'moderate', 'nameWithoutRole'],
+    ['noAlternative', 'serious', 'noTextAlternative']
+  ]);
+});

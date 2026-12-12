@@ -66,6 +66,18 @@ const meta = {
   defaultConfidence: 'high',
   coverage: {},
   reasonCodes: ['missingAlt', 'blankAlt', 'noAltMayBeDecorative', 'blankAltMayBeDecorative'],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noTextAlternative',
+      when: 'An image has no alt attribute, or one of only spaces, and no name from aria-label, aria-labelledby or title.',
+      why: 'A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.',
+      i18n: {
+        whenKey: 'imgAltPresent_severity_noTextAlternative_when',
+        whyKey: 'imgAltPresent_severity_noTextAlternative_why'
+      }
+    }
+  ],
   review: {
     noAltMayBeDecorative: {
       steps: [

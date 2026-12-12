@@ -59,7 +59,7 @@ const meta = {
   tags: ['rgaa', 'links', 'name', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'moderate',
   category: 'operable',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -69,6 +69,18 @@ const meta = {
     'compositeLinkTitle',
     'symbolAlternative',
     'compositeSymbolAlternative'
+  ],
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'titleLacksAlternative',
+      when: 'The title of an image or composite link leaves out the text alternative of an image in it, or a symbol it may name by its function.',
+      why: "Screen readers set to read titles, and people who see the tooltip, get a name that leaves out part of what the link's content says, though the link's own name still holds it.",
+      i18n: {
+        whenKey: 'linkTitleContentName_severity_titleLacksAlternative_when',
+        whyKey: 'linkTitleContentName_severity_titleLacksAlternative_why'
+      }
+    }
   ],
   review: {
     symbolAlternative: {

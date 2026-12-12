@@ -47,14 +47,26 @@ const meta = {
   tags: ['rgaa', 'forms', 'labels', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'minor',
   category: 'robust',
   type: 'automatic',
   defaultConfidence: 'high',
   coverage: {},
   // The reason codes the rule gives, so definePack can check that `review`
   // names only these.
-  reasonCodes: ['emptyFor', 'missingTarget', 'notLabelable']
+  reasonCodes: ['emptyFor', 'missingTarget', 'notLabelable'],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'labelsNothing',
+      when: "The label's for attribute is empty, names no element, or names one a label can't name.",
+      why: "Clicking the label doesn't move to a field, so people who rely on its larger click area, as many with limited dexterity do, must hit the field itself.",
+      i18n: {
+        whenKey: 'labelForTargetValid_severity_labelsNothing_when',
+        whyKey: 'labelForTargetValid_severity_labelsNothing_why'
+      }
+    }
+  ]
 };
 
 function runInPage(ctx) {

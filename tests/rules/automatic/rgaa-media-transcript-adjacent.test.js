@@ -219,3 +219,24 @@ test(`${RULE_ID}: a text that only mentions a transcript is asked about`, () => 
     '</p></div>';
   assertRule(runa11yCoreOnHtml(page(long), RUN), RULE_ID, 'pass');
 });
+
+const graded = (rule) =>
+  rule.occurrences.map((o) => [o.data.details.reasonCode, o.severity, o.severityBasis.key]);
+
+test(`${RULE_ID}: no transcript is serious, one tied but not adjacent minor`, () => {
+  const rule = assertRule(
+    runa11yCoreOnHtml(
+      page(
+        '<video controls src="a.mp4"></video><p>Intro</p><video controls aria-describedby="tr" src="b.mp4"></video><p>Suite</p><footer><div id="tr">Transcription : bonjour</div></footer>'
+      ),
+      RUN
+    ),
+    RULE_ID,
+    'cantTell'
+  );
+  assert.deepEqual(graded(rule), [
+    ['noAdjacentTranscript', 'serious', 'alternativeMissing'],
+    ['describedTranscriptNotAdjacent', 'minor', 'notAdjacent']
+  ]);
+  assert.equal(rule.severity, 'serious');
+});

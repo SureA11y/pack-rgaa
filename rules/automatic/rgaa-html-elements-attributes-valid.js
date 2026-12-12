@@ -95,7 +95,7 @@ const meta = {
   tags: ['rgaa', 'structure', 'atomic', 'automatic'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
   category: 'robust',
   type: 'automatic',
   defaultConfidence: 'high',
@@ -120,6 +120,69 @@ const meta = {
     'autocompleteType',
     'otherDoctype',
     'typeValue'
+  ],
+  severities: [
+    {
+      severity: 'minor',
+      key: 'ignoredMarkup',
+      reasonCodes: [
+        'obsoleteElement',
+        'unknownElement',
+        'dirValue',
+        'idValue',
+        'scopeValue',
+        'scopeElement',
+        'headersEmpty',
+        'autocompleteType'
+      ],
+      when: 'An obsolete or unknown element, an invalid dir, id or scope, scope on another element than th, an empty headers, or autocomplete on an input type that takes none.',
+      why: 'Browsers render the element or ignore the value and fall back on their default, which is usually what the author meant, so little is lost.',
+      i18n: {
+        whenKey: 'htmlElementsAttributesValid_severity_ignoredMarkup_when',
+        whyKey: 'htmlElementsAttributesValid_severity_ignoredMarkup_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'valueIgnored',
+      reasonCodes: [
+        'langValue',
+        'xmlLangMismatch',
+        'headersTarget',
+        'optgroupLabel',
+        'autocompleteValue',
+        'autocompleteControl',
+        'typeValue'
+      ],
+      when: 'A malformed lang, an xml:lang without a matching lang, headers naming no header cell of the table, an <optgroup> with no label, an invalid autocomplete value, or an invalid input or button type.',
+      why: 'The browser ignores a value a person may rely on, so text may be read in the wrong language, a cell lose a header, options their group name, a field its autofill, or a control may act as another type, though the content stays usable.',
+      i18n: {
+        whenKey: 'htmlElementsAttributesValid_severity_valueIgnored_when',
+        whyKey: 'htmlElementsAttributesValid_severity_valueIgnored_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'imageButtonNoAlt',
+      reasonCodes: ['inputImageAlt'],
+      when: 'An image button has no alt attribute, or an empty one.',
+      why: 'Unless aria-label, aria-labelledby or title names it, a screen reader user gets only a file name or a generic word for the button, and must guess what it does.',
+      i18n: {
+        whenKey: 'htmlElementsAttributesValid_severity_imageButtonNoAlt_when',
+        whyKey: 'htmlElementsAttributesValid_severity_imageButtonNoAlt_why'
+      }
+    },
+    {
+      severity: 'serious',
+      key: 'notChecked',
+      reasonCodes: ['otherDoctype'],
+      when: "The page declares a doctype other than HTML5, so its markup was not checked against that doctype's rules.",
+      why: "Markup that breaks its doctype's rules can leave an image button unnamed or a value ignored, as it can under HTML5.",
+      i18n: {
+        whenKey: 'htmlElementsAttributesValid_severity_notChecked_when',
+        whyKey: 'htmlElementsAttributesValid_severity_notChecked_why'
+      }
+    }
   ],
   // How a person answers each question the rule asks, per reason code: a few
   // steps from the element the finding names, then what they see if it

@@ -86,6 +86,35 @@ const meta = {
     'noAlternative',
     'noAlternativeMayBeDecorative'
   ],
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noTextAlternative',
+      reasonCodes: [
+        'roleImgWithoutAriaName',
+        'noAlternative',
+        'noAlternativeMayBeDecorative',
+        'adjacentLinkOrButton'
+      ],
+      when: 'The <canvas> has no text alternative RGAA accepts: role="img" without aria-label or aria-labelledby, nothing at all, or only a link or button after it that may not lead to one.',
+      why: 'A screen reader user gets no text for what the canvas draws, so its content is lost to them unless nearby text says the same.',
+      i18n: {
+        whenKey: 'canvasRoleImg_severity_noTextAlternative_when',
+        whyKey: 'canvasRoleImg_severity_noTextAlternative_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'nameWithoutRole',
+      reasonCodes: ['nameWithoutRoleImg'],
+      when: 'The <canvas> has an aria-label, aria-labelledby or title, but no role="img" and no fallback content.',
+      why: 'Without the img role, assistive technology may not present the canvas as an image or read its name, so a screen reader user may miss what it shows.',
+      i18n: {
+        whenKey: 'canvasRoleImg_severity_nameWithoutRole_when',
+        whyKey: 'canvasRoleImg_severity_nameWithoutRole_why'
+      }
+    }
+  ],
   review: {
     adjacentLinkOrButton: {
       steps: [
