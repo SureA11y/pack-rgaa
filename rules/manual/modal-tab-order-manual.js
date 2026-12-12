@@ -49,7 +49,19 @@ const meta = {
   tags: ['rgaa', 'keyboard', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'behindModal',
+      when: 'While the modal dialog is open, keyboard focus reaches elements outside it.',
+      why: "Focus moves to elements under the dialog, so a sighted keyboard user can't see where it is and loses their place.",
+      i18n: {
+        whenKey: 'modalTabOrder_severity_behindModal_when',
+        whyKey: 'modalTabOrder_severity_behindModal_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'manual',
   defaultConfidence: 'high',

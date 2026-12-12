@@ -43,6 +43,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'meaningNotGiven',
+      when: 'An emoticon, emoji or ASCII art has no title and nothing next to it says what it means, or only its title does.',
+      why: 'A screen reader user hears its name or its characters rather than what it means, which the text around it usually makes clear.',
+      i18n: {
+        whenKey: 'crypticContentReview_severity_meaningNotGiven_when',
+        whyKey: 'crypticContentReview_severity_meaningNotGiven_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'high',

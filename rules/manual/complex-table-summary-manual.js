@@ -59,6 +59,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'noSummary',
+      when: 'A complex data table has no summary that explains how it is built.',
+      why: 'A screen reader user must work out how the headers and cells of the table relate by exploring it, though each cell can still be read.',
+      i18n: {
+        whenKey: 'complexTableSummary_severity_noSummary_when',
+        whyKey: 'complexTableSummary_severity_noSummary_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'medium',

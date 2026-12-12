@@ -65,6 +65,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'labelApart',
+      when: "A field's label is far from it, or on another side than the expected one, with no particular case that allows it.",
+      why: "People who zoom in or see only part of the screen may miss the label or take it for another field's, and enter data in the wrong place.",
+      i18n: {
+        whenKey: 'labelPlacementReview_severity_labelApart_when',
+        whyKey: 'labelPlacementReview_severity_labelApart_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'medium',

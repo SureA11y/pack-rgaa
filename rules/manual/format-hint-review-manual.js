@@ -49,6 +49,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'formatNotTold',
+      when: 'The error message of a field with a format constraint does not give the expected type or format.',
+      why: 'A person is told the field is wrong but not how to fix it, so must guess the format and try again until it is accepted.',
+      i18n: {
+        whenKey: 'formatHintReview_severity_formatNotTold_when',
+        whyKey: 'formatHintReview_severity_formatNotTold_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'medium',

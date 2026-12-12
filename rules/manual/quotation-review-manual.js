@@ -44,6 +44,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'quoteNotMarked',
+      when: 'A quotation, short or in a block, is not marked up with <q> or <blockquote>.',
+      why: 'Screen readers may not say where the quotation starts and ends, but its quotation marks and the text around it usually show it.',
+      i18n: {
+        whenKey: 'quotationReview_severity_quoteNotMarked_when',
+        whyKey: 'quotationReview_severity_quoteNotMarked_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',

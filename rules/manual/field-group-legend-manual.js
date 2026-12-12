@@ -51,7 +51,19 @@ const meta = {
   tags: ['rgaa', 'forms', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'groupUnnamed',
+      when: 'Fields of the same kind are grouped with no legend, and nothing on the fields names the group.',
+      why: 'A screen reader user hears the fields without what they have in common, and has to find it in the text around them.',
+      i18n: {
+        whenKey: 'fieldGroupLegend_severity_groupUnnamed_when',
+        whyKey: 'fieldGroupLegend_severity_groupUnnamed_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'medium',

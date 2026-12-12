@@ -41,6 +41,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'currentNotTold',
+      when: 'Only a visual mark, such as a marker, an underline, a border, a size or a weight, shows which menu link is the current page.',
+      why: "Screen reader users aren't told which link is the current page, and must tell where they are from the page's title or main heading.",
+      i18n: {
+        whenKey: 'currentItemReview_severity_currentNotTold_when',
+        whyKey: 'currentItemReview_severity_currentNotTold_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',

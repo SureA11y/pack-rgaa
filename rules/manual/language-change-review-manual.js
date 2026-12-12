@@ -58,6 +58,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'languageNotGiven',
+      when: 'A passage is in another language than the page, and neither its element nor a parent gives its language.',
+      why: "The passage is read in the page's language and may be mispronounced, while the rest of the page is unaffected and context usually carries it.",
+      i18n: {
+        whenKey: 'languageChangeReview_severity_languageNotGiven_when',
+        whyKey: 'languageChangeReview_severity_languageNotGiven_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'high',

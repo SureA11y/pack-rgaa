@@ -53,7 +53,31 @@ const meta = {
   tags: ['rgaa', 'presentation', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'minor',
+  defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'spacedWord',
+      when: 'A word is spaced out with space characters between its letters.',
+      why: 'A screen reader spells the word letter by letter, so the listener must piece it together, which takes effort but loses nothing.',
+      reasonCodes: ['lettersSeparatedBySpaces'],
+      i18n: {
+        whenKey: 'lettersSpacedWithSpaces_severity_spacedWord_when',
+        whyKey: 'lettersSpacedWithSpaces_severity_spacedWord_why'
+      }
+    },
+    {
+      severity: 'moderate',
+      key: 'spacedLayout',
+      when: 'Runs of space characters lay out text as a table or as columns.',
+      why: 'Screen readers read it line by line across the layout, with no cells or headers, so a listener must work out which words belong together.',
+      reasonCodes: ['spacesAsTable', 'spacesAsColumns'],
+      i18n: {
+        whenKey: 'lettersSpacedWithSpaces_severity_spacedLayout_when',
+        whyKey: 'lettersSpacedWithSpaces_severity_spacedLayout_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'medium',

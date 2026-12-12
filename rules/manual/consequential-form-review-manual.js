@@ -57,6 +57,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noSafeguard',
+      when: 'A form with financial, legal or personal data consequences lets the user neither check, correct or confirm what they entered before it is sent, nor undo it after.',
+      why: 'A person who makes a mistake entering data, as happens more often with a cognitive or motor disability or a screen reader, may pay, sign or lose data with no means to put it right.',
+      i18n: {
+        whenKey: 'consequentialFormReview_severity_noSafeguard_when',
+        whyKey: 'consequentialFormReview_severity_noSafeguard_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'high',

@@ -42,7 +42,19 @@ const meta = {
   tags: ['rgaa', 'forms', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'noVisibleLabel',
+      when: "A field's label is hidden from sight, and nothing on screen and no title says what to enter.",
+      why: "Screen readers read the field's name, but people who see the page are not told what to enter and have to work it out from what is around it.",
+      i18n: {
+        whenKey: 'fieldHiddenLabelReview_severity_noVisibleLabel_when',
+        whyKey: 'fieldHiddenLabelReview_severity_noVisibleLabel_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'high',

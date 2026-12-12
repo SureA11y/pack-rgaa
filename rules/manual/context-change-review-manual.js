@@ -38,7 +38,19 @@ const meta = {
   tags: ['rgaa', 'scripts', 'forms', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'moderate',
+  defaultSeverity: 'serious',
+  severities: [
+    {
+      severity: 'serious',
+      key: 'unannouncedChange',
+      when: 'A field submits a form, loads another page or opens a window as soon as its value changes or it loses focus, and no text before it says so.',
+      why: 'Keyboard and screen reader users are taken elsewhere without warning, often before they have finished choosing, as moving through a list with the arrow keys can set it off, and must find their way back.',
+      i18n: {
+        whenKey: 'contextChangeReview_severity_unannouncedChange_when',
+        whyKey: 'contextChangeReview_severity_unannouncedChange_why'
+      }
+    }
+  ],
   category: 'understandable',
   type: 'manual',
   defaultConfidence: 'high',

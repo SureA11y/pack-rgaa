@@ -59,6 +59,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'summaryNotRelevant',
+      when: 'The summary of a complex data table gives only a title, or does not explain how the table is built.',
+      why: 'A screen reader user must work out how the headers and cells of the table relate by exploring it, though each cell can still be read.',
+      i18n: {
+        whenKey: 'complexTableSummaryQuality_severity_summaryNotRelevant_when',
+        whyKey: 'complexTableSummaryQuality_severity_summaryNotRelevant_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'medium',

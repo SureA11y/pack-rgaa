@@ -55,6 +55,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'minor',
+  severities: [
+    {
+      severity: 'minor',
+      key: 'contextOnly',
+      when: "The link's name is a generic phrase, and only text outside the contexts RGAA lists, from aria-describedby or an enclosing <dd>, <dt>, <blockquote> or <figcaption>, says where it leads.",
+      why: "Screen reader users who browse a list of links, out of context, can't tell where this one leads.",
+      i18n: {
+        whenKey: 'linkContextReview_severity_contextOnly_when',
+        whyKey: 'linkContextReview_severity_contextOnly_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'manual',
   defaultConfidence: 'medium',

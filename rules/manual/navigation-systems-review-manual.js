@@ -63,6 +63,18 @@ const meta = {
   wcagSc: [],
   normativeMappings: [],
   defaultSeverity: 'moderate',
+  severities: [
+    {
+      severity: 'moderate',
+      key: 'fewerThanTwo',
+      when: 'The set of pages offers fewer than two of a navigation menu, a site map and a search engine.',
+      why: 'People who find the one way of moving around the site hard to use have no second way to find a page, though each page can still be reached.',
+      i18n: {
+        whenKey: 'navigationSystemsReview_severity_fewerThanTwo_when',
+        whyKey: 'navigationSystemsReview_severity_fewerThanTwo_why'
+      }
+    }
+  ],
   category: 'operable',
   type: 'manual',
   defaultConfidence: 'high',

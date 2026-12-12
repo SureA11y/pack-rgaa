@@ -41,7 +41,19 @@ const meta = {
   tags: ['rgaa', 'images', 'atomic', 'manual'],
   wcagSc: [],
   normativeMappings: [],
-  defaultSeverity: 'serious',
+  defaultSeverity: 'critical',
+  severities: [
+    {
+      severity: 'critical',
+      key: 'noWayThrough',
+      when: "Only a person who sees the CAPTCHA's images can get past it, with no non-graphic version and no other way to the function, or its text alternative does not say what it is and what it is for.",
+      why: "A blind person can't get past the test, or isn't told what it is, so can't reach the function it guards without someone's help.",
+      i18n: {
+        whenKey: 'captchaReview_severity_noWayThrough_when',
+        whyKey: 'captchaReview_severity_noWayThrough_why'
+      }
+    }
+  ],
   category: 'perceivable',
   type: 'manual',
   defaultConfidence: 'high',
