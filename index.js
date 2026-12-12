@@ -136,7 +136,7 @@ module.exports = definePack({
   // core 1.18.0, which skips a pack on a ~1.17 range, so the range takes
   // 1.18 and any later 1.x. 1.18 asks reflow-horizontal-scroll, which the
   // map links to 10.11.1.
-  core: '^1.18.0',
+  core: '^1.20.0',
   description: 'RGAA 4.1.2, the French accessibility standard',
   rules,
   standard,

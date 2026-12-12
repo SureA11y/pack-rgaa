@@ -109,5 +109,5 @@ test('the profile serves article 47, which results and describePacks name', () =
   // the standard.review keys are stable in core 1.18, and the pack uses no
   // experimental API, so describePacks lists none and its range is ^1.18.0.
   assert.equal(described.experimental, undefined);
-  assert.equal(pack.core, '^1.18.0');
+  assert.equal(pack.core, '^1.20.0');
 });
