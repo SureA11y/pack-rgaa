@@ -4,6 +4,10 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- **A skipped heading level stays a question under 9.1.1** with a core whose `heading-order` fails it: RGAA does not count every skipped level as a failure.
+
 ## [1.4.0] - 2026-12-12
 
 Needs `@surea11y/core` 1.20 or a later 1.x (`^1.20.0`): core ignores a rule's severity levels before 1.20. Tested with 1.20.0.

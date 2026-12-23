@@ -291,3 +291,9 @@ test('page-zones-landmark asks about 9.2.1 for a header, navigation or footer zo
   assert.equal(routed.byReasonCode, true);
   assert.equal(routed.outcome, 'pass');
 });
+
+test('a skipped heading level is asked about under 9.1.1, never failed', () => {
+  const rollup = criterion(scan('<h1>a</h1><h3>b</h3>'), '9.1');
+  assert.equal(rollup.outcome, 'cantTell');
+  assert.equal(contributor(rollup, 'heading-order').outcome, 'cantTell');
+});
