@@ -692,7 +692,8 @@ const RGAA_RULE_TESTS = {
     },
     'heading-order': {
       tests: ['9.1.1'],
-      note: 'Flags heading levels that jump by more than one (hx, with its aria-level when valid, and role=heading/aria-level). This is direct input to 9.1.1 step 2, whether the heading hierarchy is relevant. RGAA does not treat every skipped level as a failure automatically, hence manual review.'
+      reasonCodes: { HEADING_ORDER_SKIPPED_LEVEL: { outcome: 'cantTell' } },
+      note: 'Flags heading levels that jump by more than one (hx, with its aria-level when valid, and role=heading/aria-level). This is direct input to 9.1.1 step 2, whether the heading hierarchy is relevant. RGAA does not treat every skipped level as a failure automatically, so it is asked about.'
     },
     'heading-quality': {
       tests: ['9.1.2'],

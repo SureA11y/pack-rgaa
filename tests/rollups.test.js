@@ -78,7 +78,7 @@ test('findings with no WCAG rollup get one: heading order and the missing doctyp
 });
 
 test('each rule result lists the rollups that group it; an empty list means none', () => {
-  const plain = scan({});
+  const plain = scan({ tags: { include: 'a11ycore' } });
   const byId = (result, id) => result.checksResults.find((r) => r.ruleId === id);
   assert.deepEqual(byId(plain, 'img-alt-present').rollupIds, ['wcag-1.1.1-non-text-content']);
   assert.deepEqual(byId(plain, 'heading-order').rollupIds, []);
