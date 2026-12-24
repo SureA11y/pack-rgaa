@@ -214,10 +214,10 @@ test(`${RULE_ID}: the RGAA profile, the rgaa tag and the 9.2 rollup id run it`, 
 
 // The landmark rules are best practice, with no WCAG rollup; they are no
 // longer linked to 9.2.1, so the RGAA profile does not run them, and a
-// default run still gives their own verdict: they pass a page they accept,
-// and ask when there is no main at all.
+// best-practice run gives their own verdict: they pass a page they accept,
+// and ask or fail, depending on core's version, when they don't.
 function landmarks(html) {
-  const result = runa11yCoreOnHtml(html);
+  const result = runa11yCoreOnHtml(html, { runOnly: { bestPractices: true } });
   const byId = (id) => result.checksResults.find((r) => r.ruleId === id);
   return {
     one: byId('landmark-one-main').outcome,
@@ -246,16 +246,16 @@ test(`${RULE_ID}: RGAA 9.2 fails role="main" and a CSS-hidden duplicate that the
   assert.equal(landmarks(cssHidden).duplicate, 'pass');
 });
 
-test(`${RULE_ID}: RGAA 9.2 finds nothing to check on HTML 4.01, where the landmark rule asks`, () => {
+test(`${RULE_ID}: RGAA 9.2 finds nothing to check on HTML 4.01, where the landmark rule reports it`, () => {
   const html = page('<main><p>a</p></main><main><p>b</p></main>', HTML401);
   assert.equal(
     rollupOutcome(rollup(runa11yCoreOnHtml(html, RGAA), 'rgaa-4.1.2-9.2')),
     'noneFoundInPart'
   );
-  assert.equal(landmarks(html).duplicate, 'cantTell');
+  assert.match(landmarks(html).duplicate, /^(cantTell|fail)$/);
 });
 
-test(`${RULE_ID}: RGAA 9.2 and the landmark rules agree on one <main>; with none, 9.2 fails where they ask`, () => {
+test(`${RULE_ID}: RGAA 9.2 and the landmark rules agree on one <main>; with none, 9.2 fails and they report it`, () => {
   const one = page('<main><p>a</p></main>');
   assert.equal(
     rollupOutcome(rollup(runa11yCoreOnHtml(one, RGAA), 'rgaa-4.1.2-9.2')),
@@ -265,7 +265,7 @@ test(`${RULE_ID}: RGAA 9.2 and the landmark rules agree on one <main>; with none
   assert.equal(landmarks(one).duplicate, 'pass');
   const none = page('<div><p>a</p></div>');
   assert.equal(rollup(runa11yCoreOnHtml(none, RGAA), 'rgaa-4.1.2-9.2').outcome, 'fail');
-  assert.equal(landmarks(none).one, 'cantTell');
+  assert.match(landmarks(none).one, /^(cantTell|fail)$/);
 });
 
 test(`${RULE_ID}: fixture coverage (tests/fixtures/${RULE_ID}-all-scenarios.html)`, () => {

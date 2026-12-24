@@ -4,9 +4,13 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-24
+
+Needs `@surea11y/core` 1.20 or a later 1.x (`^1.20.0`), as before. Update to this version before moving to core 1.21.
+
 ### Changed
 
-- **A skipped heading level stays a question under 9.1.1** with a core whose `heading-order` fails it: RGAA does not count every skipped level as a failure.
+- **A skipped heading level stays a question under 9.1.1.** Core 1.21 fails a skipped level, and RGAA does not count every one as a failure. Without this version, criterion 9.1 fails on those pages with core 1.21.
 
 ## [1.4.0] - 2026-12-12
 
