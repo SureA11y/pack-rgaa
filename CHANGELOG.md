@@ -4,6 +4,18 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-24
+
+Needs `@surea11y/core` 1.21 or a later 1.x (`^1.21.0`). For core 1.20, stay on 1.4.1.
+
+### Added
+
+- **Test 3.3.1 has a rule.** Core 1.21's `link-line-contrast` asks about a link that only a faint underline or border sets apart from the text around it, when that line is under 3:1 against the background. It never fails.
+
+### Changed
+
+- The pack's `core` range is `^1.21.0`, the first version with that rule.
+
 ## [1.4.1] - 2026-12-24
 
 Needs `@surea11y/core` 1.20 or a later 1.x (`^1.20.0`), as before. Update to this version before moving to core 1.21.
@@ -26,7 +38,6 @@ Needs `@surea11y/core` 1.20 or a later 1.x (`^1.20.0`): core ignores a rule's se
 - **Default severities follow the levels**: each rule's default is now the highest level its criteria give, so a gate on severity can fail or pass a page it did not before.
 - `rgaa-html-lang-code-valid`: an invalid `xml:lang` beside a valid `lang` is `moderate`, as browsers take an HTML page's language from `lang`; an invalid `lang` stays `serious`.
 - `rgaa-media-transcript-adjacent` lists `transcriptMentionOnly` among its reason codes.
-
 
 ## [1.3.1] - 2026-12-07
 
