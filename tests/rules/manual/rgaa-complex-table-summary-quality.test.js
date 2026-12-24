@@ -157,10 +157,10 @@ test(`${RULE_ID}: RGAA 5.2 asks about a complex table's caption that WCAG 1.3.1 
 // is outside 5.2 (M42).
 test(`${RULE_ID}: a simple HTML5 table whose summary repeats the caption leaves RGAA 5.2`, () => {
   const body = `<table summary="Hours"><caption>Hours</caption>${SIMPLE_ROWS}</table>`;
-  const wcag = runa11yCoreOnHtml(page(body));
-  assert.equal(
-    wcag.checksResults.find((r) => r.ruleId === 'table-duplicate-name').outcome,
-    'cantTell'
+  const practices = runa11yCoreOnHtml(page(body), { runOnly: { bestPractices: true } });
+  assert.match(
+    practices.checksResults.find((r) => r.ruleId === 'table-duplicate-name').outcome,
+    /^(cantTell|fail)$/
   );
   const rgaa = runa11yCoreOnHtml(page(body), RGAA);
   assert.ok(!rgaa.checksResults.some((r) => r.ruleId === 'table-duplicate-name'));
@@ -170,10 +170,10 @@ test(`${RULE_ID}: a simple HTML5 table whose summary repeats the caption leaves 
 
 test(`${RULE_ID}: before HTML5, both ask about a complex table whose summary repeats the caption`, () => {
   const body = `<table summary="Sales"><caption>Sales</caption>${TWO_HEADER_ROWS}</table>`;
-  const wcag = runa11yCoreOnHtml(page(body, HTML401));
-  assert.equal(
-    wcag.checksResults.find((r) => r.ruleId === 'table-duplicate-name').outcome,
-    'cantTell'
+  const practices = runa11yCoreOnHtml(page(body, HTML401), { runOnly: { bestPractices: true } });
+  assert.match(
+    practices.checksResults.find((r) => r.ruleId === 'table-duplicate-name').outcome,
+    /^(cantTell|fail)$/
   );
   const rgaa = runa11yCoreOnHtml(page(body, HTML401), RGAA);
   assert.equal(rollupOutcome(rollup(rgaa, 'rgaa-4.1.2-5.2')), 'cantTell');

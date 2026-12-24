@@ -157,14 +157,16 @@ function rgaaRun(body) {
   return { result, rollup };
 }
 
-function emptyHeadingByDefault(body) {
-  return runa11yCoreOnHtml(page(body)).checksResults.find((r) => r.ruleId === 'empty-heading');
+function emptyHeading(body) {
+  return runa11yCoreOnHtml(page(body), { runOnly: { bestPractices: true } }).checksResults.find(
+    (r) => r.ruleId === 'empty-heading'
+  );
 }
 
 // empty-heading fails, and has no WCAG rollup; RGAA fails the heading.
 test(`${RULE_ID}: an empty heading fails 9.1 under RGAA; WCAG's rollups are unchanged`, () => {
   const body = '<main><h1>Title</h1><h2></h2></main>';
-  assert.equal(emptyHeadingByDefault(body).outcome, 'fail');
+  assert.equal(emptyHeading(body).outcome, 'fail');
   const { result, rollup } = rgaaRun(body);
   const rgaa91 = rollup('rgaa-4.1.2-9.1');
   assert.equal(rgaa91.outcome, 'fail');
@@ -185,14 +187,14 @@ test(`${RULE_ID}: an empty heading fails 9.1 under RGAA; WCAG's rollups are unch
 // A title-only heading: WCAG sees a name; RGAA asks about the content.
 test(`${RULE_ID}: a title-only heading is asked about under RGAA; WCAG sees a name`, () => {
   const body = '<main><h1>Title</h1><h2 title="News"></h2></main>';
-  assert.equal(emptyHeadingByDefault(body).outcome, 'pass');
+  assert.equal(emptyHeading(body).outcome, 'pass');
   const { result } = rgaaRun(body);
   assert.equal(result.checksResults.find((r) => r.ruleId === RULE_ID).outcome, 'cantTell');
 });
 
 test(`${RULE_ID}: both agree on a heading with text`, () => {
   const body = '<main><h1>Title</h1><h2>News</h2></main>';
-  assert.equal(emptyHeadingByDefault(body).outcome, 'pass');
+  assert.equal(emptyHeading(body).outcome, 'pass');
   const { result, rollup } = rgaaRun(body);
   assert.equal(result.checksResults.find((r) => r.ruleId === RULE_ID).outcome, 'pass');
   assert.notEqual(rollupOutcome(rollup('rgaa-4.1.2-9.1')), 'fail');

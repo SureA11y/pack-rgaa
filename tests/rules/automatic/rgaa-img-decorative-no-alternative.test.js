@@ -91,12 +91,12 @@ test(`${RULE_ID}: opt-in, so a default run, a WCAG profile and an EN 301 549 pro
 });
 
 // presentation-role-conflict has no WCAG criterion: its verdict is read from a
-// default run. After M30 it maps to no RGAA test, so the RGAA profile no
+// best-practice run. After M30 it maps to no RGAA test, so the RGAA profile no
 // longer runs it and 1.2 takes this rule's verdict alone.
 function verdicts(body) {
   const html = page(body);
   const rgaa = runa11yCoreOnHtml(html, { engineOptions: { profile: 'rgaa-4.1.2' } });
-  const plain = runa11yCoreOnHtml(html);
+  const plain = runa11yCoreOnHtml(html, { runOnly: { bestPractices: true } });
   const rollup = (r, id) => rollupOutcome(r.rulesResults.find((x) => x.ruleId === id));
   const check = (r, id) => (r.checksResults.find((x) => x.ruleId === id) || {}).outcome;
   const conflict = rgaa.checksResults.find((x) => x.ruleId === WCAG_RULE);
