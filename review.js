@@ -1151,6 +1151,17 @@ const REVIEW = {
           "Hover or focus changes only the link's color, or one of its colored states contrasts below 3:1 with the surrounding text, which fails RGAA test 10.6.1.",
         facet: 'test-10-6-1'
       },
+      LINK_WEIGHT_SLIGHTLY_HEAVIER: {
+        steps: [
+          'Find the link the report names inside its paragraph; the report gives both font weights.',
+          'Look at the page at 100% zoom and note whether the link looks bolder than the text around it.',
+          'Repeat it in another browser or system where the page may use another font.'
+        ],
+        passWhen: 'The link looks bolder than the text around it wherever you looked.',
+        failWhen:
+          'The link doesn’t look bolder, so color alone sets it apart, which fails RGAA test 10.6.1.',
+        facet: 'test-10-6-1'
+      },
       MIX_BLEND_MODE: {
         steps: [
           'Find the link the report names inside its paragraph and look at it next to the surrounding text.',
@@ -1215,6 +1226,19 @@ const REVIEW = {
         failWhen:
           'The link has no non-color cue and it is told apart from the text by color alone, at less than 3:1 or with no non-color cue on hover and focus, which fails RGAA test 10.6.1.',
         facet: 'test-10-6-1'
+      }
+    },
+    'link-line-contrast': {
+      LINK_LINE_BELOW_THRESHOLD: {
+        steps: [
+          'Find the link the report names in its text, and note what shows that it is a link.',
+          'Look for a mark other than the line, such as an icon or a list made only of links.',
+          'Measure the line’s color against the background beside it with a contrast checker.'
+        ],
+        passWhen: 'The line reaches 3:1, or something else shows that the text is a link.',
+        failWhen:
+          'Only the line shows that the text is a link, and it is under 3:1 against the background, which fails RGAA test 3.3.1.',
+        facet: 'test-3-3-1'
       }
     },
     'link-name-quality': {
@@ -2195,6 +2219,16 @@ const REVIEW = {
 const VARIANT_REVIEW = {
   'rgaa-contrast-minimum': {
     review: {
+      BACKGROUND_IMAGE_OR_GRADIENT: {
+        steps: [
+          'Find the text the report names and look at the gradient behind it.',
+          "Use the color picker in the browser's developer tools, or a contrast calculator with colors picked by an eyedropper, to measure the text color against the lightest and darkest parts of the background directly behind the letters.",
+          'Compare the ratio with the one the report gives as needed: 4.5:1 for most text, or 3:1 for large text (at least 24px, or 18.5px and bold).'
+        ],
+        passWhen: 'Every part of the gradient behind the letters gives at least the ratio needed.',
+        failWhen:
+          'Some part of the gradient behind the letters gives a ratio below the one needed, so the text fails RGAA 3.2.'
+      },
       CONTRAST_SWITCH_OFFERED: {
         steps: [
           'Find the contrast switch the report names and check that it is easy to find, near the top of the page or on every page, and reachable by keyboard.',
@@ -2271,6 +2305,16 @@ const VARIANT_REVIEW = {
     },
     dictionaries: {
       fr: {
+        contrastMinimumRgaa_review_BACKGROUND_IMAGE_OR_GRADIENT_fail:
+          'Une partie du dégradé derrière les lettres donne un ratio inférieur au ratio requis : le texte ne satisfait pas à la vérification.',
+        contrastMinimumRgaa_review_BACKGROUND_IMAGE_OR_GRADIENT_pass:
+          'Chaque partie du dégradé derrière les lettres donne au moins le ratio requis.',
+        contrastMinimumRgaa_review_BACKGROUND_IMAGE_OR_GRADIENT_step1:
+          'Repérez le texte indiqué par le rapport et regardez le dégradé situé derrière.',
+        contrastMinimumRgaa_review_BACKGROUND_IMAGE_OR_GRADIENT_step2:
+          'Avec la pipette de couleur des outils de développement du navigateur, ou un calculateur de contraste alimenté par des couleurs prélevées à la pipette, mesurez la couleur du texte par rapport aux zones les plus claires et les plus sombres de l’arrière-plan situé juste derrière les lettres.',
+        contrastMinimumRgaa_review_BACKGROUND_IMAGE_OR_GRADIENT_step3:
+          'Comparez le ratio à celui que le rapport indique comme requis : 4,5:1 pour la plupart des textes, ou 3:1 pour le texte de grande taille (au moins 24px, ou 18,5px en gras).',
         contrastMinimumRgaa_review_CONTRAST_SWITCH_OFFERED_fail:
           'Le sélecteur est difficile à trouver ou n’amène pas ce texte à son ratio : le texte ne respecte donc pas le critère RGAA 3.2.',
         contrastMinimumRgaa_review_CONTRAST_SWITCH_OFFERED_pass:
@@ -2359,25 +2403,21 @@ const VARIANT_REVIEW = {
 
 // Core's rules that only ask, so decide no test.
 const CORE_MANUAL_RULES = [
-  'accesskeys',
   'area-alt-quality',
   'aria-checked-state-mismatch',
   'aria-expanded-state-mismatch',
-  'aria-text',
   'bypass-blocks-present',
   'canvas-text-alternative-quality',
   'control-name-title-only',
   'css-focus-indicator-suppressed',
   'css-hidden-focus',
   'embed-text-alternative-quality',
-  'empty-table-header',
   'focus-not-obscured-enhanced',
   'focus-not-obscured-minimum',
   'focus-order-semantics',
   'form-control-label-quality',
   'form-control-programmatic-label-quality',
   'form-group-name-present',
-  'heading-order',
   'heading-quality',
   'identical-links-same-purpose',
   'image-of-text',
@@ -2386,43 +2426,31 @@ const CORE_MANUAL_RULES = [
   'img-alt-quality',
   'input-image-alt-decorative',
   'input-image-alt-quality',
-  'label-for-valid',
   'label-title-only',
-  'landmark-banner-is-top-level',
   'landmark-complementary-is-top-level',
-  'landmark-contentinfo-is-top-level',
-  'landmark-main-is-top-level',
-  'landmark-no-duplicate-banner',
-  'landmark-no-duplicate-contentinfo',
-  'landmark-no-duplicate-main',
-  'landmark-one-main',
   'landmark-unique',
+  'link-line-contrast',
   'link-name-quality',
   'link-name-quality-link-only',
   'live-region-announcements',
   'manual-review',
   'media-alternative-transcript-evidence',
-  'meta-viewport-large',
   'mouse-only-event-handlers',
   'moving-content-pausable',
   'no-autoplay-audio',
   'object-text-alternative-quality',
   'p-as-heading',
-  'page-has-heading-one',
   'page-title-patterns',
   'page-zones-landmark',
   'password-paste-enabled',
   'presentation-role-conflict',
   'reflow-horizontal-scroll',
-  'region',
   'resize-text-content-loss',
-  'scope-attr-valid',
   'scrollable-region-focusable',
   'skip-link',
   'svg-text-alternative-quality',
   'symbol-graphic-contrast',
   'tabindex',
-  'table-duplicate-name',
   'table-fake-caption',
   'video-caption',
   'widget-keyboard-focusable'

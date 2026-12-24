@@ -958,6 +958,10 @@ const RGAA_RULE_TESTS = {
       tests: ['6.1.5'],
       note: 'Fails a link (a[href] or role="link", not an SVG link) with visible text when its title, its aria-label or the text its aria-labelledby points to does not contain that text. That is 6.1.5 steps 1 and 2, which check the content of each of these sources; the glossary "Intitulé (ou nom accessible) de lien", note 2, says the same of the title. Punctuation and capital letters are ignored (particular cases of 6.1.5), and nothing else: a source that writes out an abbreviation, gives a word another ending or leaves out text in parentheses fails. Asks only when the visible label may be a symbol.'
     },
+    'link-line-contrast': {
+      tests: ['3.3.1'],
+      note: 'Asks about a link in running text that only an underline or a bottom border sets apart, when that line is under 3:1 against the background next to it: 3.3.1, the contrast of an interface component with its contiguous background colour, and the glossary "Composant d’interface" names a link as one. Only the default state is measured. A question, since a person judges whether something else shows that the text is a link. Not linked to 10.6.1, which concerns links shown by colour alone.'
+    },
     'link-name-present': {
       tests: [],
       note: 'Fails a[href], area[href] and role=link elements with no accessible name at all. Not mapped to 6.2.1: that test asks for a label in the link content, so a link named only by aria-label, aria-labelledby or title passes here but fails 6.2.1, and an <area> belongs to 1.1.2 (area-alt-present). rgaa-link-content-label-present checks 6.2.1.'
