@@ -4,6 +4,19 @@ All notable changes to this package are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-31
+
+Needs `@surea11y/core` 1.22 or a later 1.x (`^1.22.0`). For core 1.21, stay on 1.5.0.
+
+### Added
+
+- **RGAA steps for core 1.22's new question about links.** Core 1.22 asks about a link in the same color as the text around it, where it used to fail it. The question now tells you what to check for test 10.6.1, in French and English.
+
+### Changed
+
+- The pack's `core` range is `^1.22.0`, the first version that asks that question.
+- The notes on `link-in-text-block` and `td-has-header` say what core 1.22 asks about: links in the color of the text, empty header cells, and tables with merged cells and no headers.
+
 ## [1.5.0] - 2026-12-24
 
 Needs `@surea11y/core` 1.21 or a later 1.x (`^1.21.0`). For core 1.20, stay on 1.4.1.

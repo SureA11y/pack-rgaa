@@ -947,7 +947,7 @@ const RGAA_RULE_TESTS = {
     },
     'link-in-text-block': {
       tests: ['10.6.1'],
-      note: 'Fails inline links in running text (a[href] and role=link) that have no underline, no weight or style difference and no other mark (border, shadow, background, icon, generated content), and whose color contrast with the surrounding text is below 3:1. That is 10.6.1 step 2 (3:1 between link and surrounding text for links shown only by color). A link shown only by a color at 3:1 or more is asked about, since step 2 also needs a non-color cue on hover and focus. It checks only the default state; rgaa-link-state-colors-review asks about the visited, active, hover and focus colors of step 3.',
+      note: 'Fails inline links in running text (a[href] and role=link) that have no underline, no weight or style difference and no other mark (border, shadow, background, icon, generated content), and whose color contrast with the surrounding text is below 3:1. That is 10.6.1 step 2 (3:1 between link and surrounding text for links shown only by color). A link in the very color of the text, with no other mark, is asked about (LINK_SAME_COLOR_AS_TEXT), since color does not show it either. A link shown only by a color at 3:1 or more is asked about, since step 2 also needs a non-color cue on hover and focus. It checks only the default state; rgaa-link-state-colors-review asks about the visited, active, hover and focus colors of step 3.',
       reasonCodes: {
         SELECT_OPTION_COLOR: {
           tests: []
@@ -1560,7 +1560,7 @@ const RGAA_RULE_TESTS = {
     },
     'td-has-header': {
       tests: [],
-      note: 'In large tables (4x4 or more, no colspan/rowspan, and no role other than table, grid or treegrid) that have header cells, fails a non-empty <td> with no headers attribute and no header cell (<th>, or role columnheader or rowheader) above it in its column or before it in its row; a large table with no header cell at all is asked about once (TD_TABLE_NO_HEADERS), as it may be a layout table (F46). Not mapped to 5.7.4: that test covers cells "associée à un ou plusieurs en-têtes possédant un attribut id", and a cell with no header at all is not one. Not mapped to 5.6.1/5.6.2: a cell without associated headers does not show that the headers were not declared with <th>; rgaa-data-table-headers-review asks the 5.6 question about a table with no header cell.'
+      note: 'In large tables (4x4 or more, no colspan/rowspan, and no role other than table, grid or treegrid) that have header cells, fails a non-empty <td> with no headers attribute and no header cell (<th>, or role columnheader or rowheader) above it in its column or before it in its row, and asks about cells whose only header is an empty <th>, once per header (TD_HEADER_EMPTY); a large table with no header cell at all, merged cells or not, is asked about once (TD_TABLE_NO_HEADERS), as it may be a layout table (F46). Not mapped to 5.7.4: that test covers cells "associée à un ou plusieurs en-têtes possédant un attribut id", and a cell with no header at all is not one. Not mapped to 5.6.1/5.6.2: a cell without associated headers does not show that the headers were not declared with <th>; rgaa-data-table-headers-review asks the 5.6 question about a table with no header cell.'
     },
     'rgaa-text-direction-marked': {
       tests: ['8.10.1'],

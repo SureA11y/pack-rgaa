@@ -106,8 +106,8 @@ test('the profile serves article 47, which results and describePacks name', () =
     [['fr-article-47', ['rgaa-4.1.2']]]
   );
   // Laws, standard data, tests under criteria, skip-link's details.lean and
-  // the standard.review keys are stable in core 1.18, and the pack uses no
-  // experimental API, so describePacks lists none and its range is ^1.18.0.
+  // the standard.review keys are stable APIs, so describePacks lists nothing
+  // experimental. The range starts at the core that gives every code reviewed.
   assert.equal(described.experimental, undefined);
-  assert.equal(pack.core, '^1.21.0');
+  assert.equal(pack.core, '^1.22.0');
 });
