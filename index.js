@@ -132,11 +132,10 @@ module.exports = definePack({
   namespace: 'rgaa',
   // The standard is built from data with core's standardFromData, its
   // tests under its criteria and its law, and the pack uses skip-link's
-  // details.lean and the standard.review dictionary keys: all stable from
-  // core 1.18.0, which skips a pack on a ~1.17 range, so the range takes
-  // 1.18 and any later 1.x. 1.18 asks reflow-horizontal-scroll, which the
-  // map links to 10.11.1.
-  core: '^1.21.0',
+  // details.lean and the standard.review dictionary keys. The range starts
+  // at the first core that gives every reason code review.js has steps for:
+  // an earlier one refuses the pack.
+  core: '^1.22.0',
   description: 'RGAA 4.1.2, the French accessibility standard',
   rules,
   standard,

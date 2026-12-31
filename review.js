@@ -1151,6 +1151,16 @@ const REVIEW = {
           "Hover or focus changes only the link's color, or one of its colored states contrasts below 3:1 with the surrounding text, which fails RGAA test 10.6.1.",
         facet: 'test-10-6-1'
       },
+      LINK_SAME_COLOR_AS_TEXT: {
+        steps: [
+          'Find the link the report names inside its paragraph and look at it next to the text around it, without hovering over it.',
+          'Note whether anything shows that it is a link: a mark, an icon beside it, or words such as “see this page”.'
+        ],
+        passWhen:
+          'Something on the page shows there is a link: a mark the report missed, or the text itself says so.',
+        failWhen: 'Readers can’t tell there is a link in the text, which fails RGAA test 10.6.1.',
+        facet: 'test-10-6-1'
+      },
       LINK_WEIGHT_SLIGHTLY_HEAVIER: {
         steps: [
           'Find the link the report names inside its paragraph; the report gives both font weights.',
